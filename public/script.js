@@ -374,60 +374,14 @@ function initGSAPAnimations() {
         }
     }
 
-    const heroStats = document.querySelector(".hero-metrics");
-    if (heroStats) {
-      gsap.fromTo(heroStats.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power3.out", delay: 1 });
-    }
-
-    // 2. Infinite Marquee for Testimonials
-    const track = document.querySelector('.testimonials-track');
-    const carousel = document.querySelector('.testimonials-carousel');
-    
-    // initGSAPAnimations() runs twice per page (initPage, then lenisAndGsapReady),
-    // so latch on the element: without this every run cloned the cards again and
-    // stacked a second tween on the same track.
-    if (track && carousel && !prefersReducedMotion && !track.dataset.marqueeReady) {
-        track.dataset.marqueeReady = 'true';
-        Array.from(track.children).forEach((child) => {
-            const copy = child.cloneNode(true);
-            copy.setAttribute('aria-hidden', 'true');
-            track.appendChild(copy);
-        });
-
-        if (window.__marqueeTween) window.__marqueeTween.kill();
-        setTimeout(() => {
-            // One full set of cards plus its trailing gap, so the loop has no seam.
-            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-            const distance = (track.scrollWidth + gap) / 2;
-            const tween = gsap.to(track, {
-                x: -distance,
-                ease: "none",
-                duration: distance / 24,
-                repeat: -1
-            });
-            window.__marqueeTween = tween;
-
-            const signal = window.__pageListeners ? window.__pageListeners.signal : undefined;
-            const pause = () => tween.pause();
-            const play = () => tween.play();
-            carousel.addEventListener('mouseenter', pause, { signal });
-            carousel.addEventListener('mouseleave', play, { signal });
-            carousel.addEventListener('focusin', pause, { signal });
-            carousel.addEventListener('focusout', play, { signal });
-        }, 100);
-    }
-
-    // 3. Staggered reveals.
+    // 2. Staggered reveals.
     // These selectors must track the markup: .project-card/.projects-grid and
     // .services-grid were removed in the work-section rebuild, so the old entries
     // silently animated nothing.
     const staggerSections = [
         { selector: '.case-card',   trigger: '.featured-work' },
-        { selector: '.stat-card',   trigger: '.stats-grid' },
         { selector: '.process-step', trigger: '.process-steps' },
-        { selector: '.exp-card',    trigger: '.experience-section' },
         { selector: '.skill-category', trigger: '.skills-grid' },
-        { selector: '.contact-card', trigger: '.contact-grid' },
         { selector: '.faq-item',    trigger: '.faq-container' }
     ];
 
@@ -449,14 +403,14 @@ function initGSAPAnimations() {
         );
     });
 
-    // 4. Count the headline figures up as they come into view.
+    // 3. Count the headline figures up as they come into view.
     //
     //    initGSAPAnimations() runs more than once (initPage, then again on
     //    lenisAndGsapReady). The canonical value is therefore latched into a data
     //    attribute on first sight and every later run reads that -- reading
     //    el.textContent would capture a half-counted "2" as the new target and
     //    permanently corrupt the figure, differently on each page load.
-    gsap.utils.toArray('.stat-value, .hero-metric strong').forEach((el) => {
+    gsap.utils.toArray('.proof-value').forEach((el) => {
         if (!el.dataset.countValue) el.dataset.countValue = el.textContent.trim();
         const raw = el.dataset.countValue;
 
@@ -499,14 +453,14 @@ function initGSAPAnimations() {
         });
     });
 
-    // 5. ScrollTrigger for Section Titles
+    // 4. ScrollTrigger for Section Titles
     if (!prefersReducedMotion) {
         gsap.utils.toArray(".section-header, .section-title").forEach((header) => {
           gsap.fromTo(header, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: header, start: "top 90%", once: true } });
         });
     }
 
-    // 6. Slow drift on the featured case screenshots. Subtle: 6% over the whole
+    // 5. Slow drift on the featured case screenshots. Subtle: 6% over the whole
     //    scroll past, enough to feel alive without becoming a distraction.
     if (!prefersReducedMotion) {
         gsap.utils.toArray('.case-media img').forEach((img) => {
@@ -1023,6 +977,40 @@ function initPage() {
     }, { signal });
   }
 
+
+    // Testimonials: pick a client, see their note next to their store
+    const voiceTabs = [...document.querySelectorAll('.voice-tab')];
+    const showVoice = (tab) => {
+        voiceTabs.forEach((item) => {
+            const selected = item === tab;
+            item.setAttribute('aria-selected', String(selected));
+            item.tabIndex = selected ? 0 : -1;
+            document.getElementById(item.getAttribute('aria-controls'))
+                ?.classList.toggle('is-active', selected);
+        });
+        // Scroll the strip only, never the page.
+        const strip = tab.parentElement;
+        strip.scrollTo({
+            left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+    };
+    voiceTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showVoice(tab), { signal });
+        tab.addEventListener('keydown', (event) => {
+            const last = voiceTabs.length - 1;
+            const next = {
+                ArrowRight: index === last ? 0 : index + 1,
+                ArrowLeft: index === 0 ? last : index - 1,
+                Home: 0,
+                End: last
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            showVoice(voiceTabs[next]);
+            voiceTabs[next].focus({ preventScroll: true });
+        }, { signal });
+    });
 
     // Initialize GLightbox for premium modal galleries
     const setupGalleries = () => {
