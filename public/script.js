@@ -978,6 +978,34 @@ function initPage() {
   }
 
 
+    // Hero: drag from wireframe to finished store. The range input serves
+    // keyboards and screen readers; pointer events cover the whole picture,
+    // because iOS only lets you drag a range by its thumb.
+    const build = document.querySelector('.build');
+    const buildRange = build && build.querySelector('.build-range');
+    if (buildRange) {
+        const setSplit = (value) => {
+            const split = Math.min(100, Math.max(0, value));
+            build.classList.add('is-touched');
+            build.style.setProperty('--split', `${split}%`);
+            buildRange.value = String(split);
+            buildRange.setAttribute('aria-valuetext', `${100 - Math.round(split)}% finished store`);
+        };
+        const fromPointer = (event) => {
+            const box = build.getBoundingClientRect();
+            setSplit(((event.clientX - box.left) / box.width) * 100);
+        };
+        build.addEventListener('pointerdown', (event) => {
+            if (event.button !== 0) return;
+            build.setPointerCapture(event.pointerId);
+            fromPointer(event);
+        }, { signal });
+        build.addEventListener('pointermove', (event) => {
+            if (build.hasPointerCapture(event.pointerId)) fromPointer(event);
+        }, { signal });
+        buildRange.addEventListener('input', () => setSplit(Number(buildRange.value)), { signal });
+    }
+
     // Testimonials: pick a client, see their note next to their store
     const voiceTabs = [...document.querySelectorAll('.voice-tab')];
     const showVoice = (tab) => {
