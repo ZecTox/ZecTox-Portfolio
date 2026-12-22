@@ -13,6 +13,13 @@ const getBlogInputs = () => {
     missing: resolve(root, '404.html'),
   };
 
+  // Service pages live next to index.html; any new root-level page is picked up here.
+  readdirSync(root)
+    .filter((file) => file.endsWith('.html') && !['index.html', '404.html'].includes(file))
+    .forEach((file) => {
+      inputs[`page-${file.replace('.html', '')}`] = resolve(root, file);
+    });
+
   try {
     const files = readdirSync(blogDir);
 

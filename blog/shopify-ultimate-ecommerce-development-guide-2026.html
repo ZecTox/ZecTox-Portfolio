@@ -99,7 +99,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .toc-list {
@@ -132,14 +132,14 @@
         }
 
         .toc-list a:hover {
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .chapter-header {
             margin-top: 80px;
             padding-top: 40px;
             border-top: 2px solid rgba(0, 128, 96, 0.1);
-            color: #008060;
+            color: var(--tone-green);
             font-size: 2.2em;
             margin-bottom: 30px;
         }
@@ -150,7 +150,7 @@
             padding: 20px;
             margin: 30px 0;
             border-radius: 0 4px 4px 0;
-            color: #444;
+            color: var(--tone-grey);
         }
         
         .code-block {
@@ -166,7 +166,7 @@
         }
 
         strong {
-            color: #008060;
+            color: var(--tone-green);
         }
     </style>
     <!-- Google Tag Manager -->
@@ -239,6 +239,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -271,7 +279,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -280,6 +288,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -293,7 +307,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -434,6 +448,10 @@
                         <li><strong>Risk Analysis:</strong> High Risk Order -> Hold Payment -> Email Fraud Team.</li>
                     </ol>
 
+                    <aside class="post-service">
+                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
+                    </aside>
+
                     <h2 id="part-5" class="chapter-header">Part 5: The Expansion - B2B & Global</h2>
                     <p>Consumer growth is finite. The next frontier is B2B and International. Shopify Markets Pro makes selling to Germany as easy as selling to Georgia.</p>
                     <p>With <strong>B2B on Shopify</strong>, you can use the same store URL to serve wholesale clients. They log in, see their custom pricing catalogs, pay via Net-30 terms, and check out. It is Unified Commerce in its purest form.</p>
@@ -442,7 +460,7 @@
 
                     <div style="background: #008060; color: white; padding: 40px; border-radius: 12px; text-align: center;">
                         <h2 style="color: white; margin-top: 0;">Overwhelmed by the scale of 2026?</h2>
-                        <p style="font-size: 1.2em; opacity: 0.9;">Building a scalable, high-performance Shopify store is engineering, not just design. You need a partner who understands the code behind the curtain.</p>
+                        <p class="band-copy">Building a scalable, high-performance Shopify store is engineering, not just design. You need a partner who understands the code behind the curtain.</p>
                         <a href="/#contact" class="btn-primary" style="background: white; color: #008060; margin-top: 20px; border: none;">Hire Tejas for Your Next Build</a>
                     </div>
                     <h2>Shopify Development Best Practices for 2026</h2>
@@ -497,24 +515,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-functions-vs-scripts-migration-guide">Shopify Functions vs. Scripts: The Complete Migration Guide</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
+                            <a href="/blog/shopify-technical-audit-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>The Comprehensive Shopify Technical Audit Checklist (2025 Edition)</strong>
+                            </a>
                             <a href="/blog/custom-shopify-theme-benefits" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Why Your Brand Needs a Custom Shopify Theme</strong>
                             </a>
-                            <a href="/blog/shopify-theme-vs-custom-development" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Theme vs Custom Development: The $30K Decision Every Merchant Gets Wrong</strong>
-                            </a>
                             <a href="/blog/how-to-hire-shopify-developer-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>How to Hire an Expert Shopify Developer in 2025: The Ultimate Guide</strong>
+                                <strong>How to Hire a Shopify Developer: Questions, Rates and Red Flags</strong>
+                            </a>
+                            <a href="/blog/shopify-horizon-vs-dawn-2027" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Horizon vs Dawn: Should You Migrate in 2027?</strong>
                             </a>
                         </div>
                     </section>
@@ -551,6 +573,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

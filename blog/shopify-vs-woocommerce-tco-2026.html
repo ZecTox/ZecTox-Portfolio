@@ -143,7 +143,7 @@
 
         .loser {
             background: rgba(255, 92, 0, 0.1) !important;
-            color: #a83d00;
+            color: var(--tone-orange);
         }
 
         .cost-breakdown-box {
@@ -180,7 +180,7 @@
 
         .scenario-card h4 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .checklist-item {
@@ -191,7 +191,7 @@
         }
 
         .checklist-item i {
-            color: #008060;
+            color: var(--tone-green);
             margin-top: 4px;
         }
 
@@ -217,7 +217,7 @@
         }
 
         .toc a {
-            color: #008060;
+            color: var(--tone-green);
             text-decoration: none;
         }
 
@@ -294,6 +294,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -324,7 +332,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -333,6 +341,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -346,7 +360,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -515,7 +529,7 @@
                                     <td class="shopify-col">$2,900</td>
                                     <td class="woo-col">$2,900</td>
                                 </tr>
-                                <tr style="background: #f0f0f0;">
+                                <tr class="row-total">
                                     <td><strong>YEAR 1 TOTAL</strong></td>
                                     <td class="shopify-col"><strong>$5,068 - $10,948</strong></td>
                                     <td class="woo-col"><strong>$4,810 - $11,900</strong></td>
@@ -604,7 +618,7 @@
                                 <td class="shopify-col winner">$500-$1,000</td>
                                 <td class="woo-col loser">$2,000-$5,000</td>
                             </tr>
-                            <tr style="background: #f0f0f0;">
+                            <tr class="row-total">
                                 <td><strong>ANNUAL ONGOING (Yr 2+)</strong></td>
                                 <td class="shopify-col"><strong>$2,668 - $11,388</strong></td>
                                 <td class="woo-col"><strong>$4,310 - $14,100</strong></td>
@@ -613,7 +627,7 @@
                     </table>
 
                     <div class="trap-box">
-                        <h4 style="margin-top: 0; color: #ff5c00;">⚠️ The "Your Time" Factor</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-orange);">⚠️ The "Your Time" Factor</h4>
                         <p>This is the most underestimated cost. WooCommerce requires ongoing attention:</p>
                         <ul>
                             <li>WordPress core updates (monthly)</li>
@@ -650,7 +664,7 @@
                     <p><strong>WooCommerce:</strong> If you 10x your traffic, you need to 10x your hosting. This isn't automatic. Server upgrades, caching configuration, CDN setup—all require work.</p>
                     <p><strong>Shopify:</strong> Scales automatically. Kylie Cosmetics crashed a Shopify competitor during a launch but never crashed Shopify.</p>
 
-                    <div class="highlight-stat" style="background: linear-gradient(135deg, #7c3aed 0%, #9f67ff 100%);">
+                    <div class="highlight-stat" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
                         <span class="number">$4,800</span>
                         <span>Average annual hidden costs for WooCommerce stores doing $250K+</span>
                     </div>
@@ -762,7 +776,7 @@
                     <p>WooCommerce has more mature B2B plugins for complex quote workflows, negotiated pricing, and approval processes. Shopify's B2B tools are improving but less flexible.</p>
 
                     <div class="decision-box" style="border-left-color: #7c3aed;">
-                        <h4 style="margin-top: 0; color: #7c3aed;">🔧 WooCommerce ROI Calculation</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-purple);">🔧 WooCommerce ROI Calculation</h4>
                         <p>If you have a developer on staff at $70K/year ($35/hour):</p>
                         <ul>
                             <li>WooCommerce customizations done in-house: $35/hour</li>
@@ -806,7 +820,7 @@
                                 <td>$3,600</td>
                                 <td>$7,200</td>
                             </tr>
-                            <tr style="background: #f0f0f0;">
+                            <tr class="row-total">
                                 <td><strong>TOTAL</strong></td>
                                 <td><strong>$6,118</strong></td>
                                 <td><strong>$9,210</strong></td>
@@ -850,7 +864,7 @@
                                 <td>$1,500</td>
                                 <td>$3,000</td>
                             </tr>
-                            <tr style="background: #f0f0f0;">
+                            <tr class="row-total">
                                 <td><strong>TOTAL</strong></td>
                                 <td><strong>$24,168</strong></td>
                                 <td><strong>$27,700</strong></td>
@@ -889,7 +903,7 @@
                                 <td>$6,000</td>
                                 <td>$4,000</td>
                             </tr>
-                            <tr style="background: #f0f0f0;">
+                            <tr class="row-total">
                                 <td><strong>TOTAL (non-transaction)</strong></td>
                                 <td><strong>$9,668</strong></td>
                                 <td><strong>$6,600</strong></td>
@@ -928,7 +942,7 @@
                                 <td>$0 (Shopify handles)</td>
                                 <td>$25,000</td>
                             </tr>
-                            <tr style="background: #f0f0f0;">
+                            <tr class="row-total">
                                 <td><strong>TOTAL</strong></td>
                                 <td><strong>$80,800</strong></td>
                                 <td><strong>$115,000</strong></td>
@@ -974,33 +988,33 @@
                     </div>
 
                     <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 32px 0;">
-                        <h3 style="margin-top: 0; color: #7c3aed;">Choose WooCommerce If:</h3>
+                        <h3 style="margin-top: 0; color: var(--tone-purple);">Choose WooCommerce If:</h3>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>You have in-house PHP/WordPress developers</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>You need deep customization that Shopify can't do</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>Content is a major part of your business</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>You're comfortable managing hosting and security</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>You prioritize data ownership and portability</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>You have complex B2B requirements</span>
                         </div>
                         <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: #7c3aed;"></i>
+                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
                             <span>Budget is extremely tight AND you can self-manage</span>
                         </div>
                     </div>
@@ -1094,7 +1108,7 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
@@ -1105,13 +1119,17 @@
                                 <span class="related-reading-label">Read next</span>
                                 <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
                             </a>
-                            <a href="/blog/woocommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Ultimate Guide to Migrating from WooCommerce to Shopify</strong>
-                            </a>
                             <a href="/blog/shopify-plus-migration-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Shopify Plus Migration: The ROI Calculator & Technical Checklist</strong>
+                            </a>
+                            <a href="/blog/shopify-vs-bigcommerce-vs-wix-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify vs BigCommerce vs Wix: Which Platform Fits Your Growth Stage?</strong>
+                            </a>
+                            <a href="/blog/shopify-vs-magento-ops-reality-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify vs Magento (Adobe Commerce): The "Ops Reality" Comparison</strong>
                             </a>
                         </div>
                     </section>
@@ -1148,6 +1166,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

@@ -383,21 +383,37 @@ function initGSAPAnimations() {
     const track = document.querySelector('.testimonials-track');
     const carousel = document.querySelector('.testimonials-carousel');
     
-    if (track && carousel) {
-        const children = Array.from(track.children);
-        children.forEach(child => track.appendChild(child.cloneNode(true)));
+    // initGSAPAnimations() runs twice per page (initPage, then lenisAndGsapReady),
+    // so latch on the element: without this every run cloned the cards again and
+    // stacked a second tween on the same track.
+    if (track && carousel && !prefersReducedMotion && !track.dataset.marqueeReady) {
+        track.dataset.marqueeReady = 'true';
+        Array.from(track.children).forEach((child) => {
+            const copy = child.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+        });
 
+        if (window.__marqueeTween) window.__marqueeTween.kill();
         setTimeout(() => {
-            const scrollWidth = track.scrollWidth / 2;
+            // One full set of cards plus its trailing gap, so the loop has no seam.
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            const distance = (track.scrollWidth + gap) / 2;
             const tween = gsap.to(track, {
-                x: -scrollWidth,
+                x: -distance,
                 ease: "none",
-                duration: 360,
+                duration: distance / 24,
                 repeat: -1
             });
-            
-            carousel.addEventListener('mouseenter', () => tween.pause());
-            carousel.addEventListener('mouseleave', () => tween.play());
+            window.__marqueeTween = tween;
+
+            const signal = window.__pageListeners ? window.__pageListeners.signal : undefined;
+            const pause = () => tween.pause();
+            const play = () => tween.play();
+            carousel.addEventListener('mouseenter', pause, { signal });
+            carousel.addEventListener('mouseleave', play, { signal });
+            carousel.addEventListener('focusin', pause, { signal });
+            carousel.addEventListener('focusout', play, { signal });
         }, 100);
     }
 
@@ -637,7 +653,7 @@ function initPage() {
     const cards = [...projectsModal.querySelectorAll(".mini-card")];
     let lastFocused = null;
 
-    // Cards fade in on a short stagger so sixteen of them do not land at once.
+    // Cards fade in on a short stagger so they do not all land at once.
     const animateCards = (list) => {
       if (prefersReducedMotion || typeof gsap === "undefined" || !list.length) return;
       gsap.killTweensOf(list);
@@ -804,30 +820,67 @@ function initPage() {
     }, { signal });
   });
 
-  // Contact card click handlers
-  const contactCards = document.querySelectorAll(".contact-card");
-  contactCards.forEach((card) => {
-    card.addEventListener("click", function () {
-      const contactType = this.querySelector("h3").textContent.toLowerCase();
+  // ---- Blog index search ---------------------------------------------------
+  // Lives here rather than in an inline <script> on the blog page: Swup does not
+  // re-run body scripts, so the inline version was dead for anyone who reached
+  // the blog by clicking a link instead of loading the URL directly.
+  const blogSearchInput = document.getElementById("blogSearchInput");
+  if (blogSearchInput) {
+    const blogCards = [...document.querySelectorAll("#blogGrid .blog-card")];
+    const topicChips = [...document.querySelectorAll("[data-blog-topic]")];
+    const searchStatus = document.getElementById("blogSearchStatus");
+    const haystacks = blogCards.map((card) =>
+      [...card.querySelectorAll("h3, .project-description, .tag, .project-status")]
+        .map((el) => el.textContent)
+        .join(" ")
+        .toLowerCase()
+    );
 
-      switch (contactType) {
-        case "email":
-          window.location.href = "mailto:tejaskedare.22@gmail.com";
-          break;
-        case "linkedin":
-          window.open("https://www.linkedin.com/in/zectox/", "_blank");
-          break;
-        case "github":
-          window.open("https://github.com/ZecTox", "_blank");
-          break;
-        case "website":
-          window.open("https://zectox.is-a.dev/", "_blank");
-          break;
+    const runSearch = () => {
+      const query = blogSearchInput.value.trim().toLowerCase();
+      let shown = 0;
+      blogCards.forEach((card, i) => {
+        const match = haystacks[i].includes(query);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      topicChips.forEach((chip) => {
+        const active = chip.dataset.blogTopic.toLowerCase() === query;
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-pressed", String(active));
+      });
+      if (searchStatus) {
+        searchStatus.textContent = !query
+          ? ""
+          : shown
+            ? `${shown} ${shown === 1 ? "article" : "articles"} found`
+            : "No articles match that search. Try a broader term.";
       }
+    };
+
+    blogSearchInput.addEventListener("input", runSearch, { signal });
+    blogSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") e.preventDefault();
     }, { signal });
-  });
+    const blogSearchBtn = document.getElementById("blogSearchBtn");
+    if (blogSearchBtn) blogSearchBtn.addEventListener("click", runSearch, { signal });
+    topicChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        blogSearchInput.value = chip.dataset.blogTopic;
+        runSearch();
+      }, { signal });
+    });
+  }
 
-
+  // Wide tables and code samples scroll sideways on small screens. Make the ones
+  // that actually overflow reachable by keyboard.
+  document
+    .querySelectorAll(".article-content table, .article-content .post-table, .article-content pre, .article-content .scroll-x, .article-content .code-block")
+    .forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1 && !el.hasAttribute("tabindex")) {
+        el.setAttribute("tabindex", "0");
+      }
+    });
 
   // Debounce function for performance
   function debounce(func, wait) {
@@ -885,18 +938,16 @@ function initPage() {
     const question = item.querySelector(".faq-question, h4");
     if (!question) return;
 
+    const setOpen = (target, open) => {
+      target.classList.toggle("active", open);
+      const trigger = target.querySelector(".faq-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", String(open));
+    };
+
     question.addEventListener("click", () => {
       const isActive = item.classList.contains("active");
-
-      // Close all other items
-      faqItems.forEach((otherItem) => {
-        otherItem.classList.remove("active");
-      });
-
-      // Toggle current item
-      if (!isActive) {
-        item.classList.add("active");
-      }
+      faqItems.forEach((otherItem) => setOpen(otherItem, false));
+      if (!isActive) setOpen(item, true);
     }, { signal });
   });
 
@@ -974,7 +1025,7 @@ function initPage() {
 
 
     // Initialize GLightbox for premium modal galleries
-    if (typeof GLightbox !== 'undefined') {
+    const setupGalleries = () => {
         if (window.glightboxInstance) {
             window.glightboxInstance.destroy();
             window.glightboxInstance = null;
@@ -1006,6 +1057,22 @@ function initPage() {
         window.glightboxInstance.on('close', () => {
             if(window.lenis) window.lenis.start();
         });
+    };
+
+    if (typeof GLightbox !== 'undefined') {
+        setupGalleries();
+    } else if (document.querySelector('.glightbox')) {
+        // Articles do not ship GLightbox, so a visitor who starts on one and
+        // moves here through Swup arrives without it. Fetch it now, otherwise
+        // gallery links open the bare image file.
+        const loader = document.createElement('script');
+        loader.src = 'https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js';
+        loader.integrity = 'sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ';
+        loader.crossOrigin = 'anonymous';
+        loader.addEventListener('load', () => {
+            if (!signal.aborted) setupGalleries();
+        }, { signal });
+        document.head.appendChild(loader);
     }
 
     if (typeof gsap !== 'undefined') {

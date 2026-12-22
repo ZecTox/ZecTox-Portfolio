@@ -28,6 +28,15 @@ for (const file of files) {
 
 const topicGroups = [
   [
+    'figma-to-shopify-guide',
+    'figma-to-shopify-cost',
+    'shopify-menu-sparkle-animation',
+    'shopify-horizon-vs-dawn-2027',
+    'custom-shopify-theme-benefits',
+    'shopify-theme-vs-custom-development',
+    'how-to-hire-shopify-developer-guide',
+  ],
+  [
     'shopify-speed-optimization-guide',
     'why-is-my-shopify-store-slow',
     'shopify-technical-seo-checklist-2026',
@@ -35,10 +44,12 @@ const topicGroups = [
     'shopify-cro-playbook',
     'common-shopify-issues-and-fixes',
     'shopify-speed-score-dropped-2026',
+    'shopify-seo-guide-2025',
   ],
   [
     'custom-shopify-theme-benefits',
     'shopify-theme-vs-custom-development',
+    'shopify-horizon-vs-dawn-2027',
     'how-to-hire-shopify-developer-guide',
     'shopify-ultimate-ecommerce-development-guide-2026',
     'shopify-technical-audit-guide',
@@ -51,13 +62,18 @@ const topicGroups = [
     'shopify-metaobjects-complete-guide-2026',
     'shopify-combined-listings-guide-2026',
     'shopify-custom-shipping-rates-guide',
+    'shopify-checkout-extensibility-ui-components-2026',
+    'shopify-immersive-commerce-3d-ar-guide',
   ],
   [
     'shopify-b2b-wholesale-guide-2025',
     'shopify-markets-vs-multistore-architecture-2026',
     'shopify-markets-pro-global-guide',
     'shopify-agentic-storefronts-guide-2026',
+    'shopify-agents-md-ucp-guide',
     'shopify-unified-commerce-pos-guide-2026',
+    'shopify-sidekick-ai-guide-2026',
+    'shopify-ai-tools-guide-2025',
   ],
   [
     'bigcommerce-to-shopify-migration-guide',
@@ -77,26 +93,67 @@ const topicGroups = [
   ],
 ];
 
-const fallbackSlugs = [
-  'shopify-technical-seo-checklist-2026',
-  'shopify-ultimate-ecommerce-development-guide-2026',
-  'shopify-markets-vs-multistore-architecture-2026',
-  'shopify-functions-vs-scripts-migration-guide',
-];
+// Posts whose best next reads cut across the topic groups above.
+const curated = {
+  'shopify-deadlines-2027-checklist': [
+    'shopify-customer-accounts-migration-guide',
+    'shopify-scripttag-deprecation-migration-guide-2026',
+    'shopify-app-conflicts-guide',
+  ],
+  'shopify-agents-md-ucp-guide': [
+    'shopify-agentic-storefronts-guide-2026',
+    'shopify-technical-seo-checklist-2026',
+    'shopify-sidekick-ai-guide-2026',
+  ],
+  'shopify-customer-accounts-migration-guide': [
+    'shopify-deadlines-2027-checklist',
+    'shopify-horizon-vs-dawn-2027',
+    'shopify-checkout-extensibility-ui-components-2026',
+  ],
+  'shopify-horizon-vs-dawn-2027': [
+    'shopify-theme-vs-custom-development',
+    'shopify-customer-accounts-migration-guide',
+    'shopify-speed-optimization-guide',
+  ],
+  'shopify-enquiry-pages-group-orders-gifting': [
+    'shopify-b2b-wholesale-guide-2025',
+    'shopify-cro-playbook',
+    'custom-shopify-theme-benefits',
+  ],
+  'shopify-agentic-storefronts-guide-2026': [
+    'shopify-agents-md-ucp-guide',
+    'shopify-sidekick-ai-guide-2026',
+    'shopify-technical-seo-checklist-2026',
+  ],
+  'shopify-scripttag-deprecation-migration-guide-2026': [
+    'shopify-deadlines-2027-checklist',
+    'shopify-app-conflicts-guide',
+    'shopify-technical-audit-guide',
+  ],
+};
+
+const LINKS_PER_POST = 4;
+
+// How many related-reading blocks already point at each post. Picking the least
+// linked post first spreads links evenly: with a fixed fallback list, one post
+// collected 24 links while others had one, and Google never crawled those.
+const inbound = new Map([...contentBySlug.keys()].map((slug) => [slug, 0]));
 
 function relatedSlugsFor(slug) {
-  const group = topicGroups.find((items) => items.includes(slug)) || [];
-  const picks = group.filter((item) => item !== slug);
+  const picks = (curated[slug] || []).filter((item) => contentBySlug.has(item));
+  const leastLinked = (items) =>
+    [...new Set(items)]
+      .filter((item) => item !== slug && contentBySlug.has(item) && !picks.includes(item))
+      .sort((a, b) => inbound.get(a) - inbound.get(b) || a.localeCompare(b));
 
-  for (const fallback of fallbackSlugs) {
-    if (fallback !== slug && !picks.includes(fallback)) {
-      picks.push(fallback);
-    }
-  }
+  const sameTopic = topicGroups.filter((items) => items.includes(slug)).flat();
+  picks.push(...leastLinked(sameTopic).slice(0, Math.max(0, LINKS_PER_POST - picks.length)));
+  picks.push(
+    ...leastLinked([...contentBySlug.keys()]).slice(0, Math.max(0, LINKS_PER_POST - picks.length))
+  );
 
-  return picks
-    .filter((item) => contentBySlug.has(item))
-    .slice(0, 3);
+  for (const pick of picks) inbound.set(pick, inbound.get(pick) + 1);
+  return picks;
 }
 
 let updatedCount = 0;

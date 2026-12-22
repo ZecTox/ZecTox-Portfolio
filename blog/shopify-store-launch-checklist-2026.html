@@ -99,7 +99,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .toc-list {
@@ -120,7 +120,7 @@
         }
 
         .toc-list a:hover {
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .phase-section {
@@ -133,7 +133,7 @@
         }
 
         .phase-section h2 {
-            color: #008060;
+            color: var(--tone-green);
             margin-top: 0;
             margin-bottom: 20px;
             font-size: 2em;
@@ -256,6 +256,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -288,7 +296,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -297,6 +305,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -310,7 +324,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -818,8 +832,12 @@
 
                     <hr style="margin: 60px 0; border: 0; border-top: 2px solid #e1e3e5;">
 
+                    <aside class="post-service">
+                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
+                    </aside>
+
                     <h2 style="text-align: center; margin-bottom: 20px;">Need Expert Help Launching Your Store?</h2>
-                    <p style="text-align: center; font-size: 1.1em; color: #666; max-width: 700px; margin: 0 auto 30px;">Launching a store is overwhelming. One missed configuration can cost thousands in lost sales. Don't leave it to chance.</p>
+                    <p style="text-align: center; font-size: 1.1em; color: var(--tone-grey); max-width: 700px; margin: 0 auto 30px;">Launching a store is overwhelming. One missed configuration can cost thousands in lost sales. Don't leave it to chance.</p>
                     
                     <div style="background: linear-gradient(135deg, #008060 0%, #004d3d 100%); color: white; padding: 40px; border-radius: 12px; text-align: center;">
                         <h3 style="color: white; margin-top: 0; font-size: 1.8em;">Professional Shopify Store Launch Service</h3>
@@ -845,24 +863,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-seo-guide-2025">The Complete Shopify SEO Guide for 2025</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-app-conflicts-guide" class="related-reading-link">
+                            <a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify App Conflicts: The Silent Killer of Your Conversion Rate</strong>
+                                <strong>Shopify Pre-Checked Checkbox Removal: The 2026 Compliance Deadline You Can't Ignore</strong>
+                            </a>
+                            <a href="/blog/shopify-admin-down-login-issues" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Is Shopify Down? Admin Login Issues Reported (Live Updates & Fixes)</strong>
                             </a>
                             <a href="/blog/shopify-apps-to-delete-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>5 Shopify Apps You Should DELETE Immediately (And How to Replace Them)</strong>
                             </a>
-                            <a href="/blog/shopify-admin-down-login-issues" class="related-reading-link">
+                            <a href="/blog/shopify-subscription-apps-comparison-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Is Shopify Down? Admin Login Issues Reported (Live Updates & Fixes)</strong>
+                                <strong>Shopify Subscription Apps: Recharge vs Bold vs Skio vs Loop</strong>
                             </a>
                         </div>
                     </section>
@@ -899,6 +921,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

@@ -26,6 +26,17 @@ const routes = [
   { url: '/blog', priority: 0.9, changefreq: 'weekly', lastmod: lastChanged('blog/index.html') },
 ];
 
+// Root-level service pages, e.g. figma-to-shopify.html -> /figma-to-shopify
+for (const file of fs.readdirSync(process.cwd()).sort()) {
+  if (!file.endsWith('.html') || ['index.html', '404.html'].includes(file)) continue;
+  routes.push({
+    url: `/${file.replace(/\.html$/, '')}`,
+    priority: 0.9,
+    changefreq: 'monthly',
+    lastmod: lastChanged(file),
+  });
+}
+
 if (fs.existsSync(BLOG_DIR)) {
   for (const file of fs.readdirSync(BLOG_DIR).sort()) {
     if (!file.endsWith('.html') || file === 'index.html') continue;

@@ -162,18 +162,18 @@
             color: white;
             font-weight: 600;
         }
-        .feature-matrix th.shopify-header { background: #5E8E3E; }
+        .feature-matrix th.shopify-header { background: #4a7031; }
         .feature-matrix th.bigcommerce-header { background: #34313F; }
         .feature-matrix th.wix-header { background: #0C6EFC; }
         .feature-matrix td:first-child { text-align: left; font-weight: 500; }
-        .check { color: #008060; font-weight: bold; }
-        .cross { color: #999; }
-        .partial { color: #f49342; }
+        .check { color: var(--tone-green); font-weight: bold; }
+        .cross { color: var(--tone-grey); }
+        .partial { color: var(--tone-orange); }
         .toc { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 24px; margin: 32px 0; }
         .toc h3 { margin-top: 0; }
         .toc ul { list-style: none; padding-left: 0; }
         .toc li { margin: 8px 0; }
-        .toc a { color: #008060; text-decoration: none; }
+        .toc a { color: var(--tone-green); text-decoration: none; }
         .decision-box { background: var(--card-bg); border-left: 4px solid #008060; padding: 24px; margin: 32px 0; border-radius: 0 8px 8px 0; }
         .highlight-stat { background: linear-gradient(135deg, #008060 0%, #00a47c 100%); color: white; padding: 24px; border-radius: 12px; text-align: center; margin: 32px 0; }
         .highlight-stat .number { font-size: 3em; font-weight: 700; display: block; }
@@ -231,6 +231,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -261,7 +269,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -270,6 +278,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -283,7 +297,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -354,7 +368,7 @@
 
                     <div class="comparison-grid">
                         <div class="platform-card" style="border-top: 4px solid #5E8E3E;">
-                            <h4><span style="color: #5E8E3E;">🟢</span> Shopify</h4>
+                            <h4><span style="color: var(--tone-green);">🟢</span> Shopify</h4>
                             <p><strong>Philosophy:</strong> "We handle everything so you can focus on selling."</p>
                             <p><strong>Best For:</strong> DTC brands, dropshippers, omnichannel retail, those who want simplicity with scalability.</p>
                             <p><strong>Market Position:</strong> The default choice. 4.4M+ stores. Massive app ecosystem. Aggressive feature development.</p>
@@ -370,7 +384,7 @@
                         </div>
 
                         <div class="platform-card" style="border-top: 4px solid #0C6EFC;">
-                            <h4><span style="color: #0C6EFC;">🔵</span> Wix eCommerce</h4>
+                            <h4><span style="color: var(--tone-blue);">🔵</span> Wix eCommerce</h4>
                             <p><strong>Philosophy:</strong> "Create a beautiful website that can also sell."</p>
                             <p><strong>Best For:</strong> Small businesses, side hustles, service providers adding products, design-focused brands.</p>
                             <p><strong>Market Position:</strong> Website-first, commerce-second. 500K+ ecommerce sites. Strongest visual builder. Limited for scale.</p>
@@ -383,7 +397,7 @@
                     <p>You're testing an idea. Maybe it's your first online store, a side project, or you're validating a product. Budget is tight, and you need to launch fast without overthinking.</p>
 
                     <div class="stage-section" style="border-left-color: #0C6EFC;">
-                        <h3 style="margin-top: 0; color: #0C6EFC;">🏆 Winner: Wix eCommerce</h3>
+                        <h3 style="margin-top: 0; color: var(--tone-blue);">🏆 Winner: Wix eCommerce</h3>
                         <p><strong>Why Wix at this stage:</strong></p>
                         <ul>
                             <li><strong>Lowest barrier to entry:</strong> $29/month all-in. No hidden costs at this scale.</li>
@@ -526,6 +540,10 @@
                         <li><strong>Headless/custom frontend?</strong> Either works, but BigCommerce has slight API advantages.</li>
                         <li><strong>Omnichannel retail?</strong> Shopify Plus. POS integration is superior.</li>
                     </ul>
+
+                    <aside class="post-service">
+                        <p><strong>Planning a move?</strong> See how I run a <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>, including one with 10,000+ customer records.</p>
+                    </aside>
 
                     <h2 id="feature-matrix">6. Feature Matrix by Need</h2>
 
@@ -848,24 +866,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
+                            <a href="/blog/shopify-plus-migration-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
+                                <strong>Shopify Plus Migration: The ROI Calculator & Technical Checklist</strong>
                             </a>
                             <a href="/blog/woocommerce-to-shopify-migration-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>The Ultimate Guide to Migrating from WooCommerce to Shopify</strong>
                             </a>
-                            <a href="/blog/shopify-plus-migration-guide" class="related-reading-link">
+                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Plus Migration: The ROI Calculator & Technical Checklist</strong>
+                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
+                            </a>
+                            <a href="/blog/shopify-vs-magento-ops-reality-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify vs Magento (Adobe Commerce): The "Ops Reality" Comparison</strong>
                             </a>
                         </div>
                     </section>
@@ -902,6 +924,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

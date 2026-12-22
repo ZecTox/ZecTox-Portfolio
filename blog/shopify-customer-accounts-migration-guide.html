@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>Shopify Customer Accounts: Legacy Upgrade Guide</title>
+    <link href="/styles.css" rel="stylesheet">
+    <!-- Font Awesome is icon-only: load it without blocking first paint -->
+    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
+    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
+                                    <meta name="author" content="Tejas Kedare">
+                                <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Legacy customer accounts are deprecated on Shopify. How to audit custom login pages, flows and apps, test safely, and upgrade with a 30-day fallback.">
+    <meta name="keywords" content="shopify customer accounts migration guide, customer accounts, migration, checkout">
+    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-customer-accounts-migration-guide">
+
+    <!-- Open Graph -->
+                                    <meta property="og:type" content="article">
+                                    <meta property="og:title" content="Shopify Customer Accounts: Legacy Upgrade Guide">
+                                    <meta property="og:description" content="Legacy customer accounts are deprecated on Shopify. How to audit custom login pages, flows and apps, test safely, and upgrade with a 30-day fallback.">
+                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_customer_accounts_migration_guide_banner.webp">
+
+    <!-- JSON-LD Structured Data -->
+                                    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Legacy Customer Accounts Are Deprecated: How to Upgrade Without Surprises",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_customer_accounts_migration_guide_banner.webp",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
+    }
+  },
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-customer-accounts-migration-guide",
+  "description": "Legacy customer accounts are deprecated on Shopify. How to audit custom login pages, flows and apps, test safely, and upgrade with a 30-day fallback.",
+  "wordCount": 1042
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify Customer Accounts: Legacy Upgrade Guide",
+      "item": "https://zectox.is-a.dev/blog/shopify-customer-accounts-migration-guide"
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Tag Manager -->
+                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-customer-accounts-migration-guide">
+                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
+                                <meta name="twitter:card" content="summary_large_image">
+                                <meta name="twitter:title" content="Shopify Customer Accounts: Legacy Upgrade Guide">
+                                <meta name="twitter:description" content="Legacy customer accounts are deprecated on Shopify. How to audit custom login pages, flows and apps, test safely, and upgrade with a 30-day fallback.">
+                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_customer_accounts_migration_guide_banner.webp">
+                                <meta property="article:published_time" content="2026-12-22">
+                                <meta property="article:modified_time" content="2026-12-22">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+    <!-- End Google Tag Manager -->
+<link rel="preload" as="image" href="/blog/images/shopify_customer_accounts_migration_guide_banner.webp" fetchpriority="high">
+</head>
+
+<body>
+    <script>
+      /* Apply the saved colour scheme before first paint, so dark-mode visitors
+         never see a flash of the light theme. Runs before the page is painted
+         because the parser has not reached any visible markup yet. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("nightMode");
+          var dark =
+            saved === null
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : saved === "true";
+          if (dark) document.body.classList.add("night-mode");
+        } catch (e) {}
+      })();
+    </script>
+
+    <div class="page-transition-curtain"></div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="shopify-dashboard">
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+                                <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="night-mode-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Night Mode</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <a href="/" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="/#experience" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="/#projects" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Stores</span>
+                </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
+                <a href="/blog" class="nav-item active">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="/#contact" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </nav>
+
+        <main id="swup" class="main-content transition-fade">
+                                                <header class="header">
+          <!-- Mobile Hamburger Menu -->
+          <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Toggle mobile menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="header-left">
+            <a href="/#overview" class="brand-lockup">
+              <span id="page-title" class="brand-title">Tejas Kedare</span>
+              <span class="brand-subtitle">Shopify Developer Portfolio</span>
+            </a>
+            <nav class="desktop-nav" aria-label="Primary">
+              <a
+                href="/#overview"
+                class="nav-item desktop-nav-link"
+                data-section="overview"
+                >Overview</a
+              >
+              <a
+                href="/#projects"
+                class="nav-item desktop-nav-link"
+                data-section="projects"
+                >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
+              >
+              <a
+                href="/#process"
+                class="nav-item desktop-nav-link"
+                data-section="process"
+                >How I Work</a
+              >
+              <a
+                href="/#testimonials"
+                class="nav-item desktop-nav-link"
+                data-section="testimonials"
+                >Testimonials</a
+              >
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
+              <a
+                href="/#contact"
+                class="nav-item desktop-nav-link"
+                data-section="contact"
+                >Contact</a
+              >
+            </nav>
+          </div>
+          <div class="header-right">
+            <button
+              class="theme-toggle-button"
+              id="themeToggleButton"
+              type="button"
+              aria-label="Toggle Night Mode"
+              aria-pressed="false"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="btn-primary header-cta" href="/#schedule">
+              <i class="fas fa-calendar-check"></i>
+              Book a Call
+            </a>
+          </div>
+        </header>
+
+            <div class="content-wrapper">
+                <article class="article-content">
+                    <div class="article-banner">
+                        <img class="img-fluid" src="/blog/images/shopify_customer_accounts_migration_guide_banner.webp" alt="Passwordless Shopify customer account sign-in with a one-time code" width="1200" height="630" decoding="async" fetchpriority="high">
+                    </div>
+
+                    <div class="article-header">
+                        <span class="post-tag">Migration</span>
+                        <h1>Legacy Customer Accounts Are Deprecated: How to Upgrade Without Surprises</h1>
+                        <div class="article-meta">
+                            <span>By Tejas Kedare</span> • <span>Published: December 22, 2026</span> • <span>5 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="post-prose">
+                        <p class="lead">Shopify's older login system, now called legacy customer accounts, has been deprecated since February 2026. It still works, but it gets no new features and no technical support, and Shopify has said a shutdown date will follow.</p>
+                        <p>The upgrade itself is a setting. The work is in everything that quietly depends on the old pages: a loyalty widget, a wholesale registration form, an email flow, a customer segment. This guide covers how to find those first and switch without surprising your customers.</p>
+
+                        <nav class="post-toc" aria-label="Table of contents">
+                        <h2>In this article</h2>
+                        <ol>
+                        <li><a href="#status">Where things stand</a></li>
+                        <li><a href="#changes">What changes for customers</a></li>
+                        <li><a href="#audit">Step 1: find what depends on the old pages</a></li>
+                        <li><a href="#build">Step 2: rebuild only what earns its place</a></li>
+                        <li><a href="#test">Step 3: test before anyone sees it</a></li>
+                        <li><a href="#switch">Step 4: switch, then watch</a></li>
+                        <li><a href="#faq">Common questions</a></li>
+                        </ol>
+                        </nav>
+
+                        <h2 id="status">Where things stand</h2>
+                        <ul>
+                        <li><strong>February 26, 2026:</strong> Shopify <a href="https://shopify.dev/changelog/legacy-customer-accounts-are-deprecated" target="_blank" rel="noopener noreferrer">deprecated legacy accounts</a>. New stores, and stores not already using them, can no longer choose them.</li>
+                        <li><strong>July 30, 2026:</strong> themes submitted to the Theme Store <a href="https://shopify.dev/changelog/the-shopify-account-component-for-customer-accounts-is-now-a-theme-store-requirement" target="_blank" rel="noopener noreferrer">must include the new account component</a> and no longer need the old templates.</li>
+                        <li><strong>Shutdown date:</strong> promised for "later in 2026". I had not found one published as of December 22, 2026, so be sceptical of any article that quotes an exact day.</li>
+                        </ul>
+                        <div class="post-note is-warning"><h3>You can be upgraded by accident</h3><p>Shopify's changelog says that a store on legacy accounts which moves to a theme without the legacy files is <strong>automatically upgraded</strong>. If a redesign or theme change is planned for 2027, treat the account upgrade as part of that project.</p></div>
+
+                        <h2 id="changes">What changes for customers</h2>
+                        <div class="post-table"><table>
+                        <thead><tr><th>Area</th><th>Legacy accounts</th><th>Customer accounts</th></tr></thead>
+                        <tbody>
+                        <tr><td>Signing in</td><td>Email and password</td><td>One-time code by email, with optional Google or Facebook sign-in</td></tr>
+                        <tr><td>Returns and store credit</td><td>Usually needs an app</td><td>Built in</td></tr>
+                        <tr><td>Design</td><td>Theme templates and Liquid</td><td>Checkout and accounts editor, with app blocks</td></tr>
+                        <tr><td>Address</td><td>Your store's domain</td><td>A shopify.com address until you connect a subdomain</td></tr>
+                        <tr><td>Theme updates</td><td>Can affect account pages</td><td>Managed separately from the theme</td></tr>
+                        </tbody></table></div>
+                        <p>The passwordless sign-in is the change people notice. It ends password reset tickets, but it makes email delivery critical: if the code lands in spam, the customer cannot get in.</p>
+
+                        <h2 id="audit">Step 1: find what depends on the old pages</h2>
+                        <p>Go through this list before you change any setting.</p>
+                        <ul>
+                        <li><strong>Theme editor.</strong> Open the page menu, choose Legacy customer accounts and review each template: account, activate, addresses, login, order, register and reset password.</li>
+                        <li><strong>Theme code.</strong> Look in <code>templates/customers</code> for custom fields, tags, links and app snippets.</li>
+                        <li><strong>Pop-up logins.</strong> Shopify redirects the old account links for you, but a custom sign-in modal or a separate registration page may need to be removed from the theme by hand.</li>
+                        <li><strong>Registration questions.</strong> If your form asks for a birthday, GST number or business name, decide where that will be collected. Shopify suggests an optional form at first sign-in.</li>
+                        <li><strong>Flows and segments.</strong> Automations that use the "Customer account disabled" trigger are not supported. Segments using the disabled, invited or declined statuses will shift as customers sign in.</li>
+                        <li><strong>Single sign-on.</strong> Stores already using Multipass on Shopify Plus <a href="https://shopify.dev/docs/api/customer-authentication/multipass" target="_blank" rel="noopener noreferrer">keep it after upgrading</a>. It is not available to new stores, which should connect an identity provider.</li>
+                        </ul>
+                        <p>Sidekick can list theme and app customisations for you, but Shopify notes that it does not check Flow workflows or segments. Do those two yourself.</p>
+
+                        <h2 id="build">Step 2: rebuild only what earns its place</h2>
+                        <p>For each item, choose one of four outcomes: Shopify does it already, an app block does it, a custom extension is needed, or nobody will miss it. In my view the last category should be your biggest. Account pages collect years of forgotten links.</p>
+                        <p>In <strong>Settings &gt; Checkout</strong>, duplicate your current configuration and work on the copy. Add app blocks, check your logo and colours, and preview it on mobile. When searching the App Store, filter by "Works with: Customer accounts".</p>
+                        <p>Then do two small jobs that make a real difference:</p>
+                        <ol>
+                        <li><strong>Connect a subdomain</strong> such as <code>account.yourstore.com</code>, so customers are not sent to an address they do not recognise.</li>
+                        <li><strong>Check your sender email.</strong> Sign-in codes come from it, so confirm that it works and that your domain is authenticated.</li>
+                        </ol>
+
+                        <h2 id="test">Step 3: test before anyone sees it</h2>
+                        <p>Publishing the configuration does not switch your storefront over. Your store keeps linking to the old accounts until you complete the final upgrade, so there is a safe window for testing. Copy the new account URL from <strong>Settings &gt; Customer accounts</strong> and try:</p>
+                        <div class="post-card"><ul>
+                        <li>Signing in with Gmail, Outlook and one company email address, timing how long the code takes</li>
+                        <li>Viewing an old order, a recent order and an order with a refund</li>
+                        <li>Starting a return, if you offer them</li>
+                        <li>Managing a subscription, checking loyalty points and spending store credit</li>
+                        <li>Signing in as a wholesale customer, if you sell B2B</li>
+                        <li>Repeating the main steps on a real phone</li>
+                        </ul></div>
+
+                        <h2 id="switch">Step 4: switch, then watch</h2>
+                        <p>Pick a quiet weekday, not the morning of a sale. Shopify currently lets you <a href="https://help.shopify.com/en/manual/customers/customer-accounts/upgrade" target="_blank" rel="noopener noreferrer">revert within 30 days</a>. That is a safety net, not a plan, so use the time to look for problems.</p>
+                        <p>Tell customers in one sentence, on the login link or in your next newsletter: "Signing in is simpler now. Enter your email and we will send you a code. No password needed." Brief your support team with the same line.</p>
+                        <p>In the first two weeks, watch support messages that mention login, the share of orders placed by signed-in customers, and any integration that reads customer status. One detail for developers: since October 2026 a customer's first sign-in <a href="https://shopify.dev/changelog/first-sign-ins-to-new-customer-accounts-now-set-customer-state-and-send-customers-enable" target="_blank" rel="noopener noreferrer">sets their state to enabled and sends the related webhooks</a>. A welcome email attached to that event could go to long-standing customers.</p>
+
+                        <h2 id="faq">Common questions</h2>
+                        <h3>Will customers lose their order history?</h3>
+                        <p>Orders belong to the customer record, not the login page. Even so, check a few real accounts during testing, particularly people who have ordered with more than one email address.</p>
+                        <h3>Do customers need to register again?</h3>
+                        <p>No. They enter their email and use the code they receive.</p>
+                        <h3>Can I still customise the sign-in page?</h3>
+                        <p>Only the logo, colours, fonts and a brand image. App blocks cannot be added to the sign-in page itself.</p>
+                        <h3>Should I wait for the official date?</h3>
+                        <p>I would not. A store with little customisation can do this calmly now. A store with a lot of customisation needs the extra time most.</p>
+                    </div>
+
+                    <div class="post-cta">
+                        <h2>Want a second pair of eyes on your store?</h2>
+                        <p>Book a free 30-minute call. We will look at your setup together and you will leave knowing what needs doing, and what does not.</p>
+                        <a href="/#schedule" class="btn-primary">Book a Call</a>
+                    </div>
+                                        <section class="related-reading" aria-labelledby="related-reading-title">
+                        <div class="related-reading-header">
+                            <p class="related-reading-kicker">Continue reading</p>
+                            <h2 id="related-reading-title">Related Shopify Guides</h2>
+                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
+                        </div>
+                        <div class="related-reading-grid">
+                            <a href="/blog/shopify-deadlines-2027-checklist" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Deadlines in Early 2027: What to Check Before Things Break</strong>
+                            </a>
+                            <a href="/blog/shopify-horizon-vs-dawn-2027" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Horizon vs Dawn: Should You Migrate in 2027?</strong>
+                            </a>
+                            <a href="/blog/shopify-checkout-extensibility-ui-components-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Checkout Extensibility UI Components 2026: The Ultimate Guide</strong>
+                            </a>
+                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+            <footer class="premium-footer">
+            <div class="footer-social">
+              <a
+                href="mailto:tejaskedare.22@gmail.com"
+                class="footer-social-link"
+                title="Email"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/zectox/"
+                target="_blank"
+                class="footer-social-link"
+                title="LinkedIn" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://github.com/ZecTox"
+                target="_blank"
+                class="footer-social-link"
+                title="GitHub" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://zectox.is-a.dev/"
+                target="_blank"
+                class="footer-social-link"
+                title="Website" rel="noopener noreferrer">
+                <i class="fas fa-globe"></i>
+              </a>
+            </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
+            <p class="footer-brand">Tejas Kedare</p>
+            <p class="footer-tagline">
+              Building high-performance ecommerce solutions that drive revenue
+            </p>
+            <p class="footer-copyright">© 2026 All rights reserved</p>
+          </footer>
+        </main>
+    </div>
+
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-ring"></div>
+    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+
+
+    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
+    <script defer src="/script.js"></script>
+</body>
+
+</html>

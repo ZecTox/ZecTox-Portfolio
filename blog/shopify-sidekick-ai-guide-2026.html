@@ -119,7 +119,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .toc-list {
@@ -139,7 +139,7 @@
         }
 
         .toc-list a:hover {
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .comparison-table {
@@ -186,7 +186,7 @@
         .feature-card .feature-icon {
             font-size: 2rem;
             margin-bottom: 12px;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .feature-card h3 {
@@ -218,7 +218,7 @@
 
         .insight-card h3 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .prompt-example {
@@ -235,7 +235,7 @@
             display: block;
             font-size: 0.8rem;
             font-weight: 600;
-            color: #00a872;
+            color: var(--tone-green);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 10px;
@@ -260,7 +260,7 @@
         .result-box::before {
             content: "✅ What Sidekick does: ";
             font-weight: 700;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .tip-box,
@@ -295,7 +295,7 @@
 
         .honest-review-box h3 {
             margin-top: 0;
-            color: #6c5ce7;
+            color: var(--tone-purple);
         }
 
         .capability-row {
@@ -314,9 +314,9 @@
             text-transform: uppercase;
         }
 
-        .badge-works { background: rgba(0, 128, 96, 0.2); color: #00664d; }
-        .badge-partial { background: rgba(255, 165, 0, 0.2); color: #8a5a00; }
-        .badge-limited { background: rgba(255, 92, 0, 0.2); color: #a83d00; }
+        .badge-works { background: rgba(0, 128, 96, 0.2); color: var(--tone-green); }
+        .badge-partial { background: rgba(255, 165, 0, 0.2); color: var(--tone-yellow); }
+        .badge-limited { background: rgba(255, 92, 0, 0.2); color: var(--tone-orange); }
 
         .faq-item {
             margin: 28px 0;
@@ -393,6 +393,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -423,7 +431,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -432,6 +440,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -445,7 +459,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -512,11 +526,11 @@
 
                     <div class="insight-grid">
                         <div class="insight-card">
-                            <h3><i class="fas fa-comments" style="color:#008060; margin-right:8px;"></i>Conversational Mode</h3>
+                            <h3><i class="fas fa-comments" style="color:var(--tone-green); margin-right:8px;"></i>Conversational Mode</h3>
                             <p>You ask Sidekick a question or give it an instruction in plain language. It responds with an explanation, a recommendation, or — when given the right permission — it executes the action directly in your store. This is the core interaction model that has been available since Sidekick launched.</p>
                         </div>
                         <div class="insight-card">
-                            <h3><i class="fas fa-satellite-dish" style="color:#008060; margin-right:8px;"></i>Pulse Mode (New in 2026)</h3>
+                            <h3><i class="fas fa-satellite-dish" style="color:var(--tone-green); margin-right:8px;"></i>Pulse Mode (New in 2026)</h3>
                             <p>Sidekick Pulse runs continuously in the background, monitoring your store's key metrics, inventory levels, conversion funnel health, and marketing performance. It proactively surfaces insights and alerts in the admin notification feed — you don't need to ask the right question because Pulse already knows what to watch for.</p>
                         </div>
                     </div>
@@ -790,6 +804,31 @@
                             Get in Touch
                         </a>
                     </section>
+                                        <section class="related-reading" aria-labelledby="related-reading-title">
+                        <div class="related-reading-header">
+                            <p class="related-reading-kicker">Continue reading</p>
+                            <h2 id="related-reading-title">Related Shopify Guides</h2>
+                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
+                        </div>
+                        <div class="related-reading-grid">
+                            <a href="/blog/shopify-markets-vs-multistore-architecture-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Markets vs. Expansion Stores: The 2026 International Architecture Guide</strong>
+                            </a>
+                            <a href="/blog/shopify-agentic-storefronts-guide-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Agentic Storefronts in 2026: What Merchants Need to Know About AI Shopping</strong>
+                            </a>
+                            <a href="/blog/shopify-agents-md-ucp-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify agents.md and UCP: What AI Agents Already See in Your Store</strong>
+                            </a>
+                            <a href="/blog/shopify-ai-tools-guide-2025" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Boost Sales with Shopify AI: The 2025 Guide to Magic, Sidekick, and Personalization</strong>
+                            </a>
+                        </div>
+                    </section>
                 </article>
             </div>
 
@@ -824,6 +863,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

@@ -5230,3 +5230,968 @@ body.night-mode .case-visit.is-offline:hover {
 .mini-actions > .mini-gallery:not(:only-child) {
     padding: 0 12px;
 }
+
+/* ============================================
+   LAYOUT CORRECTIONS
+   ============================================ */
+
+/* Sections after the testimonials sit in a second, nested .content-wrapper, which
+   doubled the side padding and made the lower half of the page 56px narrower. */
+.content-wrapper .content-wrapper {
+    padding-inline: 0;
+}
+
+/* The bare .section-title rule near the top of this file was written for the old
+   sidebar labels; its uppercase, tracking and indent leaked into page headings. */
+.main-content .section-title {
+    padding: 0;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
+}
+
+.hero-panel-list li span {
+    text-align: left;
+}
+
+a.contact-card {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-card .contact-icon {
+    flex: none;
+}
+
+.contact-card .contact-info {
+    min-width: 0;
+}
+
+.contact-card .contact-info p {
+    overflow-wrap: anywhere;
+}
+
+a.contact-card:focus-visible,
+.testimonials-carousel:focus-visible,
+.faq-trigger:focus-visible,
+.filter-chip:focus-visible,
+.blog-search-input:focus-visible {
+    outline: 3px solid #00a96e;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonials-carousel {
+        overflow-x: auto;
+    }
+}
+
+/* FAQ trigger: a real button that inherits the heading's look. */
+.faq-question {
+    cursor: pointer;
+}
+
+.faq-trigger {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-answer {
+    visibility: hidden;
+}
+
+.faq-item.active .faq-answer {
+    visibility: visible;
+}
+
+.process-num {
+    color: #4a9c84;
+}
+
+body.night-mode .process-num {
+    color: #2f9a74;
+}
+
+/* "View all" tile on the homepage. Was an inline style, which GSAP's clearProps
+   wiped for reduced-motion visitors, leaving raw blue links. */
+.view-all-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #008060 0%, #004d3d 100%);
+}
+
+.view-all-tile .fa-book-open {
+    margin-bottom: 8px;
+    font-size: 2.2em;
+}
+
+.view-all-title {
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.view-all-note {
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+body.night-mode .view-all-tile {
+    color: #ffffff;
+    background: linear-gradient(135deg, #00704f 0%, #003d30 100%);
+}
+
+/* ============================================
+   FEATURED WORK: two lead builds over three supporting ones
+   ============================================ */
+@media (min-width: 1000px) {
+    .featured-work {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .featured-work .case-card {
+        grid-column: span 2;
+    }
+
+    .featured-work .case-card.case-lead {
+        grid-column: span 3;
+    }
+
+    .case-lead .case-body {
+        padding: 28px 30px 30px;
+    }
+
+    .case-lead .case-body h3 {
+        font-size: 28px;
+    }
+
+    .case-lead .case-lede {
+        font-size: 15.5px;
+    }
+}
+
+/* ============================================
+   LATEST POSTS (homepage)
+   ============================================ */
+.latest-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.latest-post {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e3e5e7;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #202223;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.latest-post:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 128, 96, 0.45);
+    box-shadow: 0 20px 46px rgba(15, 23, 42, 0.12);
+}
+
+.latest-post:focus-visible {
+    outline: 3px solid #00a96e;
+    outline-offset: 3px;
+}
+
+.latest-post img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.latest-post-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 20px 22px 22px;
+}
+
+.latest-post-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #006b50;
+}
+
+.latest-post-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.latest-post-text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #4a4f54;
+}
+
+body.night-mode .latest-post {
+    background: #1f1f1f;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e3e3e3;
+}
+
+body.night-mode .latest-post:hover {
+    border-color: rgba(0, 169, 110, 0.55);
+}
+
+body.night-mode .latest-post-tag {
+    color: #00a96e;
+}
+
+body.night-mode .latest-post-text {
+    color: #b8bcc0;
+}
+
+/* ============================================
+   BLOG INDEX: search and topics
+   ============================================ */
+.blog-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.blog-search-input {
+    flex: 1;
+    min-width: 0;
+    color: #202223;
+    font-family: inherit;
+}
+
+.blog-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.blog-search-status {
+    min-height: 1.6em;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #5c5f62;
+}
+
+body.night-mode .blog-search-status {
+    color: #b8bcc0;
+}
+
+.blog-card[hidden] {
+    display: none;
+}
+
+/* ============================================
+   ARTICLE COMPONENTS
+   Shared by posts from December 2026 on, so new articles need no page-level <style>.
+   ============================================ */
+.post-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #008060;
+    color: #ffffff;
+    font-size: 0.82em;
+    font-weight: 600;
+}
+
+.post-toc,
+.post-note,
+.post-card {
+    margin: 28px 0;
+    padding: 22px 24px;
+    border: 1px solid #dfe5e2;
+    border-radius: 12px;
+    background: #f7faf9;
+}
+
+.article-content .post-toc h2,
+.article-content .post-card h3,
+.article-content .post-note h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.article-content .post-toc ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.article-content .post-toc li,
+.article-content .post-card li:last-child,
+.article-content .post-note li:last-child {
+    margin-bottom: 6px;
+}
+
+.article-content .post-note p:last-child,
+.article-content .post-card p:last-child,
+.article-content .post-card ul:last-child {
+    margin-bottom: 0;
+}
+
+.post-note {
+    background: #eef7f3;
+    border-color: #b9dccf;
+}
+
+.post-note.is-warning {
+    background: #fff6ee;
+    border-color: #f2c9a4;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.post-grid .post-card {
+    margin: 0;
+}
+
+.article-content .post-table {
+    margin: 28px 0;
+    overflow-x: auto;
+}
+
+.article-content .post-table table {
+    width: 100%;
+    min-width: 560px;
+    display: table !important;
+    border-collapse: collapse;
+    white-space: normal;
+    font-size: 0.95em;
+}
+
+.article-content .post-table th,
+.article-content .post-table td {
+    padding: 12px 14px;
+    border: 1px solid #dfe3e8;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+}
+
+.article-content .post-table th {
+    background: #006b50;
+    color: #ffffff;
+}
+
+.article-content .post-code {
+    margin: 24px 0;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: #0f1a17;
+    color: #d9f2e8;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-x: auto;
+}
+
+.article-content .post-code code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.article-content .post-prose a,
+.article-content .post-note a,
+.article-content .post-card a {
+    color: #006b50;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.post-cta {
+    margin: 40px 0;
+    padding: 32px;
+    border: 2px solid #008060;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.article-content .post-cta h2 {
+    margin-top: 0;
+}
+
+.article-content .post-cta .btn-primary {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.night-mode .post-toc,
+body.night-mode .post-card {
+    background: #262626;
+    border-color: #404040;
+}
+
+body.night-mode .post-note {
+    background: #17302a;
+    border-color: #2b5c4d;
+}
+
+body.night-mode .post-note.is-warning {
+    background: #35271a;
+    border-color: #6d4b2b;
+}
+
+body.night-mode .article-content .post-table th,
+body.night-mode .article-content .post-table td {
+    border-color: #404040;
+}
+
+body.night-mode .article-content .post-table td {
+    color: #c4c7ca;
+}
+
+body.night-mode .article-content .post-prose a:not(.btn-primary),
+body.night-mode .article-content .post-note a,
+body.night-mode .article-content .post-card a {
+    color: #3ccf9d;
+}
+
+/* ============================================
+   TEXT TONES
+   Accent text colours for articles. Every value clears 4.5:1 on the page
+   surface and on the tinted callouts, in both themes. Use these instead of
+   hard-coded hex values so night mode follows automatically.
+   ============================================ */
+:root {
+    --tone-red: #c02222;
+    --tone-orange: #a03f00;
+    --tone-yellow: #756000;
+    --tone-green: #006b50;
+    --tone-purple: #5a48d6;
+    --tone-blue: #4353a8;
+    --tone-teal: #0b7471;
+    --tone-grey: #5c6166;
+}
+
+body.night-mode {
+    --tone-red: #ff9d9d;
+    --tone-orange: #ffb27a;
+    --tone-yellow: #f0dc7a;
+    --tone-green: #2edc9a;
+    --tone-purple: #beb5ff;
+    --tone-blue: #aab6ff;
+    --tone-teal: #6fdcd9;
+    --tone-grey: #b4bac0;
+}
+
+/* Topic badges on the blog index */
+.project-status.active.badge-brand { background: #00704f; color: #fff; }
+.project-status.active.badge-red { background: #c02222; color: #fff; }
+.project-status.active.badge-orange { background: #b34700; color: #fff; }
+.project-status.active.badge-green { background: #4a7031; color: #fff; }
+.project-status.active.badge-purple { background: #5a48d6; color: #fff; }
+.project-status.active.badge-blue { background: #4353a8; color: #fff; }
+.project-status.active.badge-teal { background: #0b7471; color: #fff; }
+
+.project-status.active { color: #006b50; }
+body.night-mode .project-status.active { color: #2edc9a; }
+body.night-mode .project-status.active[class*="badge-"] { color: #fff; }
+
+.text-brand,
+.text-brand-strong { color: var(--tone-green); }
+body.night-mode .text-brand,
+body.night-mode .text-brand-strong,
+body.night-mode .article-content strong { color: var(--tone-green); }
+
+/* Links inside older articles had no colour of their own */
+.article-content p a:not([class]),
+.article-content li a:not([class]),
+.article-content td a:not([class]) { color: var(--tone-green); }
+
+.article-content .prompt-example p { color: #a8e6cf; }
+
+body.night-mode .resume-info p { color: #b5b5b5; }
+
+/* Highlighted total rows keep a readable surface in night mode */
+.article-content .row-total { background: #f0f0f0; font-weight: 600; }
+body.night-mode .article-content .row-total { background: #2a2a2a; }
+
+/* Copy on a solid green call-to-action band */
+.article-content .band-copy,
+body.night-mode .article-content .band-copy { color: #fff; font-size: 1.2em; }
+
+/* Badges stay on one line beside long card titles */
+.project-header .project-status { flex-shrink: 0; white-space: nowrap; }
+.project-header h3 { min-width: 0; }
+
+/* ============================================
+   SERVICE PAGES
+   Root-level landing pages (figma-to-shopify.html and friends) plus the
+   "What You Can Hire Me For" cards on the homepage.
+   ============================================ */
+.breadcrumbs {
+    padding: 18px 0 0;
+    font-size: 14px;
+    color: #5c5f62;
+}
+
+.breadcrumbs a {
+    color: var(--tone-green);
+}
+
+.service-page .service-hero {
+    padding-top: 16px;
+}
+
+.service-page .hero-panel-eyebrow {
+    font-family: inherit;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    border: 1px solid #e3e5e7;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #202223;
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 128, 96, 0.45);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+.service-card:focus-visible {
+    outline: 3px solid #008060;
+    outline-offset: 3px;
+}
+
+.service-kicker {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tone-green);
+}
+
+.service-card h3 {
+    margin: 0 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.service-card p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #4a4f54;
+}
+
+.service-more {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tone-green);
+}
+
+.service-card.is-lead {
+    border-color: transparent;
+    background: linear-gradient(135deg, #11212a 0%, #12372c 60%, #0f4a38 100%);
+    color: #ffffff;
+}
+
+.service-card.is-lead p {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.service-card.is-lead .service-kicker,
+.service-card.is-lead .service-more {
+    color: #4fe3ab;
+}
+
+.service-answer {
+    max-width: 760px;
+}
+
+.service-answer p {
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3f4449;
+}
+
+.service-answer strong {
+    color: #202223;
+}
+
+.service-answer a,
+.service-foot a,
+.service-list a,
+.service-page .faq-answer a {
+    color: var(--tone-green);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 0 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-list li {
+    padding: 18px 0;
+    border-top: 1px solid #dfe3e8;
+}
+
+.service-list strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    color: #202223;
+}
+
+.service-list span {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a4f54;
+}
+
+.service-table {
+    overflow-x: auto;
+    border: 1px solid #dfe3e8;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.service-table table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.service-table th,
+.service-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e7eaed;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+    color: #3f4449;
+}
+
+.service-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.service-table td:first-child {
+    font-weight: 600;
+    color: #202223;
+}
+
+.service-table thead th {
+    background: #006b50;
+    color: #ffffff;
+}
+
+.service-foot {
+    max-width: 760px;
+    margin: 18px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a4f54;
+}
+
+.service-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.service-quote {
+    margin: 0 0 24px;
+    padding: 0;
+}
+
+.service-answer .service-quote p {
+    margin-bottom: 10px;
+    font-size: 21px;
+    line-height: 1.55;
+    color: #202223;
+}
+
+.service-quote cite {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--tone-green);
+}
+
+.service-cta {
+    padding: 48px 32px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #11212a 0%, #12372c 60%, #0f4a38 100%);
+    text-align: center;
+}
+
+.service-cta h2 {
+    margin: 0 0 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.service-cta p {
+    max-width: 620px;
+    margin: 0 auto 26px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.service-cta .hero-buttons {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+a.hero-proof-item {
+    border-color: rgba(79, 227, 171, 0.6);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+a.hero-proof-item:hover {
+    background: rgba(79, 227, 171, 0.18);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 26px;
+    margin-bottom: 26px;
+    padding: 0 20px;
+}
+
+.footer-links a {
+    padding: 4px 0;
+    font-size: 14px;
+    color: #3f4449;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--tone-green);
+    text-decoration: underline;
+}
+
+/* Guides grouped by topic, so every article is one click from the homepage */
+.guide-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 28px 36px;
+    margin-top: 32px;
+}
+
+.guide-index h3 {
+    margin: 0 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.guide-index ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-index a {
+    display: block;
+    padding: 7px 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #3f4449;
+    text-decoration: none;
+}
+
+.guide-index a:hover {
+    color: var(--tone-green);
+    text-decoration: underline;
+}
+
+.post-service {
+    margin: 36px 0;
+    padding: 22px 24px;
+    border-left: 4px solid #008060;
+    border-radius: 0 12px 12px 0;
+    background: #eef7f3;
+}
+
+.article-content .post-service p {
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .service-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.night-mode .breadcrumbs,
+body.night-mode .footer-links a,
+body.night-mode .guide-index a,
+body.night-mode .service-foot,
+body.night-mode .service-answer p,
+body.night-mode .service-list span,
+body.night-mode .service-card p {
+    color: #b9bfc4;
+}
+
+body.night-mode .footer-links a:hover,
+body.night-mode .guide-index a:hover {
+    color: var(--tone-green);
+}
+
+body.night-mode .service-card:not(.is-lead) {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: #1f1f1f;
+    color: #e8eaec;
+}
+
+body.night-mode .service-answer strong,
+body.night-mode .service-answer .service-quote p,
+body.night-mode .service-list strong,
+body.night-mode .guide-index h3 {
+    color: #e8eaec;
+}
+
+body.night-mode .service-list li {
+    border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+body.night-mode .service-table {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #1f1f1f;
+}
+
+body.night-mode .service-table td {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    color: #c4c7ca;
+}
+
+body.night-mode .service-table td:first-child {
+    color: #e8eaec;
+}
+
+body.night-mode .post-service {
+    background: #17302a;
+}
+
+/* Live example in /blog/shopify-menu-sparkle-animation. Keep in step with the
+   code printed in that article. */
+.sparkle-demo {
+    margin: 28px 0;
+    padding: 46px 20px;
+    border: 1px solid #dfe5e2;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.sparkle {
+    position: relative;
+    display: inline-block;
+}
+
+.article-content .sparkle-demo .sparkle {
+    color: #b30d28;
+    text-decoration: none;
+}
+
+.sparkle__stars i {
+    position: absolute;
+    width: 0.7em;
+    height: 0.7em;
+    background: currentColor;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    opacity: 0;
+    pointer-events: none;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle__stars i:nth-child(1) { top: -0.5em; left: -0.7em; }
+.sparkle__stars i:nth-child(2) { top: -0.6em; right: -0.4em; animation-delay: 0.7s; }
+.sparkle__stars i:nth-child(3) { bottom: -0.4em; right: -0.8em; animation-delay: 1.4s; }
+
+@keyframes sparkle {
+    0%, 40%, 100% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+    18% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sparkle__stars i { animation: none; opacity: 1; }
+}
+
+body.night-mode .sparkle-demo {
+    border-color: #404040;
+    background: #262626;
+}
+
+body.night-mode .article-content .sparkle-demo .sparkle {
+    color: #ff9aa8;
+}
+
+/* Even rows on wide screens: two case studies, four steps, six guide groups */
+@media (min-width: 1100px) {
+    .service-page .featured-work {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-page .featured-work .case-card {
+        grid-column: auto;
+    }
+
+    .service-page .process-steps:has(> :nth-child(4)) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .guide-index {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

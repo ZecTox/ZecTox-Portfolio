@@ -99,7 +99,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .toc-list {
@@ -120,7 +120,7 @@
         }
 
         .toc-list a:hover {
-            color: #008060;
+            color: var(--tone-green);
         }
 
         .code-block {
@@ -213,6 +213,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -245,7 +253,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -254,6 +262,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -267,7 +281,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -403,24 +417,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify Technical SEO Checklist for 2026</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-b2b-wholesale-guide-2025" class="related-reading-link">
+                            <a href="/blog/shopify-unified-commerce-pos-guide-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify B2B for Wholesale in 2026: Markets, Catalogs, and Operational Reality</strong>
-                            </a>
-                            <a href="/blog/shopify-markets-vs-multistore-architecture-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Markets vs. Expansion Stores: The 2026 International Architecture Guide</strong>
+                                <strong>Shopify POS & Unified Commerce: The 2026 Technical Guide</strong>
                             </a>
                             <a href="/blog/shopify-agentic-storefronts-guide-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Shopify Agentic Storefronts in 2026: What Merchants Need to Know About AI Shopping</strong>
+                            </a>
+                            <a href="/blog/shopify-agents-md-ucp-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify agents.md and UCP: What AI Agents Already See in Your Store</strong>
+                            </a>
+                            <a href="/blog/shopify-ai-tools-guide-2025" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Boost Sales with Shopify AI: The 2025 Guide to Magic, Sidekick, and Personalization</strong>
                             </a>
                         </div>
                     </section>
@@ -457,6 +475,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

@@ -124,7 +124,7 @@
             font-weight: 600;
         }
         .comparison-table th:nth-child(2) { background: #5c6ac4; }
-        .comparison-table th:nth-child(3) { background: #47c1bf; }
+        .comparison-table th:nth-child(3) { background: #0b7471; }
         
         .feature-box {
             background: var(--card-bg);
@@ -144,7 +144,7 @@
         }
         .toc ul { list-style: none; padding-left: 0; }
         .toc li { margin: 8px 0; }
-        .toc a { color: #008060; text-decoration: none; font-weight: 500; }
+        .toc a { color: var(--tone-green); text-decoration: none; font-weight: 500; }
         .toc a:hover { text-decoration: underline; }
 
         .pro-con-grid {
@@ -226,6 +226,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -256,7 +264,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -265,6 +273,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -278,7 +292,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -345,13 +359,13 @@
                     <h2 id="definitions">1. Definitions: What Are We Comparing?</h2>
 
                     <div class="feature-box">
-                        <h3 style="margin-top: 0; color: #5c6ac4;">Shopify Markets (Single-Store)</h3>
+                        <h3 style="margin-top: 0; color: var(--tone-blue);">Shopify Markets (Single-Store)</h3>
                         <p><strong>The Setup:</strong> You have one Shopify admin (`brand.com`). You use the "Markets" settings to configure currencies, languages, and pricing tiers for other regions (e.g., `brand.com/fr-fr`, `brand.com/en-gb`).</p>
                         <p><strong>The Promise:</strong> "Global selling from a single button." No cloning themes, no syncing inventory across databases.</p>
                     </div>
 
                     <div class="feature-box">
-                        <h3 style="margin-top: 0; color: #47c1bf;">Expansion Stores (Multi-Store)</h3>
+                        <h3 style="margin-top: 0; color: var(--tone-teal);">Expansion Stores (Multi-Store)</h3>
                         <p><strong>The Setup:</strong> You open physically separate Shopify stores for each region. 
                         <br>Store 1: `brand.com` (US)
                         <br>Store 2: `uk.brand.com` or `brand.co.uk` (Admin 2)
@@ -514,7 +528,7 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
@@ -529,9 +543,13 @@
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Selling Globally in 2025: The Ultimate Guide to Shopify Markets Pro</strong>
                             </a>
-                            <a href="/blog/shopify-agentic-storefronts-guide-2026" class="related-reading-link">
+                            <a href="/blog/shopify-sidekick-ai-guide-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Agentic Storefronts in 2026: What Merchants Need to Know About AI Shopping</strong>
+                                <strong>Shopify Sidekick AI in 2026: What It Can Actually Do for Your Store</strong>
+                            </a>
+                            <a href="/blog/shopify-unified-commerce-pos-guide-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify POS & Unified Commerce: The 2026 Technical Guide</strong>
                             </a>
                         </div>
                     </section>
@@ -568,6 +586,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

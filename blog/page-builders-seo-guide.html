@@ -160,6 +160,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -192,7 +200,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -201,6 +209,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -214,7 +228,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -307,32 +321,32 @@
                                    <tbody>
                                         <tr>
                                              <td class="cell">Mobile PageSpeed Score</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">22</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">22</td>
                                              <td class="cell text-brand">94</td>
                                         </tr>
                                         <tr>
                                              <td class="cell">Largest Contentful Paint</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">5.8s</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">5.8s</td>
                                              <td class="cell text-brand">1.4s</td>
                                         </tr>
                                         <tr>
                                              <td class="cell">Total Blocking Time</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">1,850ms</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">1,850ms</td>
                                              <td class="cell text-brand">120ms</td>
                                         </tr>
                                         <tr>
                                              <td class="cell">DOM Elements</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">4,200+</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">4,200+</td>
                                              <td class="cell text-brand">680</td>
                                         </tr>
                                         <tr>
                                              <td class="cell">JavaScript Size</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">1.2MB</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">1.2MB</td>
                                              <td class="cell text-brand">45KB</td>
                                         </tr>
                                         <tr>
                                              <td class="cell">Monthly App Cost</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">$99/month</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">$99/month</td>
                                              <td class="cell text-brand">$0/month</td>
                                         </tr>
                                    </tbody>
@@ -348,6 +362,10 @@
                               <li><strong>Shogun:</strong> The most enterprise-focused option. It generates relatively cleaner HTML, but the JavaScript payload is still significant. Their "page headless" approach helps, but you're still locked into their ecosystem.</li>
                          </ul>
                          <p>The bottom line: <strong>none of them can match the performance of native Liquid code</strong>. The best page builder output is still 3-5x heavier than hand-written Shopify sections.</p>
+
+                         <aside class="post-service">
+                             <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
+                         </aside>
 
                          <h2>The Solution: Shopify 2.0 "Sections Everywhere"</h2>
                          <p>Since the release of Shopify Online Store 2.0 (OS 2.0), you <strong>do not need page
@@ -389,7 +407,7 @@
                                         <tr>
                                              <td class="cell">Performance Score
                                              </td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">20-40
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">20-40
                                                   (Mobile)</td>
                                              <td class="cell text-brand">
                                                   90-100 (Mobile)</td>
@@ -412,7 +430,7 @@
                                         </tr>
                                         <tr>
                                              <td class="cell">Leftover Code After Uninstall</td>
-                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: #ff4d4d;">Yes, ghost scripts remain</td>
+                                             <td style="padding: 12px; border: 1px solid #e1e3e5; color: var(--tone-red);">Yes, ghost scripts remain</td>
                                              <td class="cell text-brand">No, it's your theme code</td>
                                         </tr>
                                    </tbody>
@@ -458,24 +476,28 @@
                                    <li class="mb-0"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify Technical SEO Checklist for 2026</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-speed-optimization-guide" class="related-reading-link">
+                            <a href="/blog/common-shopify-issues-and-fixes" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>The Ultimate Guide to Shopify Speed Optimization</strong>
+                                <strong>5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)</strong>
                             </a>
-                            <a href="/blog/why-is-my-shopify-store-slow" class="related-reading-link">
+                            <a href="/blog/shopify-speed-score-dropped-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Why Is My Shopify Store So Slow? 15 Hidden Performance Killers Destroying Your Conversions</strong>
+                                <strong>Why Your Shopify Speed Score Dropped in 2026 (And How to Fix It)</strong>
                             </a>
                             <a href="/blog/shopify-technical-seo-checklist-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Shopify Technical SEO Checklist 2026: 10 Steps to Rank #1 on Google</strong>
+                            </a>
+                            <a href="/blog/why-is-my-shopify-store-slow" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Why Is My Shopify Store So Slow? 15 Hidden Performance Killers Destroying Your Conversions</strong>
                             </a>
                         </div>
                     </section>
@@ -512,6 +534,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

@@ -124,6 +124,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -156,7 +164,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -165,6 +173,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -178,7 +192,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -216,25 +230,221 @@
                         <h2>Latest Articles</h2>
                     </div>
 
-                    <div class="search-container" style="margin-bottom: 24px; display: flex; gap: 8px;">
-                        <input type="text" id="blogSearchInput" placeholder="Search for blogs..." style="flex: 1; padding: 12px 16px; border-radius: 8px; border: 2px solid #5c5f62; background-color: var(--card-bg, #ffffff); color: var(--text-primary, #202223); font-size: 1rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#008060'" onblur="this.style.borderColor='#5c5f62'">
-                        <button id="blogSearchBtn" class="btn-primary" style="padding: 12px 24px; font-size: 1rem; border-radius: 8px; height: 100%;">
-                            <i class="fas fa-search"></i> Search
+                    <div class="search-container blog-search" role="search">
+                        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Search articles..." aria-label="Search articles" autocomplete="off">
+                        <button type="button" id="blogSearchBtn" class="btn-primary blog-search-btn">
+                            <i class="fas fa-search" aria-hidden="true"></i> Search
                         </button>
                     </div>
+                    <div class="blog-topics" role="group" aria-label="Browse articles by topic">
+                        <button type="button" class="filter-chip is-active" data-blog-topic="" aria-pressed="true">All</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Figma" aria-pressed="false">Figma</button>
+                        <button type="button" class="filter-chip" data-blog-topic="AI" aria-pressed="false">AI</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Migration" aria-pressed="false">Migration</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Checkout" aria-pressed="false">Checkout</button>
+                        <button type="button" class="filter-chip" data-blog-topic="SEO" aria-pressed="false">SEO</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Speed" aria-pressed="false">Speed</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Apps" aria-pressed="false">Apps</button>
+                        <button type="button" class="filter-chip" data-blog-topic="Theme" aria-pressed="false">Themes</button>
+                    </div>
+                    <p class="blog-search-status" id="blogSearchStatus" role="status"></p>
 
                     <div class="projects-grid" id="blogGrid">
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/figma-to-shopify-cost">
+                            <div class="project-image">
+                                <img src="/blog/images/figma_to_shopify_cost_banner.webp" alt="Illustration of a Figma to Shopify quote broken into sections" width="1200" height="630" fetchpriority="high" decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Figma to Shopify Cost: Real Prices and What Drives Them</h3>
+                                    <span class="project-status active badge-brand">Pricing</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Published prices from $500 to $25,000, why the gap is so wide, and a checklist for comparing two quotes.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Figma</span>
+                                    <span class="tag">Pricing</span>
+                                    <span class="tag">Custom Themes</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    See the Prices
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/figma-to-shopify-guide">
+                            <div class="project-image">
+                                <img src="/blog/images/figma_to_shopify_guide_banner.webp" alt="Figma frames turning into Shopify theme sections" width="1200" height="630" loading="lazy"decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>How to Convert Figma to Shopify: A Step-by-Step Guide</h3>
+                                    <span class="project-status active badge-brand">Step by Step</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>The process I use on real builds: a file checklist, how frames become sections, and a complete section you can copy.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Figma</span>
+                                    <span class="tag">Liquid</span>
+                                    <span class="tag">Custom Themes</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Read the Guide
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-menu-sparkle-animation">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_menu_sparkle_animation_banner.webp" alt="A Shopify menu with stars twinkling around one link" width="1200" height="630" loading="lazy"decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Add a Sparkle Animation to a Shopify Menu Link (No App)</h3>
+                                    <span class="project-status active badge-brand">Tutorial</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Draw attention to one seasonal link with a few lines of CSS. Live demo, full code and a theme editor setting.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Themes</span>
+                                    <span class="tag">CSS</span>
+                                    <span class="tag">Navigation</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Get the Code
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-deadlines-2027-checklist">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_deadlines_2027_checklist_banner.webp" alt="Calendar of Shopify platform deadlines for early 2027" width="1200" height="630" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Shopify Deadlines 2027: What to Fix Before March</h3>
+                                    <span class="project-status active badge-brand">Time-sensitive</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Apps can be removed from your store on January 15 and script tags stop on March 1. The dates that matter and what to check.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Platform Updates</span>
+                                    <span class="tag">Apps</span>
+                                    <span class="tag">2027</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    See the Deadlines
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-agents-md-ucp-guide">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_agents_md_ucp_guide_banner.webp" alt="Terminal window showing a Shopify agents.md file" width="1200" height="630" loading="lazy"decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Shopify agents.md and UCP: What AI Agents See</h3>
+                                    <span class="project-status active badge-brand">New Guide</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Your store already publishes instructions for AI shopping agents. What two live stores return, and what is worth your time.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">AI Commerce</span>
+                                    <span class="tag">UCP</span>
+                                    <span class="tag">agents.md</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Read Guide
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-customer-accounts-migration-guide">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_customer_accounts_migration_guide_banner.webp" alt="Passwordless Shopify customer account sign-in with a one-time code" width="1200" height="630" loading="lazy"decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Shopify Customer Accounts: Legacy Upgrade Guide</h3>
+                                    <span class="project-status active badge-brand">Migration</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Find what depends on the old login pages, test the new accounts safely, and switch with a 30-day fallback.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Customer Accounts</span>
+                                    <span class="tag">Migration</span>
+                                    <span class="tag">Checkout</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Read Upgrade Guide
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-horizon-vs-dawn-2027">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_horizon_vs_dawn_2027_banner.webp" alt="Diagram comparing Dawn sections with Horizon nested theme blocks" width="1200" height="630" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Shopify Horizon vs Dawn: Should You Migrate in 2027?</h3>
+                                    <span class="project-status active badge-brand">Comparison</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>A comparison based on the current source code of both themes, with clear reasons to stay or to move.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Themes</span>
+                                    <span class="tag">Horizon</span>
+                                    <span class="tag">Dawn</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Read Comparison
+                                </div>
+                            </div>
+                        </a></article>
+
+                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-enquiry-pages-group-orders-gifting">
+                            <div class="project-image">
+                                <img src="/blog/images/shopify_enquiry_pages_group_orders_gifting_banner.webp" alt="Enquiry form and chat conversation side by side" width="1200" height="630" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-header">
+                                    <h3>Shopify Enquiry Pages for Group Orders and Gifting</h3>
+                                    <span class="project-status active badge-brand">Case Study</span>
+                                </div>
+                                <div class="project-description">
+                                    <p>Two real stores, two opposite ways to win large custom orders: a five-step form and a prepared WhatsApp chat.</p>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Conversion</span>
+                                    <span class="tag">Forms</span>
+                                    <span class="tag">Case Study</span>
+                                </div>
+                                <div class="btn-secondary btn-block">
+                                    Read Case Study
+                                </div>
+                            </div>
+                        </a></article>
+
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-scripttag-deprecation-migration-guide-2026">
                             <div class="project-image">
                                 <img src="/blog/images/shopify_scripttag_deprecation_2026_banner.webp" alt="Shopify Script Tag deprecation 2026" width="1200" height="630" loading="lazy" decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
-                                    <h3>Shopify Script Tag Deprecation 2026: Migrate Before the October 1 Deadline</h3>
-                                    <span class="project-status active" style="background: #dc2626; color: white;">Urgent</span>
+                                    <h3>Shopify Script Tags Stop on March 1, 2027: Migration Guide</h3>
+                                    <span class="project-status active badge-red">Urgent</span>
                                 </div>
                                 <div class="project-description">
-                                    <p>scriptTagCreate is being blocked October 1, 2026. Full migration guide to Web Pixels and Customer Events — with code examples.</p>
+                                    <p>New script tags are already blocked and existing ones stop loading on March 1, 2027. How to move to Web Pixels and app embeds, with code examples.</p>
                                 </div>
                                 <div class="project-tags">
                                     <span class="tag">Script Tags</span>
@@ -323,7 +533,7 @@
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Metaobject Access in Shopify Functions: Why the 2026 Update Matters</h3>
-                                    <span class="project-status active" style="background: #6c5ce7; color: white;">Developer Update</span>
+                                    <span class="project-status active badge-purple">Developer Update</span>
                                 </div>
                                 <div class="project-description">
                                     <p>What Shopify's April 1, 2026 Functions release changed, why app-owned metaobjects matter, and how to use the new pattern for bundles and pricing logic.</p>
@@ -342,7 +552,7 @@
                         <!-- NEW: BigCommerce to Shopify Migration Guide -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/bigcommerce-to-shopify-migration-guide">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/bigcommerce_to_shopify_migration_banner.webp" alt="BigCommerce to Shopify Migration Guide 2026" width="640" height="640" decoding="async">
+                                <img class="img-cover" src="/blog/images/bigcommerce_to_shopify_migration_banner.webp" alt="BigCommerce to Shopify Migration Guide 2026" width="640" height="640" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -366,12 +576,12 @@
                         <!-- NEW: Speed Score Dropped 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-speed-score-dropped-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_speed_score_dropped_banner.webp" alt="Why Your Shopify Speed Score Dropped" width="640" height="640" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_speed_score_dropped_banner.webp" alt="Why Your Shopify Speed Score Dropped" width="640" height="640" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Why Your Shopify Speed Score Dropped in 2026</h3>
-                                    <span class="project-status active" style="background: #ff5c00; color: white;">Performance</span>
+                                    <span class="project-status active badge-orange">Performance</span>
                                 </div>
                                 <div class="project-description">
                                     <p>8 common causes for sudden speed score drops — from ghost app code to benchmark recalibration — with step-by-step debugging.</p>
@@ -390,12 +600,12 @@
                         <!-- NEW: Custom Shipping Rates Guide -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-custom-shipping-rates-guide">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_custom_shipping_rates_banner.webp" alt="Shopify Custom Shipping Rates Setup" width="640" height="640" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_custom_shipping_rates_banner.webp" alt="Shopify Custom Shipping Rates Setup" width="640" height="640" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Custom Shipping Rates: Pincode, Weight & Zone Guide</h3>
-                                    <span class="project-status active" style="background: #0b8a6e; color: white;">Practical</span>
+                                    <span class="project-status active badge-teal">Practical</span>
                                 </div>
                                 <div class="project-description">
                                     <p>From flat rates to pincode-level pricing. Step-by-step setup for Indian and Australian Shopify stores with real examples.</p>
@@ -414,12 +624,12 @@
                         <!-- NEW: Shopify Checkbox Compliance 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_checkbox_compliance_banner.webp" alt="Shopify Pre-Checked Checkbox Removal 2026" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_checkbox_compliance_banner.webp" alt="Shopify Pre-Checked Checkbox Removal 2026" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Pre-Checked Checkbox Removal: 2026 Deadline</h3>
-                                    <span class="project-status active" style="background: #e03131; color: white;">Critical</span>
+                                    <span class="project-status active badge-red">Critical</span>
                                 </div>
                                 <div class="project-description">
                                     <p>2026 is the deadline. Learn why US state laws and Google Consent Mode v2 make opt-in mandatory for all Shopify stores.</p>
@@ -437,12 +647,12 @@
                         <!-- NEW: Shopify Metaobjects Guide 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-metaobjects-complete-guide-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_metaobjects_banner.webp" alt="Shopify Metaobjects Complete Developer Guide" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_metaobjects_banner.webp" alt="Shopify Metaobjects Complete Developer Guide" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Metaobjects: Complete Developer's Guide</h3>
-                                    <span class="project-status active" style="background: #6c5ce7; color: white;">Deep Dive</span>
+                                    <span class="project-status active badge-purple">Deep Dive</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Build size guides, store locators, team pages, and complex content without apps. The definitive Metaobjects guide.</p>
@@ -460,12 +670,12 @@
                         <!-- NEW: Shopify Functions vs Scripts 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-functions-vs-scripts-migration-guide">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_functions_vs_scripts_banner.webp" alt="Shopify Functions vs Legacy Scripts Migration" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_functions_vs_scripts_banner.webp" alt="Shopify Functions vs Legacy Scripts Migration" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Functions vs. Scripts: 2026 Migration</h3>
-                                    <span class="project-status active" style="background: #e65100; color: white;">Technical</span>
+                                    <span class="project-status active badge-orange">Technical</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Ruby is out. Wasm is in. The definitive consultant's guide to migrating your Plus logic to Shopify Functions.</p>
@@ -484,12 +694,12 @@
                         <!-- NEW: Shopify Combined Listings 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-combined-listings-guide-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_combined_listings_banner.webp" alt="Shopify Combined Listings Guide" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_combined_listings_banner.webp" alt="Shopify Combined Listings Guide" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Combined Listings: End of Variant Bloat</h3>
-                                    <span class="project-status active" style="background: #5c6ac4; color: white;">New Feature</span>
+                                    <span class="project-status active badge-blue">New Feature</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Finally, a native solution for "Separate Colors as Products". How to clean up your catalog architecture in 2026.</p>
@@ -507,12 +717,12 @@
                         <!-- NEW: Shopify Markets vs Multi-Store 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-markets-vs-multistore-architecture-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_markets_vs_multistore_banner.webp" alt="Shopify Markets vs Expansion Stores Architecture" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_markets_vs_multistore_banner.webp" alt="Shopify Markets vs Expansion Stores Architecture" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Markets vs. Expansion Stores: 2026 Guide</h3>
-                                    <span class="project-status active" style="background: #5c6ac4; color: white;">Architecture</span>
+                                    <span class="project-status active badge-blue">Architecture</span>
                                 </div>
                                 <div class="project-description">
                                     <p>One store or many? The definitive consultant's guide to international scaling, SEO trade-offs, and operational reality.</p>
@@ -530,12 +740,12 @@
                         <!-- NEW: Subscription Apps Comparison 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-subscription-apps-comparison-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_subscription_apps_banner.webp" alt="Shopify Subscription Apps Comparison Banner" width="1024" height="1024" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_subscription_apps_banner.webp" alt="Shopify Subscription Apps Comparison Banner" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Subscription Apps: Recharge vs Bold vs Skio vs Loop</h3>
-                                    <span class="project-status active" style="background: #5433FF; color: white;">App Comparison</span>
+                                    <span class="project-status active badge-purple">App Comparison</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Choosing a Shopify subscription app? This comparison covers pricing, checkout integration, migration complexity, and when to use each platform.</p>
@@ -554,12 +764,12 @@
                         <!-- NEW: Shopify vs WooCommerce TCO 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-woocommerce-tco-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_woocommerce_tco_banner.webp" alt="Shopify vs WooCommerce TCO 2026 Comparison" width="1200" height="630" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_woocommerce_tco_banner.webp" alt="Shopify vs WooCommerce TCO 2026 Comparison" width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify vs WooCommerce: Real TCO 2026</h3>
-                                    <span class="project-status active" style="background: #5E8E3E; color: white;">TCO Analysis</span>
+                                    <span class="project-status active badge-green">TCO Analysis</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Beyond "$39 vs free": A 5000-word deep dive into the real Total Cost of Ownership including hosting, plugins, dev time, and hidden costs.</p>
@@ -578,12 +788,12 @@
                         <!-- NEW: Shopify vs BigCommerce vs Wix 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-bigcommerce-vs-wix-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_bigcommerce_wix_banner.webp" alt="Shopify vs BigCommerce vs Wix Growth Stage Guide" width="1200" height="630" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_bigcommerce_wix_banner.webp" alt="Shopify vs BigCommerce vs Wix Growth Stage Guide" width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify vs BigCommerce vs Wix by Growth Stage</h3>
-                                    <span class="project-status active" style="background: #0C6EFC; color: white;">Platform Selection</span>
+                                    <span class="project-status active badge-blue">Platform Selection</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Not which is "best," but which fits YOUR growth stage. From starter MVP to scaling enterprise—the practical decision guide.</p>
@@ -602,12 +812,12 @@
                         <!-- NEW: Shopify vs Magento Ops Reality 2026 -->
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-magento-ops-reality-2026">
                             <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_magento_ops_banner_NEW.webp" alt="Shopify vs Magento Operations Reality" width="1200" height="630" decoding="async">
+                                <img class="img-cover" src="/blog/images/shopify_magento_ops_banner_NEW.webp" alt="Shopify vs Magento Operations Reality" width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify vs Magento: The Ops Reality</h3>
-                                    <span class="project-status active" style="background: #f26322; color: white;">Enterprise</span>
+                                    <span class="project-status active badge-orange">Enterprise</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Security patches, maintenance burden, team costs—the real operational comparison for mid-market brands considering replatforming.</p>
@@ -627,12 +837,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/why-is-my-shopify-store-slow">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_slow_store_banner.webp" alt="Why Is My Shopify Store So Slow?"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Why Is My Shopify Store So Slow? (15 Fixes)</h3>
-                                    <span class="project-status active" style="background: #ff5c00; color: white;">Performance</span>
+                                    <span class="project-status active badge-orange">Performance</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Is your speed score killing your ads? A 4500-word deep dive into image optimization, app bloat, and liquid code fixes.</p>
@@ -652,7 +862,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-theme-vs-custom-development">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/theme_vs_custom_banner.webp" alt="Theme vs Custom Development"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -677,12 +887,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-app-conflicts-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_app_conflicts_banner.webp" alt="Shopify App Conflicts"
-                                    width="1200" height="630" decoding="async">
+                                    width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify App Conflicts: The Silent Killer</h3>
-                                    <span class="project-status active" style="background: #d82c2c; color: white;">Troubleshooting</span>
+                                    <span class="project-status active badge-red">Troubleshooting</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Add to Cart not working? Checkout looping? Learn how to diagnose and fix app conflicts that are costing you sales.</p>
@@ -702,12 +912,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-plus-migration-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_plus_migration_banner.webp" alt="Shopify Plus Migration Guide"
-                                    width="1200" height="630" decoding="async">
+                                    width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Shopify Plus Migration: ROI & Checklist</h3>
-                                    <span class="project-status active" style="background: #7c3aed; color: white;">Enterprise</span>
+                                    <span class="project-status active badge-purple">Enterprise</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Is the $2,500/month fee worth it? Use my ROI calculator and follow the technical migration checklist.</p>
@@ -727,7 +937,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-cro-playbook">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_cro_playbook_banner.webp" alt="Shopify CRO Playbook"
-                                    width="1200" height="630" decoding="async">
+                                    width="1200" height="630" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -751,12 +961,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-ultimate-ecommerce-development-guide-2026">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_ultimate_guide_2026_banner.webp" alt="Ultimate Shopify Guide 2026"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Ultimate Shopify Dev Handbook 2026</h3>
-                                    <span class="project-status active" style="background: #a400b9; color: white;">Masterclass</span>
+                                    <span class="project-status active badge-teal">Masterclass</span>
                                 </div>
                                 <div class="project-description">
                                     <p>The definitive 5000+ word guide to scaling on Shopify. Architecture, Speed, AI, and Enterprise Strategy.</p>
@@ -777,12 +987,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-technical-seo-checklist-2026">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_technical_seo_checklist_banner.webp" alt="Shopify Technical SEO Checklist"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Technical SEO Checklist 2026</h3>
-                                    <span class="project-status active" style="background: #2c6ecb; color: white;">SEO</span>
+                                    <span class="project-status active badge-teal">SEO</span>
                                 </div>
                                 <div class="project-description">
                                     <p>10 actionable steps to fix your rankings. Canonical tags, Sitemap hacks, and JSON-LD schema mastery.</p>
@@ -803,12 +1013,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-store-launch-checklist-2026">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_store_launch_checklist_banner.webp" alt="Shopify Store Launch Checklist"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Fail-Proof Store Launch Checklist</h3>
-                                    <span class="project-status active" style="background: #d63d00; color: white;">Launch</span>
+                                    <span class="project-status active badge-orange">Launch</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Going live? Don't make rookie mistakes. Verify your payments, shipping, and legal pages before day one.</p>
@@ -828,12 +1038,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-unified-commerce-pos-guide-2026">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_unified_commerce_pos_2026_banner.webp" alt="Shopify Unified Commerce Guide"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Unified Commerce 2026: Shopify POS</h3>
-                                    <span class="project-status active" style="background: #004c3f; color: white;">Retail Tech</span>
+                                    <span class="project-status active badge-teal">Retail Tech</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Stop saying "Omnichannel". Learn how to merge online and offline into a single source of truth with Shopify POS in 2026.</p>
@@ -854,12 +1064,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-headless-hydrogen-guide-2026">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_headless_hydrogen_2026_banner.webp" alt="Shopify Headless Hydrogen Guide"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Is Headless Right for You? (2026 Guide)</h3>
-                                    <span class="project-status active" style="background: #3b00b9; color: white;">Hydrogen</span>
+                                    <span class="project-status active badge-teal">Hydrogen</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Sub-second liquid? React-based storefronts? A deep dive into whether you need Shopify Hydrogen's complexity.</p>
@@ -880,12 +1090,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-immersive-commerce-3d-ar-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_immersive_commerce_ar_3d_banner.webp" alt="Shopify Immersive Commerce Guide"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>The Future is Immersive: 3D & AR</h3>
-                                    <span class="project-status active" style="background: #ff5c00; color: white;">Future</span>
+                                    <span class="project-status active badge-orange">Future</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Reduce returns by 40% with Augmented Reality. How to use 3D models and Shoppable Video in 2026.</p>
@@ -905,12 +1115,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-ai-tools-guide-2025">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_ai_2025_banner.webp" alt="Shopify AI Tools Guide"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Boost Sales with Shopify AI: The 2025 Guide</h3>
-                                    <span class="project-status active" style="background: #a100ff; color: white;">AI Trend</span>
+                                    <span class="project-status active badge-teal">AI Trend</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Master Shopify Sidekick, Magic, and AI personalization. Learn how to automate your business and increase conversion rates in 2025.</p>
@@ -931,7 +1141,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-b2b-wholesale-guide-2025">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_b2b_2025_banner.webp" alt="Shopify B2B Wholesale"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -957,12 +1167,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-markets-pro-global-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_markets_pro_banner.webp" alt="Shopify Markets Pro Guide"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Selling Globally in 2025 with Markets Pro</h3>
-                                    <span class="project-status active" style="background: #f49342; color: white;">Global</span>
+                                    <span class="project-status active badge-orange">Global</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Turn on 150+ countries instantly. Learn how to automate duties, taxes, and localization with Shopify Markets Pro.</p>
@@ -981,13 +1191,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-apps-to-delete-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_apps_to_delete_banner.webp" alt="Shopify Apps to Delete"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>5 Shopify Apps You Should DELETE Immediately</h3>
-                                    <span class="project-status active"
-                                        style="background: #ff4d4d; color: white;">Trending</span>
+                                    <span class="project-status active badge-red">Trending</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Stop paying monthly fees for simple features. Discover which 'free' apps are
@@ -1008,13 +1217,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/page-builders-seo-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/page_builders_seo_banner.webp" alt="Page Builder SEO"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Why Page Builders (PageFly/GemPages) Are Destroying Your SEO</h3>
-                                    <span class="project-status active"
-                                        style="background: #ff4d4d; color: white;">Critical</span>
+                                    <span class="project-status active badge-red">Critical</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Is your store slow? Apps like PageFly and Shogun create bloated code that kills
@@ -1037,7 +1245,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/how-to-hire-shopify-developer-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/how-to-hire-shopify-developer-guide.webp"
-                                    alt="How to Hire Shopify Developer" width="1024" height="1024" decoding="async">
+                                    alt="How to Hire Shopify Developer" width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1064,7 +1272,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-technical-audit-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify-technical-audit-guide.webp" alt="Shopify Technical Audit"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1091,7 +1299,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-seo-guide-2025">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_seo_2025_banner.webp" alt="Shopify SEO 2025"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1118,13 +1326,12 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-admin-down-login-issues">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_down_banner.webp" alt="Shopify Admin Down"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
                                     <h3>Is Shopify Down? Admin Login Issues Reported (Live Updates)</h3>
-                                    <span class="project-status active"
-                                        style="background: #ff4d4d; color: white;">Breaking</span>
+                                    <span class="project-status active badge-red">Breaking</span>
                                 </div>
                                 <div class="project-description">
                                     <p>Merchants are reporting admin login issues and 500 errors today. Check live
@@ -1146,7 +1353,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-checkout-extensibility-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/checkout_extensibility_banner.webp" alt="Shopify Checkout Extensibility"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1173,7 +1380,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/common-shopify-issues-and-fixes">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_issues_banner.webp" alt="Shopify Issues and Fixes"
-                                    width="1024" height="1024" decoding="async">
+                                    width="1024" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1196,7 +1403,7 @@
                         <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-speed-optimization-guide">
                             <div class="project-image">
                                 <img class="img-cover" src="/blog/images/shopify_speed_optimization_banner.webp"
-                                    alt="Shopify Speed Optimization" width="1536" height="1024" decoding="async">
+                                    alt="Shopify Speed Optimization" width="1536" height="1024" loading="lazy"decoding="async">
                             </div>
                             <div class="project-content">
                                 <div class="project-header">
@@ -1307,6 +1514,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue
@@ -1330,45 +1543,6 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
     <script defer src="/script.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.getElementById('blogSearchInput');
-            const searchBtn = document.getElementById('blogSearchBtn');
-            const blogCards = document.querySelectorAll('.blog-card');
-
-            function performSearch() {
-                const query = searchInput.value.toLowerCase();
-
-                blogCards.forEach(card => {
-                    const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-                    const description = card.querySelector('.project-description p')?.textContent.toLowerCase() || '';
-                    const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase()).join(' ');
-
-                    const matches = title.includes(query) || description.includes(query) || tags.includes(query);
-
-                    if (matches) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-
-            if (searchInput) {
-                searchInput.addEventListener('input', performSearch);
-                searchInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        performSearch();
-                    }
-                });
-            }
-            if (searchBtn) {
-                searchBtn.addEventListener('click', performSearch);
-            }
-        });
-    </script>
 </body>
 
 </html>

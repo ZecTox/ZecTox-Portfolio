@@ -114,7 +114,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #6c5ce7;
+            color: var(--tone-purple);
         }
 
         .toc-list {
@@ -134,7 +134,7 @@
         }
 
         .toc-list a:hover {
-            color: #6c5ce7;
+            color: var(--tone-purple);
         }
 
         .comparison-table {
@@ -175,7 +175,7 @@
 
         .insight-card h3 {
             margin-top: 0;
-            color: #6c5ce7;
+            color: var(--tone-purple);
         }
 
         .code-block {
@@ -283,6 +283,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -313,7 +321,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -322,6 +330,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -335,7 +349,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -585,7 +599,7 @@ type = "number_integer"</div>
                     <p>If you build Shopify apps or custom storefront logic, this is worth adopting sooner rather than later. The combination of app-owned metaobject access plus scope simplification is one of the clearest signs that Shopify wants structured configuration to be a first-class pattern, not a workaround.</p>
 
                     <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 40px 0; border: 2px solid #6c5ce7; text-align: center;">
-                        <h3 style="margin-top: 0; color: #6c5ce7;">Need Help Building Shopify Functions the Clean Way?</h3>
+                        <h3 style="margin-top: 0; color: var(--tone-purple);">Need Help Building Shopify Functions the Clean Way?</h3>
                         <p style="font-size: 1.05em;">I help merchants, agencies, and app teams design maintainable Shopify Functions, structured config models, and migration plans away from brittle script-era logic.</p>
                         <a href="/#contact" class="btn-primary mt-16">Talk About a Build</a>
                     </div>
@@ -599,24 +613,28 @@ type = "number_integer"</div>
                             <li class="mb-0"><a class="link-brand" href="/blog/shopify-ultimate-ecommerce-development-guide-2026">The Ultimate Shopify Ecommerce Development Guide</a></li>
                         </ul>
                     </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-headless-hydrogen-guide-2026" class="related-reading-link">
+                            <a href="/blog/shopify-immersive-commerce-3d-ar-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Is Headless Right for You? The 2026 Guide to Shopify Hydrogen & Oxygen</strong>
+                                <strong>The Future is Immersive: Boosting Conversions with 3D, AR, and Video in 2026</strong>
+                            </a>
+                            <a href="/blog/shopify-metaobjects-complete-guide-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Metaobjects: The Complete 2026 Developer's Guide to Custom Content Architecture</strong>
                             </a>
                             <a href="/blog/shopify-checkout-extensibility-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>The End of checkout.liquid: The Ultimate Guide to Shopify Checkout Extensibility</strong>
                             </a>
-                            <a href="/blog/shopify-functions-vs-scripts-migration-guide" class="related-reading-link">
+                            <a href="/blog/shopify-combined-listings-guide-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Functions vs. Legacy Scripts: The Complete 2026 Migration Guide</strong>
+                                <strong>Shopify Combined Listings: The Complete 2026 Guide to Multi-Variant Product Architecture</strong>
                             </a>
                         </div>
                     </section>
@@ -653,6 +671,12 @@ type = "number_integer"</div>
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

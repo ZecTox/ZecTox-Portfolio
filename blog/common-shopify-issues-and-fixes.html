@@ -157,6 +157,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -189,7 +197,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -198,6 +206,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -211,7 +225,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -307,6 +321,10 @@
                     <p>I debug the JavaScript events controlling your cart. I ensure that your AJAX cart updates
                         instantly without requiring a page refresh. I also verify that your payment gateways and
                         shipping rules are correctly configured to prevent checkout errors.</p>
+
+                    <aside class="post-service">
+                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
+                    </aside>
 
                     <h2>5. SEO & Indexing Problems</h2>
                     <p><strong>The Problem:</strong> You have great products, but no one can find them. Common Shopify
@@ -416,24 +434,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/shopify-technical-audit-guide">The Complete Shopify Technical Audit Guide</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
+                            <a href="/blog/page-builders-seo-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Why Page Builders (PageFly/GemPages) Are Destroying Your SEO</strong>
+                            </a>
+                            <a href="/blog/shopify-cro-playbook" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)</strong>
+                            </a>
+                            <a href="/blog/shopify-seo-guide-2025" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>The Ultimate Guide to Shopify SEO in 2025: Advanced Strategies for #1 Rankings</strong>
+                            </a>
                             <a href="/blog/shopify-speed-optimization-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>The Ultimate Guide to Shopify Speed Optimization</strong>
-                            </a>
-                            <a href="/blog/why-is-my-shopify-store-slow" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Why Is My Shopify Store So Slow? 15 Hidden Performance Killers Destroying Your Conversions</strong>
-                            </a>
-                            <a href="/blog/shopify-technical-seo-checklist-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Technical SEO Checklist 2026: 10 Steps to Rank #1 on Google</strong>
                             </a>
                         </div>
                     </section>
@@ -470,6 +492,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

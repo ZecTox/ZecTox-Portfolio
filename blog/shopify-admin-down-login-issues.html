@@ -99,13 +99,13 @@
           }
 
           .status-box h3 {
-               color: #ff4d4d;
+               color: var(--tone-red);
                margin-top: 0;
           }
 
           .update-timestamp {
                font-size: 0.9em;
-               color: #888;
+               color: var(--tone-grey);
                margin-bottom: 10px;
                display: block;
           }
@@ -191,6 +191,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -223,7 +231,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -232,6 +240,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -245,7 +259,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -318,7 +332,7 @@
                               <h3>1. Check the Official Status Page</h3>
                               <p>Always verify with the source of truth. Go to <a href="https://www.shopifystatus.com/"
                                         target="_blank"
-                                        style="color: #008060; text-decoration: underline;" rel="noopener noreferrer">www.shopifystatus.com</a>.
+                                        style="color: var(--tone-green); text-decoration: underline;" rel="noopener noreferrer">www.shopifystatus.com</a>.
                                    If you see red or yellow bars next to "Admin," it is a confirmed platform issue.</p>
                          </div>
 
@@ -410,7 +424,7 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/why-is-my-shopify-store-slow">Why Is My Shopify Store Slow? The Complete Performance Guide</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
@@ -424,6 +438,10 @@
                             <a href="/blog/shopify-apps-to-delete-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>5 Shopify Apps You Should DELETE Immediately (And How to Replace Them)</strong>
+                            </a>
+                            <a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Pre-Checked Checkbox Removal: The 2026 Compliance Deadline You Can't Ignore</strong>
                             </a>
                             <a href="/blog/shopify-store-launch-checklist-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
@@ -464,6 +482,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

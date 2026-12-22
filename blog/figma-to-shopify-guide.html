@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>How to Convert Figma to Shopify: A Step-by-Step Guide</title>
+    <link href="/styles.css" rel="stylesheet">
+    <!-- Font Awesome is icon-only: load it without blocking first paint -->
+    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
+    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
+                                    <meta name="author" content="Tejas Kedare">
+                                <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="How to convert a Figma design into a Shopify theme: preparing the file, mapping frames to sections, working Liquid code, real product data and final checks.">
+    <meta name="keywords" content="figma to shopify guide, figma, liquid, custom themes">
+    <link rel="canonical" href="https://zectox.is-a.dev/blog/figma-to-shopify-guide">
+
+    <!-- Open Graph -->
+                                    <meta property="og:type" content="article">
+                                    <meta property="og:title" content="How to Convert Figma to Shopify: A Step-by-Step Guide">
+                                    <meta property="og:description" content="How to convert a Figma design into a Shopify theme: preparing the file, mapping frames to sections, working Liquid code, real product data and final checks.">
+                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/figma_to_shopify_guide_banner.webp">
+
+    <!-- JSON-LD Structured Data -->
+                                    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Convert a Figma Design to Shopify, Step by Step",
+  "image": "https://zectox.is-a.dev/blog/images/figma_to_shopify_guide_banner.webp",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
+    }
+  },
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/figma-to-shopify-guide",
+  "description": "How to convert a Figma design into a Shopify theme: preparing the file, mapping frames to sections, working Liquid code, real product data and final checks.",
+  "wordCount": 1146
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Convert Figma to Shopify: A Step-by-Step Guide",
+      "item": "https://zectox.is-a.dev/blog/figma-to-shopify-guide"
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Tag Manager -->
+                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/figma-to-shopify-guide">
+                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
+                                <meta name="twitter:card" content="summary_large_image">
+                                <meta name="twitter:title" content="How to Convert Figma to Shopify: A Step-by-Step Guide">
+                                <meta name="twitter:description" content="How to convert a Figma design into a Shopify theme: preparing the file, mapping frames to sections, working Liquid code, real product data and final checks.">
+                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/figma_to_shopify_guide_banner.webp">
+                                <meta property="article:published_time" content="2026-12-22">
+                                <meta property="article:modified_time" content="2026-12-22">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+    <!-- End Google Tag Manager -->
+<link rel="preload" as="image" href="/blog/images/figma_to_shopify_guide_banner.webp" fetchpriority="high">
+</head>
+
+<body>
+    <script>
+      /* Apply the saved colour scheme before first paint, so dark-mode visitors
+         never see a flash of the light theme. Runs before the page is painted
+         because the parser has not reached any visible markup yet. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("nightMode");
+          var dark =
+            saved === null
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : saved === "true";
+          if (dark) document.body.classList.add("night-mode");
+        } catch (e) {}
+      })();
+    </script>
+
+    <div class="page-transition-curtain"></div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="shopify-dashboard">
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+                                <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="night-mode-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Night Mode</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <a href="/" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="/#experience" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="/#projects" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Stores</span>
+                </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
+                <a href="/blog" class="nav-item active">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="/#contact" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </nav>
+
+        <main id="swup" class="main-content transition-fade">
+                                                <header class="header">
+          <!-- Mobile Hamburger Menu -->
+          <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Toggle mobile menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="header-left">
+            <a href="/#overview" class="brand-lockup">
+              <span id="page-title" class="brand-title">Tejas Kedare</span>
+              <span class="brand-subtitle">Shopify Developer Portfolio</span>
+            </a>
+            <nav class="desktop-nav" aria-label="Primary">
+              <a
+                href="/#overview"
+                class="nav-item desktop-nav-link"
+                data-section="overview"
+                >Overview</a
+              >
+              <a
+                href="/#projects"
+                class="nav-item desktop-nav-link"
+                data-section="projects"
+                >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
+              >
+              <a
+                href="/#process"
+                class="nav-item desktop-nav-link"
+                data-section="process"
+                >How I Work</a
+              >
+              <a
+                href="/#testimonials"
+                class="nav-item desktop-nav-link"
+                data-section="testimonials"
+                >Testimonials</a
+              >
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
+              <a
+                href="/#contact"
+                class="nav-item desktop-nav-link"
+                data-section="contact"
+                >Contact</a
+              >
+            </nav>
+          </div>
+          <div class="header-right">
+            <button
+              class="theme-toggle-button"
+              id="themeToggleButton"
+              type="button"
+              aria-label="Toggle Night Mode"
+              aria-pressed="false"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="btn-primary header-cta" href="/#schedule">
+              <i class="fas fa-calendar-check"></i>
+              Book a Call
+            </a>
+          </div>
+        </header>
+
+            <div class="content-wrapper">
+                <article class="article-content">
+                    <div class="article-banner">
+                        <img class="img-fluid" src="/blog/images/figma_to_shopify_guide_banner.webp" alt="Figma frames turning into Shopify theme sections" width="1200" height="630" decoding="async" fetchpriority="high">
+                    </div>
+
+                    <div class="article-header">
+                        <span class="post-tag">Figma to Shopify</span>
+                        <h1>How to Convert a Figma Design to Shopify, Step by Step</h1>
+                        <div class="article-meta">
+                            <span>By Tejas Kedare</span> • <span>Published: December 22, 2026</span> • <span>6 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="post-prose">
+                        <p><strong>To convert a Figma design to Shopify, you break the design into sections, set up its colours and type as theme settings, build each section in Liquid with editable options, connect real product data, and check the result against the file.</strong> Figma has no button that does this for you.</p>
+                        <p>I have done this on two stores in very different styles: Aarshaveda, built on the Dawn theme, and Eating for Life Cookbook, built on Savor. This is the process I follow, with the parts that tend to go wrong.</p>
+
+                        <nav class="post-toc" aria-label="Table of contents">
+                        <h2>In this article</h2>
+                        <ol>
+                        <li><a href="#prepare">Step 1: Get the file ready</a></li>
+                        <li><a href="#map">Step 2: Turn frames into sections</a></li>
+                        <li><a href="#tokens">Step 3: Set up colours and type once</a></li>
+                        <li><a href="#build">Step 4: Build each section with editing in mind</a></li>
+                        <li><a href="#data">Step 5: Connect real products</a></li>
+                        <li><a href="#check">Step 6: Compare it with the design</a></li>
+                        <li><a href="#ai">Can AI convert Figma to Shopify?</a></li>
+                        <li><a href="#faq">Common questions</a></li>
+                        </ol>
+                        </nav>
+
+                        <h2 id="prepare">Step 1: Get the file ready</h2>
+                        <p>Most delays come from things the design does not show. Before anyone writes code, check that the file has:</p>
+                        <div class="post-card"><ul>
+                        <li>A phone layout for the homepage and product page at least</li>
+                        <li>Named colour and text styles, instead of one-off values</li>
+                        <li>Repeated items built as components</li>
+                        <li>Hover, selected, sold-out and error states</li>
+                        <li>An empty cart and a search with no results</li>
+                        <li>One example with a very long product name</li>
+                        <li>Original images, and icons as SVG</li>
+                        <li>Licences for any fonts that are not free to use on the web</li>
+                        </ul></div>
+                        <p>Missing items are fine, as long as everyone knows they are missing.</p>
+
+                        <h2 id="map">Step 2: Turn frames into sections</h2>
+                        <p>Go through each page from top to bottom and name every band. Mark the ones that repeat. Then decide what each part becomes:</p>
+                        <div class="post-table"><table>
+                        <thead><tr><th>In the design</th><th>In the theme</th></tr></thead>
+                        <tbody>
+                        <tr><td>A full-width band</td><td>Section</td></tr>
+                        <tr><td>A repeated card, slide or question</td><td>Block</td></tr>
+                        <tr><td>A small part used in many places, such as a price or badge</td><td>Snippet</td></tr>
+                        <tr><td>Details that belong to one product</td><td>Metafield</td></tr>
+                        <tr><td>Content used on several pages, such as a doctor's profile</td><td>Metaobject</td></tr>
+                        </tbody></table></div>
+                        <p>On Aarshaveda, the same doctor profiles appear on the homepage, the collection page and the brand story. Typing them into three sections would mean three places to update. Stored as metaobjects, content like this only needs editing once. My <a href="/blog/shopify-metaobjects-complete-guide-2026">metaobjects guide</a> explains how to set that up.</p>
+                        <div class="post-note"><h3>Check the limits early</h3><p>A page template can hold <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates" target="_blank" rel="noopener noreferrer">25 sections, with 50 blocks in each</a>. Long landing pages can reach that.</p></div>
+
+                        <h2 id="tokens">Step 3: Set up colours and type once</h2>
+                        <p>Take the named styles from Figma and make them theme settings. This goes in <code>config/settings_schema.json</code>:</p>
+                        <div class="post-code" role="region" aria-label="Theme settings example"><pre><code>{
+  "name": "Brand",
+  "settings": [
+    { "type": "color", "id": "brand_primary", "label": "Primary", "default": "#7a332e" },
+    { "type": "color", "id": "brand_surface", "label": "Surface", "default": "#f8f3ee" },
+    { "type": "range", "id": "section_space", "label": "Section spacing",
+      "min": 24, "max": 120, "step": 8, "unit": "px", "default": 80 }
+  ]
+}</code></pre></div>
+                        <p>Then expose them as CSS variables in the theme layout, so every section reads from the same place:</p>
+                        <div class="post-code" role="region" aria-label="CSS variables example"><pre><code>{% style %}
+  :root {
+    --brand-primary: {{ settings.brand_primary }};
+    --brand-surface: {{ settings.brand_surface }};
+    --section-space: {{ settings.section_space }}px;
+  }
+{% endstyle %}</code></pre></div>
+                        <p>If the client changes their brand colour next year, it is one edit.</p>
+
+                        <h2 id="build">Step 4: Build each section with editing in mind</h2>
+                        <p>Here is a small, complete section with a heading and up to six cards. Each card can be added, removed and reordered in the theme editor:</p>
+                        <div class="post-code" role="region" aria-label="Section example"><pre><code>&lt;section class="benefits"&gt;
+  {% if section.settings.heading != blank %}
+    &lt;h2&gt;{{ section.settings.heading | escape }}&lt;/h2&gt;
+  {% endif %}
+  &lt;ul class="benefits__grid"&gt;
+    {% for block in section.blocks %}
+      &lt;li {{ block.shopify_attributes }}&gt;
+        {% if block.settings.image %}
+          {{ block.settings.image
+            | image_url: width: 800
+            | image_tag: loading: 'lazy', widths: '300,500,800',
+              sizes: '(min-width: 750px) 33vw, 100vw' }}
+        {% endif %}
+        &lt;h3&gt;{{ block.settings.title | escape }}&lt;/h3&gt;
+        &lt;div&gt;{{ block.settings.text }}&lt;/div&gt;
+      &lt;/li&gt;
+    {% endfor %}
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+{% stylesheet %}
+  .benefits { padding-block: var(--section-space); }
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+  }
+  .benefits__grid img { width: 100%; height: auto; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Benefits",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Benefit" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Benefits", "blocks": [{ "type": "benefit" }, { "type": "benefit" }] }
+  ]
+}
+{% endschema %}</code></pre></div>
+                        <p>Three details do most of the work. The heading disappears when it is empty, so there is no awkward gap. The grid fits itself to the screen without a fixed column count. Images are requested at sensible sizes, so phones do not download desktop files.</p>
+
+                        <aside class="post-service">
+                            <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
+                        </aside>
+
+                        <h2 id="data">Step 5: Connect real products</h2>
+                        <p>Swap the sample content for live data as early as you can. This is where designs get tested: names are longer, photos have different shapes, and some products have no reviews.</p>
+                        <p>Agree a rule for each case. Limit the title to two lines? Crop images to a square? Hide the rating if there is none? These small decisions separate a store that still looks good in a year from one that only looked good on launch day.</p>
+
+                        <h2 id="check">Step 6: Compare it with the design</h2>
+                        <ol>
+                        <li>Set the browser to the same width as the Figma frame.</li>
+                        <li>Compare spacing, type sizes and image crops, one section at a time.</li>
+                        <li>Then check the widths the design does <em>not</em> show, especially between phone and tablet.</li>
+                        <li>Test on a real phone, with one hand.</li>
+                        <li>Move through the page with only the keyboard.</li>
+                        <li>Ask someone who will run the store to edit a section while you watch.</li>
+                        </ol>
+                        <p>The last one finds more problems than any tool.</p>
+
+                        <h2 id="ai">Can AI convert Figma to Shopify?</h2>
+                        <p>Partly. The <a href="https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server" target="_blank" rel="noopener noreferrer">Figma MCP server</a> lets AI coding tools read a design file directly, and they can write a reasonable first version of a section.</p>
+                        <p>What is left is the part you are paying for: deciding what should be editable, connecting real data, handling awkward content, and making fifteen sections feel like one store. Treat AI output as a draft that someone has to own.</p>
+
+                        <h2 id="faq">Common questions</h2>
+                        <h3>Can I import a Figma file straight into Shopify?</h3>
+                        <p>No. Shopify themes are made of Liquid, CSS and settings, and Figma files are drawings. Plugins and page builders can recreate the look of a page, but you then depend on that tool to edit it.</p>
+                        <h3>Which theme should I start from?</h3>
+                        <p>The one that needs the least undoing. Dawn suited Aarshaveda and Savor suited Eating for Life. For a comparison of Shopify's two main free starting points, read <a href="/blog/shopify-horizon-vs-dawn-2027">Horizon vs Dawn</a>.</p>
+                        <h3>Do I need a developer?</h3>
+                        <p>If you can live with a theme that is close to your design, perhaps not. If the design is approved and has to look the way it was drawn, yes.</p>
+                        <h3>What does it cost?</h3>
+                        <p>It depends mainly on the number of unique sections. See <a href="/blog/figma-to-shopify-cost">what Figma to Shopify costs</a> for published prices.</p>
+                    </div>
+
+                    <div class="post-cta">
+                        <h2>Want a second pair of eyes on your store?</h2>
+                        <p>Book a free 30-minute call. We will look at your setup together and you will leave knowing what needs doing, and what does not.</p>
+                        <a href="/#schedule" class="btn-primary">Book a Call</a>
+                    </div>
+                    <section class="related-reading" aria-labelledby="related-reading-title">
+                        <div class="related-reading-header">
+                            <p class="related-reading-kicker">Continue reading</p>
+                            <h2 id="related-reading-title">Related Shopify Guides</h2>
+                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
+                        </div>
+                        <div class="related-reading-grid">
+                            <a href="/blog/custom-shopify-theme-benefits" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Why Your Brand Needs a Custom Shopify Theme</strong>
+                            </a>
+                            <a href="/blog/figma-to-shopify-cost" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>What Does Figma to Shopify Cost? Real Prices and What Drives Them</strong>
+                            </a>
+                            <a href="/blog/how-to-hire-shopify-developer-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>How to Hire a Shopify Developer: Questions, Rates and Red Flags</strong>
+                            </a>
+                            <a href="/blog/shopify-horizon-vs-dawn-2027" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Horizon vs Dawn: Should You Migrate in 2027?</strong>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+            <footer class="premium-footer">
+            <div class="footer-social">
+              <a
+                href="mailto:tejaskedare.22@gmail.com"
+                class="footer-social-link"
+                title="Email"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/zectox/"
+                target="_blank"
+                class="footer-social-link"
+                title="LinkedIn" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://github.com/ZecTox"
+                target="_blank"
+                class="footer-social-link"
+                title="GitHub" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://zectox.is-a.dev/"
+                target="_blank"
+                class="footer-social-link"
+                title="Website" rel="noopener noreferrer">
+                <i class="fas fa-globe"></i>
+              </a>
+            </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
+            <p class="footer-brand">Tejas Kedare</p>
+            <p class="footer-tagline">
+              Building high-performance ecommerce solutions that drive revenue
+            </p>
+            <p class="footer-copyright">© 2026 All rights reserved</p>
+          </footer>
+        </main>
+    </div>
+
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-ring"></div>
+    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+
+
+    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
+    <script defer src="/script.js"></script>
+</body>
+
+</html>

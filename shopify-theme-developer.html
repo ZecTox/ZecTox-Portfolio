@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>Shopify Theme Developer: Custom Sections and Pages</title>
+    <link href="/styles.css" rel="stylesheet">
+    <!-- Font Awesome is icon-only: load it without blocking first paint -->
+    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
+    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
+                                    <meta name="author" content="Tejas Kedare">
+                                <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hire a Shopify theme developer for custom sections, landing pages, navigation and full theme builds. Real examples, clear process, no page builder apps.">
+    <link rel="canonical" href="https://zectox.is-a.dev/shopify-theme-developer">
+
+    <!-- Open Graph -->
+                                    <meta property="og:type" content="website">
+                                    <meta property="og:title" content="Shopify Theme Developer: Custom Sections and Pages">
+                                    <meta property="og:description" content="Hire a Shopify theme developer for custom sections, landing pages, navigation and full theme builds. Real examples, clear process, no page builder apps.">
+                                    <meta property="og:image" content="https://zectox.is-a.dev/social/shopify-theme-developer.webp">
+
+    <!-- JSON-LD Structured Data -->
+                                    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://zectox.is-a.dev/shopify-theme-developer#webpage",
+      "url": "https://zectox.is-a.dev/shopify-theme-developer",
+      "name": "Shopify Theme Developer: Custom Sections and Pages",
+      "description": "Hire a Shopify theme developer for custom sections, landing pages, navigation and full theme builds. Real examples, clear process, no page builder apps.",
+      "isPartOf": {
+        "@id": "https://zectox.is-a.dev/#website"
+      },
+      "about": {
+        "@id": "https://zectox.is-a.dev/shopify-theme-developer#service"
+      },
+      "breadcrumb": {
+        "@id": "https://zectox.is-a.dev/shopify-theme-developer#breadcrumb"
+      },
+      "primaryImageOfPage": "https://zectox.is-a.dev/social/shopify-theme-developer.webp",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://zectox.is-a.dev/shopify-theme-developer#service",
+      "name": "Shopify theme development",
+      "serviceType": "Shopify theme development",
+      "description": "Hire a Shopify theme developer for custom sections, landing pages, navigation and full theme builds. Real examples, clear process, no page builder apps.",
+      "url": "https://zectox.is-a.dev/shopify-theme-developer",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://zectox.is-a.dev/#service",
+        "name": "Tejas Kedare — Shopify Development",
+        "url": "https://zectox.is-a.dev/",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://zectox.is-a.dev/#person",
+          "name": "Tejas Kedare",
+          "url": "https://zectox.is-a.dev/",
+          "sameAs": [
+            "https://www.linkedin.com/in/zectox/",
+            "https://github.com/ZecTox"
+          ]
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://zectox.is-a.dev/shopify-theme-developer#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://zectox.is-a.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shopify theme development",
+          "item": "https://zectox.is-a.dev/shopify-theme-developer"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Tag Manager -->
+                                    <meta property="og:url" content="https://zectox.is-a.dev/shopify-theme-developer">
+                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
+                                <meta name="twitter:card" content="summary_large_image">
+                                <meta name="twitter:title" content="Shopify Theme Developer: Custom Sections and Pages">
+                                <meta name="twitter:description" content="Hire a Shopify theme developer for custom sections, landing pages, navigation and full theme builds. Real examples, clear process, no page builder apps.">
+                                <meta name="twitter:image" content="https://zectox.is-a.dev/social/shopify-theme-developer.webp">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+    <!-- End Google Tag Manager -->
+<link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+</head>
+
+<body>
+    <script>
+      /* Apply the saved colour scheme before first paint, so dark-mode visitors
+         never see a flash of the light theme. Runs before the page is painted
+         because the parser has not reached any visible markup yet. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("nightMode");
+          var dark =
+            saved === null
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : saved === "true";
+          if (dark) document.body.classList.add("night-mode");
+        } catch (e) {}
+      })();
+    </script>
+
+    <div class="page-transition-curtain"></div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="shopify-dashboard">
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+                                <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="night-mode-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Night Mode</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <a href="/" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="/#experience" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="/#projects" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Stores</span>
+                </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
+                <a href="/blog" class="nav-item">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="/#contact" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </nav>
+
+        <main id="swup" class="main-content transition-fade">
+                                                <header class="header">
+          <!-- Mobile Hamburger Menu -->
+          <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Toggle mobile menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="header-left">
+            <a href="/#overview" class="brand-lockup">
+              <span id="page-title" class="brand-title">Tejas Kedare</span>
+              <span class="brand-subtitle">Shopify Developer Portfolio</span>
+            </a>
+            <nav class="desktop-nav" aria-label="Primary">
+              <a
+                href="/#overview"
+                class="nav-item desktop-nav-link"
+                data-section="overview"
+                >Overview</a
+              >
+              <a
+                href="/#projects"
+                class="nav-item desktop-nav-link"
+                data-section="projects"
+                >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
+              >
+              <a
+                href="/#process"
+                class="nav-item desktop-nav-link"
+                data-section="process"
+                >How I Work</a
+              >
+              <a
+                href="/#testimonials"
+                class="nav-item desktop-nav-link"
+                data-section="testimonials"
+                >Testimonials</a
+              >
+              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a
+                href="/#contact"
+                class="nav-item desktop-nav-link"
+                data-section="contact"
+                >Contact</a
+              >
+            </nav>
+          </div>
+          <div class="header-right">
+            <button
+              class="theme-toggle-button"
+              id="themeToggleButton"
+              type="button"
+              aria-label="Toggle Night Mode"
+              aria-pressed="false"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="btn-primary header-cta" href="/#schedule">
+              <i class="fas fa-calendar-check"></i>
+              Book a Call
+            </a>
+          </div>
+        </header>
+
+            <div class="content-wrapper service-page">
+              <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Shopify theme development</span>
+              </nav>
+              <section class="content-section service-hero">
+                <div class="hero">
+                  <div class="hero-content">
+                    <div class="hero-text">
+                      <h1>Shopify Theme Developer<br><span class="highlight">for Custom Work</span></h1>
+                      <p>New pages, sections and features for the store you already run, written in your theme instead of added with another app. One page or a full rebuild.</p>
+                      <div class="hero-buttons">
+                        <a href="mailto:tejaskedare.22@gmail.com?subject=Shopify%20theme%20development&amp;body=Hi%20Tejas%2C%0A%0AStore%20URL%3A%0AWhat%20I%20would%20like%20built%20or%20changed%3A%0AAn%20example%20I%20like%2C%20if%20any%3A%0ADeadline%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Tell me what you need</a>
+                        <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
+                      </div>
+                    </div>
+                    <div class="hero-panel">
+                      <div class="hero-profile-card">
+                        <div class="hero-panel-card">
+                          <h2 class="hero-panel-eyebrow">Good reasons to get in touch</h2>
+                          <ul class="hero-panel-list">
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Your theme cannot do the layout you need</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>An app does one small job for a monthly fee</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>A campaign needs its own landing page</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Nobody dares touch the theme code</span></li>
+                          </ul>
+                        </div>
+                        <div class="hero-availability-pill"><i class="fas fa-bolt" aria-hidden="true"></i> One page is a perfectly good project</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="proof">
+                <div class="section-title">
+                  <h2>Recent Theme Work</h2>
+                  <p class="section-copy">Two pages added to an established store, and a full storefront.</p>
+                </div>
+                <div class="featured-work">
+                  <article class="case-card">
+                    <div class="case-media"><img src="/project_images/thevarsity.webp" alt="Tailgate Packs page built for The Varsity on Shopify" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
+                    <div class="case-body">
+                      <p class="case-kicker">Custom pages <span aria-hidden="true">·</span> United States</p>
+                      <h3>The Varsity</h3>
+                      <p class="case-lede">A printed-menu style page for Tailgate Packs, a food truck catering page, a restructured menu, and a twinkling star on one seasonal link.</p>
+                      <div class="case-stats">
+                        <div class="case-stat"><strong>2 pages</strong><span>for an existing store</span></div>
+                        <div class="case-stat"><strong>Menu</strong><span>navigation restructured</span></div>
+                        <div class="case-stat"><strong>CSS only</strong><span>star animation</span></div>
+                      </div>
+                      <div class="case-actions">
+                        <a class="case-visit" href="https://thevarsity.com/pages/tailgate-packs" target="_blank" rel="noopener noreferrer">Visit page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="/project_images/thevarsity_design_1.webp" class="case-gallery glightbox" data-gallery="svc-var"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View the work</a>
+                        <a href="/project_images/thevarsity_design_2.webp" class="glightbox is-gallery-item" data-gallery="svc-var" aria-hidden="true" tabindex="-1"></a>
+                        <a href="/project_images/thevarsity_design_3.webp" class="glightbox is-gallery-item" data-gallery="svc-var" aria-hidden="true" tabindex="-1"></a>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="case-card">
+                    <div class="case-media"><img src="/project_images/nourya.webp" alt="Nourya Shopify homepage" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
+                    <div class="case-body">
+                      <p class="case-kicker">Storefront build <span aria-hidden="true">·</span> India</p>
+                      <h3>Nourya</h3>
+                      <p class="case-lede">A ghee and jaggery brand with a tabbed product range, a shoppable lookbook with hotspots, and gift hamper ordering through WhatsApp.</p>
+                      <div class="case-stats">
+                        <div class="case-stat"><strong>Lookbook</strong><span>shoppable hotspots</span></div>
+                        <div class="case-stat"><strong>Quick add</strong><span>with slide-out cart</span></div>
+                        <div class="case-stat"><strong>WhatsApp</strong><span>for gift hampers</span></div>
+                      </div>
+                      <div class="case-actions">
+                        <a class="case-visit" href="https://nourya.in" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="/project_images/nourya_design_1.webp" class="case-gallery glightbox" data-gallery="svc-nou"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View 3 pages</a>
+                        <a href="/project_images/nourya_design_2.webp" class="glightbox is-gallery-item" data-gallery="svc-nou" aria-hidden="true" tabindex="-1"></a>
+                        <a href="/project_images/nourya_design_3.webp" class="glightbox is-gallery-item" data-gallery="svc-nou" aria-hidden="true" tabindex="-1"></a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section class="content-section" id="included">
+                <div class="section-title">
+                  <h2>What I Build</h2>
+                </div>
+                <ul class="service-list">
+                  <li><strong>Custom sections</strong><span>Layouts your theme does not include, editable like any other section.</span></li>
+                  <li><strong>Landing pages</strong><span>Campaign, catering, gifting or wholesale pages with their own template.</span></li>
+                  <li><strong>Product pages</strong><span>Tabs, comparison tables, bundles, size guides and delivery checks.</span></li>
+                  <li><strong>Navigation</strong><span>Menu structure, mega menus and small touches that draw attention to one link.</span></li>
+                  <li><strong>App replacement</strong><span>Simple jobs moved from a paid app into your theme.</span></li>
+                  <li><strong>Full themes</strong><span>New storefronts, including <a href="/figma-to-shopify">builds from a Figma design</a>.</span></li>
+                </ul>
+              </section>
+
+              <section class="content-section" id="choose">
+                <div class="section-title">
+                  <h2>Theme Setting, App or Custom Code?</h2>
+                  <p class="section-copy">Custom code is not always the answer. This is how I decide.</p>
+                </div>
+                <div class="service-table" role="region" aria-label="When to use a setting, an app or custom code" tabindex="0">
+                  <table>
+                    <thead><tr><th scope="col">Option</th><th scope="col">Choose it when</th><th scope="col">Avoid it when</th></tr></thead>
+                    <tbody>
+                      <tr><td>A theme setting</td><td>Your theme already does it and nobody noticed</td><td>You need a layout the theme does not have</td></tr>
+                      <tr><td>An app</td><td>It needs a server, such as subscriptions, reviews or loyalty points</td><td>It only changes how something looks</td></tr>
+                      <tr><td>Custom code</td><td>It is about layout, content or a small interaction, and you want to own it</td><td>The feature needs constant updates from a specialist vendor</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="service-foot">Not sure what your apps are doing? Start with <a href="/blog/shopify-app-conflicts-guide">how app conflicts affect a store</a>.</p>
+              </section>
+
+              <section class="content-section" id="process">
+                <div class="section-title">
+                  <h2>How the Work Runs</h2>
+                </div>
+                <ol class="process-steps">
+                  <li class="process-step"><span class="process-num" aria-hidden="true">01</span><div class="process-body"><h3>A look at your theme</h3><p>I check which theme and version you run, what has been changed before, and which apps touch the same pages.</p><p class="process-out"><strong>You get:</strong> a straight answer on the simplest way to do it.</p></div></li>
+                  <li class="process-step"><span class="process-num" aria-hidden="true">02</span><div class="process-body"><h3>A written scope</h3><p>It says what will be built, what you will be able to edit, the timeline and the price.</p><p class="process-out"><strong>You get:</strong> something you can compare with other quotes.</p></div></li>
+                  <li class="process-step"><span class="process-num" aria-hidden="true">03</span><div class="process-body"><h3>Build, review, publish</h3><p>Work happens on a duplicate theme. You review it on a preview link and we publish when you are happy.</p><p class="process-out"><strong>You get:</strong> documentation, and code you own.</p></div></li>
+                </ol>
+              </section>
+
+              <section class="content-section" id="faq">
+                <div class="section-title">
+                  <h2>Common Questions</h2>
+                </div>
+                <div class="faq-container">
+                  <div class="faq-item">
+                    <div class="faq-question">
+                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-1">Will custom code break when my theme updates?</button></h3>
+                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq-answer-1">
+                      <p>Custom sections live in their own files, so they are kept separate from the theme's original code where possible. Theme updates still need a check on a duplicate copy first, because an update can replace files that were edited directly.</p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <div class="faq-question">
+                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-2">Will custom sections slow my store down?</button></h3>
+                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq-answer-2">
+                      <p>They should not. A well-built section loads only what that page needs. Replacing an app with a section often removes scripts that were loading on every page.</p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <div class="faq-question">
+                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-3">Can my team edit the page afterwards?</button></h3>
+                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq-answer-3">
+                      <p>Yes. Text, images, links, colours and order are set up in the theme editor. You only need a developer for new layouts or behaviour.</p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <div class="faq-question">
+                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-4">Do you use page builders such as PageFly or GemPages?</button></h3>
+                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq-answer-4">
+                      <p>Not for custom work. Sections written for your theme stay in your theme, and they do not depend on a subscription.</p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <div class="faq-question">
+                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-5">Can you work on a theme another developer built?</button></h3>
+                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq-answer-5">
+                      <p>Yes. I read through the existing code first and tell you if anything needs fixing before new work is added.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="related">
+                <div class="section-title">
+                  <h2>Read Next</h2>
+                </div>
+                <div class="service-grid">
+                  <a class="service-card" href="/figma-to-shopify">
+                    <h3>Figma to Shopify</h3>
+                    <p>For a finished design that needs building.</p>
+                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                  </a>
+                  <a class="service-card" href="/blog/shopify-menu-sparkle-animation">
+                    <h3>Add a sparkle to a menu link</h3>
+                    <p>The effect from The Varsity, explained with code.</p>
+                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                  </a>
+                  <a class="service-card" href="/blog/how-to-hire-shopify-developer-guide">
+                    <h3>How to hire a Shopify developer</h3>
+                    <p>Questions to ask anyone, including me.</p>
+                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                  </a>
+                </div>
+              </section>
+
+              <section class="content-section service-end">
+                <div class="service-cta">
+                  <h2>Know what you want built?</h2>
+                  <p>Send your store address and a sentence or two. I will tell you whether it needs a setting, an app or custom code.</p>
+                  <div class="hero-buttons">
+                    <a href="mailto:tejaskedare.22@gmail.com?subject=Shopify%20theme%20development&amp;body=Hi%20Tejas%2C%0A%0AStore%20URL%3A%0AWhat%20I%20would%20like%20built%20or%20changed%3A%0AAn%20example%20I%20like%2C%20if%20any%3A%0ADeadline%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Tell me what you need</a>
+                    <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <footer class="premium-footer">
+            <div class="footer-social">
+              <a
+                href="mailto:tejaskedare.22@gmail.com"
+                class="footer-social-link"
+                title="Email"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/zectox/"
+                target="_blank"
+                class="footer-social-link"
+                title="LinkedIn" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://github.com/ZecTox"
+                target="_blank"
+                class="footer-social-link"
+                title="GitHub" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://zectox.is-a.dev/"
+                target="_blank"
+                class="footer-social-link"
+                title="Website" rel="noopener noreferrer">
+                <i class="fas fa-globe"></i>
+              </a>
+            </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
+            <p class="footer-brand">Tejas Kedare</p>
+            <p class="footer-tagline">
+              Building high-performance ecommerce solutions that drive revenue
+            </p>
+            <p class="footer-copyright">© 2026 All rights reserved</p>
+          </footer>
+        </main>
+    </div>
+
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-ring"></div>
+    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+
+
+    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
+    <script defer src="/script.js"></script>
+</body>
+
+</html>

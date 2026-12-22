@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>Add a Sparkle Animation to a Shopify Menu Link (No App)</title>
+    <link href="/styles.css" rel="stylesheet">
+    <!-- Font Awesome is icon-only: load it without blocking first paint -->
+    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
+    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
+                                    <meta name="author" content="Tejas Kedare">
+                                <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Make one Shopify menu link stand out with a CSS-only star animation. Copy the code, control it from the theme editor, and respect reduced motion.">
+    <meta name="keywords" content="shopify menu sparkle animation, themes, css, navigation">
+    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-menu-sparkle-animation">
+
+    <!-- Open Graph -->
+                                    <meta property="og:type" content="article">
+                                    <meta property="og:title" content="Add a Sparkle Animation to a Shopify Menu Link (No App)">
+                                    <meta property="og:description" content="Make one Shopify menu link stand out with a CSS-only star animation. Copy the code, control it from the theme editor, and respect reduced motion.">
+                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_menu_sparkle_animation_banner.webp">
+
+    <!-- JSON-LD Structured Data -->
+                                    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Add a Sparkle Animation to a Shopify Menu Link",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_menu_sparkle_animation_banner.webp",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
+    }
+  },
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-menu-sparkle-animation",
+  "description": "Make one Shopify menu link stand out with a CSS-only star animation. Copy the code, control it from the theme editor, and respect reduced motion.",
+  "wordCount": 605
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Add a Sparkle Animation to a Shopify Menu Link (No App)",
+      "item": "https://zectox.is-a.dev/blog/shopify-menu-sparkle-animation"
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Tag Manager -->
+                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-menu-sparkle-animation">
+                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
+                                <meta name="twitter:card" content="summary_large_image">
+                                <meta name="twitter:title" content="Add a Sparkle Animation to a Shopify Menu Link (No App)">
+                                <meta name="twitter:description" content="Make one Shopify menu link stand out with a CSS-only star animation. Copy the code, control it from the theme editor, and respect reduced motion.">
+                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_menu_sparkle_animation_banner.webp">
+                                <meta property="article:published_time" content="2026-12-22">
+                                <meta property="article:modified_time" content="2026-12-22">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+    <!-- End Google Tag Manager -->
+<link rel="preload" as="image" href="/blog/images/shopify_menu_sparkle_animation_banner.webp" fetchpriority="high">
+</head>
+
+<body>
+    <script>
+      /* Apply the saved colour scheme before first paint, so dark-mode visitors
+         never see a flash of the light theme. Runs before the page is painted
+         because the parser has not reached any visible markup yet. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("nightMode");
+          var dark =
+            saved === null
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : saved === "true";
+          if (dark) document.body.classList.add("night-mode");
+        } catch (e) {}
+      })();
+    </script>
+
+    <div class="page-transition-curtain"></div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="shopify-dashboard">
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+                                <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="night-mode-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Night Mode</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <a href="/" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="/#experience" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="/#projects" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Stores</span>
+                </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
+                <a href="/blog" class="nav-item active">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="/#contact" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </nav>
+
+        <main id="swup" class="main-content transition-fade">
+                                                <header class="header">
+          <!-- Mobile Hamburger Menu -->
+          <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Toggle mobile menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="header-left">
+            <a href="/#overview" class="brand-lockup">
+              <span id="page-title" class="brand-title">Tejas Kedare</span>
+              <span class="brand-subtitle">Shopify Developer Portfolio</span>
+            </a>
+            <nav class="desktop-nav" aria-label="Primary">
+              <a
+                href="/#overview"
+                class="nav-item desktop-nav-link"
+                data-section="overview"
+                >Overview</a
+              >
+              <a
+                href="/#projects"
+                class="nav-item desktop-nav-link"
+                data-section="projects"
+                >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
+              >
+              <a
+                href="/#process"
+                class="nav-item desktop-nav-link"
+                data-section="process"
+                >How I Work</a
+              >
+              <a
+                href="/#testimonials"
+                class="nav-item desktop-nav-link"
+                data-section="testimonials"
+                >Testimonials</a
+              >
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
+              <a
+                href="/#contact"
+                class="nav-item desktop-nav-link"
+                data-section="contact"
+                >Contact</a
+              >
+            </nav>
+          </div>
+          <div class="header-right">
+            <button
+              class="theme-toggle-button"
+              id="themeToggleButton"
+              type="button"
+              aria-label="Toggle Night Mode"
+              aria-pressed="false"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="btn-primary header-cta" href="/#schedule">
+              <i class="fas fa-calendar-check"></i>
+              Book a Call
+            </a>
+          </div>
+        </header>
+
+            <div class="content-wrapper">
+                <article class="article-content">
+                    <div class="article-banner">
+                        <img class="img-fluid" src="/blog/images/shopify_menu_sparkle_animation_banner.webp" alt="A Shopify menu with stars twinkling around one link" width="1200" height="630" decoding="async" fetchpriority="high">
+                    </div>
+
+                    <div class="article-header">
+                        <span class="post-tag">Theme tutorial</span>
+                        <h1>How to Add a Sparkle Animation to a Shopify Menu Link</h1>
+                        <div class="article-meta">
+                            <span>By Tejas Kedare</span> • <span>Published: December 22, 2026</span> • <span>4 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="post-prose">
+                        <p>A seasonal link in your menu is easy to miss. A few small stars that twinkle around it can fix that without a pop-up or a banner. We added this kind of effect to the Gift Picks link on <a href="https://thevarsity.com/pages/tailgate-packs" target="_blank" rel="noopener noreferrer">The Varsity's website</a>.</p>
+                        <p>It needs no app and no JavaScript. Here is a version I wrote for this article, which you can copy into your own theme:</p>
+                        <div class="sparkle-demo"><a href="#code" class="sparkle">Gift Picks<span class="sparkle__stars" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+
+                        <nav class="post-toc" aria-label="Table of contents">
+                        <h2>In this article</h2>
+                        <ol>
+                        <li><a href="#when">When it is worth using</a></li>
+                        <li><a href="#code">The code</a></li>
+                        <li><a href="#shopify">Adding it to one link in Shopify</a></li>
+                        <li><a href="#care">Three things to get right</a></li>
+                        <li><a href="#faq">Common questions</a></li>
+                        </ol>
+                        </nav>
+
+                        <h2 id="when">When it is worth using</h2>
+                        <p>Movement attracts attention, so it only works if there is very little of it. Good uses are a holiday collection, a new launch or a short sale. One link at a time, and take it off when the season ends.</p>
+                        <p>If three links sparkle, none of them stands out.</p>
+
+                        <h2 id="code">The code</h2>
+                        <h3>1. The markup</h3>
+                        <p>The stars sit inside the link. They are decoration, so <code>aria-hidden</code> keeps screen readers from announcing them:</p>
+                        <div class="post-code" role="region" aria-label="HTML example"><pre><code>&lt;span class="sparkle"&gt;
+  Gift Picks
+  &lt;span class="sparkle__stars" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre></div>
+                        <h3>2. The CSS</h3>
+                        <p>Each star is a square cut into a four-pointed shape with <code>clip-path</code>. The stars use <code>em</code> units, so they scale with your menu text, and <code>currentColor</code>, so they match it:</p>
+                        <div class="post-code" role="region" aria-label="CSS example"><pre><code>.sparkle { position: relative; display: inline-block; }
+
+.sparkle__stars i {
+  position: absolute;
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%,
+                     50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle__stars i:nth-child(1) { top: -0.5em; left: -0.7em; }
+.sparkle__stars i:nth-child(2) { top: -0.6em; right: -0.4em; animation-delay: 0.7s; }
+.sparkle__stars i:nth-child(3) { bottom: -0.4em; right: -0.8em; animation-delay: 1.4s; }
+
+@keyframes sparkle {
+  0%, 40%, 100% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  18% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle__stars i { animation: none; opacity: 1; }
+}</code></pre></div>
+
+                        <aside class="post-service">
+                            <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
+                        </aside>
+
+                        <h2 id="shopify">Adding it to one link in Shopify</h2>
+                        <p>You do not want to edit code every season. Add a setting to your header section, so the team can type the name of the link that should sparkle:</p>
+                        <div class="post-code" role="region" aria-label="Section setting example"><pre><code>{
+  "type": "text",
+  "id": "sparkle_link",
+  "label": "Sparkle this menu link",
+  "info": "Type the link name exactly. Leave empty to turn it off."
+}</code></pre></div>
+                        <p>Then find where your theme prints each menu link and replace the title with this:</p>
+                        <div class="post-code" role="region" aria-label="Liquid example"><pre><code>{% if section.settings.sparkle_link != blank
+  and link.title == section.settings.sparkle_link %}
+  &lt;span class="sparkle"&gt;{{ link.title | escape }}
+    &lt;span class="sparkle__stars" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;/span&gt;
+{% else %}
+  {{ link.title | escape }}
+{% endif %}</code></pre></div>
+                        <p>Most themes print the menu twice, once for desktop and once for phones. Update both, and work on a duplicate theme. If your theme passes the menu to a separate snippet, pass the setting along as well.</p>
+
+                        <h2 id="care">Three things to get right</h2>
+                        <ul>
+                        <li><strong>Respect reduced motion.</strong> Some people feel unwell when things move on screen. The last rule in the CSS shows them still stars instead.</li>
+                        <li><strong>Keep the text readable.</strong> Stars go around the word, never over it.</li>
+                        <li><strong>Animate only opacity and transform.</strong> Browsers can do this without recalculating the layout, so the menu does not shift or stutter.</li>
+                        </ul>
+
+                        <h2 id="faq">Common questions</h2>
+                        <h3>Will this slow my store down?</h3>
+                        <p>Not noticeably. It is a few lines of CSS with no images, scripts or app.</p>
+                        <h3>Can I change the colour?</h3>
+                        <p>Yes. The stars follow the link's text colour. To make them different, replace <code>currentColor</code> with your own colour.</p>
+                        <h3>Why not use an app?</h3>
+                        <p>An app would load its own files on every page to do something your theme can do by itself. I go through more examples in <a href="/blog/shopify-apps-to-delete-guide">apps you can probably delete</a>.</p>
+                    </div>
+
+                    <div class="post-cta">
+                        <h2>Want a second pair of eyes on your store?</h2>
+                        <p>Book a free 30-minute call. We will look at your setup together and you will leave knowing what needs doing, and what does not.</p>
+                        <a href="/#schedule" class="btn-primary">Book a Call</a>
+                    </div>
+                    <section class="related-reading" aria-labelledby="related-reading-title">
+                        <div class="related-reading-header">
+                            <p class="related-reading-kicker">Continue reading</p>
+                            <h2 id="related-reading-title">Related Shopify Guides</h2>
+                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
+                        </div>
+                        <div class="related-reading-grid">
+                            <a href="/blog/figma-to-shopify-cost" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>What Does Figma to Shopify Cost? Real Prices and What Drives Them</strong>
+                            </a>
+                            <a href="/blog/figma-to-shopify-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>How to Convert a Figma Design to Shopify, Step by Step</strong>
+                            </a>
+                            <a href="/blog/how-to-hire-shopify-developer-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>How to Hire a Shopify Developer: Questions, Rates and Red Flags</strong>
+                            </a>
+                            <a href="/blog/custom-shopify-theme-benefits" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Why Your Brand Needs a Custom Shopify Theme</strong>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+            <footer class="premium-footer">
+            <div class="footer-social">
+              <a
+                href="mailto:tejaskedare.22@gmail.com"
+                class="footer-social-link"
+                title="Email"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/zectox/"
+                target="_blank"
+                class="footer-social-link"
+                title="LinkedIn" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://github.com/ZecTox"
+                target="_blank"
+                class="footer-social-link"
+                title="GitHub" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://zectox.is-a.dev/"
+                target="_blank"
+                class="footer-social-link"
+                title="Website" rel="noopener noreferrer">
+                <i class="fas fa-globe"></i>
+              </a>
+            </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
+            <p class="footer-brand">Tejas Kedare</p>
+            <p class="footer-tagline">
+              Building high-performance ecommerce solutions that drive revenue
+            </p>
+            <p class="footer-copyright">© 2026 All rights reserved</p>
+          </footer>
+        </main>
+    </div>
+
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-ring"></div>
+    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+
+
+    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
+    <script defer src="/script.js"></script>
+</body>
+
+</html>

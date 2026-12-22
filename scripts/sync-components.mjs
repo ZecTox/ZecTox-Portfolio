@@ -58,7 +58,19 @@ async function syncComponents() {
         let newHtml = fileHtml;
 
         // 1. Sync Header
-        newHtml = newHtml.replace(headerRegex, absoluteHeaderHTML);
+        // index.html marks "Overview" active; elsewhere that is wrong, so clear it and
+        // light up "Blog" on blog pages instead.
+        let pageHeader = baseHeaderHTML;
+        if (file !== indexPath) {
+            pageHeader = absoluteHeaderHTML.replace('desktop-nav-link active', 'desktop-nav-link');
+            if (path.relative(rootDir, file).startsWith(`blog${path.sep}`)) {
+                pageHeader = pageHeader.replace(
+                    '<a href="/blog" class="nav-item desktop-nav-link">',
+                    '<a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">'
+                );
+            }
+        }
+        newHtml = newHtml.replace(headerRegex, pageHeader);
 
         // 2. Sync Footer
         // If the file already has a footer, replace it.

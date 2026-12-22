@@ -133,13 +133,13 @@
             font-weight: 600;
         }
         .comparison-table th:nth-child(2) { background: #5433FF; }
-        .comparison-table th:nth-child(3) { background: #00b894; }
+        .comparison-table th:nth-child(3) { background: #007055; }
         .comparison-table th:nth-child(4) { background: #6c5ce7; }
-        .comparison-table th:nth-child(5) { background: #e17055; }
+        .comparison-table th:nth-child(5) { background: #b34700; }
         .comparison-table td:first-child { font-weight: 500; }
-        .pro { color: #00b894; }
-        .con { color: #d63031; }
-        .neutral { color: #636e72; }
+        .pro { color: var(--tone-green); }
+        .con { color: var(--tone-red); }
+        .neutral { color: var(--tone-grey); }
         .verdict-box {
             background: var(--card-bg);
             border-left: 4px solid #008060;
@@ -164,9 +164,9 @@
         .toc h3 { margin-top: 0; }
         .toc ul { list-style: none; padding-left: 0; }
         .toc li { margin: 8px 0; }
-        .toc a { color: #008060; text-decoration: none; }
+        .toc a { color: var(--tone-green); text-decoration: none; }
         .faq-item { margin: 24px 0; }
-        .faq-item h4 { color: #008060; margin-bottom: 8px; }
+        .faq-item h4 { color: var(--tone-green); margin-bottom: 8px; }
         .pricing-note {
             background: linear-gradient(135deg, #f6f8fa 0%, #e9ecef 100%);
             padding: 20px;
@@ -227,6 +227,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -257,7 +265,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -266,6 +274,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -279,7 +293,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -603,6 +617,10 @@
                         </tbody>
                     </table>
 
+                    <aside class="post-service">
+                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
+                    </aside>
+
                     <h2 id="migration">6. Migration Complexity and Lock-In</h2>
 
                     <p>Switching subscription apps is painful. Customer payment methods, subscription schedules, and order history must be migrated. This is where many brands get stuck.</p>
@@ -618,7 +636,7 @@
                     <p><strong>Migrating TO Loop:</strong> Loop offers migration support but has less tooling for complex migrations. Suitable for smaller subscriber bases (under 5,000 active subscribers).</p>
 
                     <div class="warning-box">
-                        <h4 style="margin-top: 0; color: #d63031;">Lock-In Warning</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-red);">Lock-In Warning</h4>
                         <p>All subscription apps create some degree of lock-in. Payment tokens (saved cards) are often non-transferable, meaning customers may need to re-enter payment details after migration. This causes subscriber drop-off of 5-15% during migrations.</p>
                         <p class="mb-0">Factor this into your decision. The cost of migration is not just developer time; it is subscriber churn.</p>
                     </div>
@@ -742,22 +760,22 @@
                     <p>The right subscription app depends on your specific situation. Use this framework:</p>
 
                     <div class="verdict-box" style="border-left-color: #5433FF;">
-                        <h4 style="margin-top: 0; color: #5433FF;">If you prioritize enterprise reliability and complex features:</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-purple);">If you prioritize enterprise reliability and complex features:</h4>
                         <p class="mb-0"><strong>Choose Recharge.</strong> Higher cost, but proven at scale with the most extensive feature set.</p>
                     </div>
 
                     <div class="verdict-box" style="border-left-color: #00b894;">
-                        <h4 style="margin-top: 0; color: #00b894;">If prepaid subscriptions are central to your model:</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-green);">If prepaid subscriptions are central to your model:</h4>
                         <p class="mb-0"><strong>Choose Bold.</strong> Their prepaid and fixed-term functionality is the strongest native implementation.</p>
                     </div>
 
                     <div class="verdict-box" style="border-left-color: #6c5ce7;">
-                        <h4 style="margin-top: 0; color: #6c5ce7;">If customer experience and churn reduction are top priorities:</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-purple);">If customer experience and churn reduction are top priorities:</h4>
                         <p class="mb-0"><strong>Choose Skio.</strong> Best-in-class portal, passwordless login, and checkout experience. Worth the premium for DTC brands focused on retention.</p>
                     </div>
 
                     <div class="verdict-box" style="border-left-color: #e17055;">
-                        <h4 style="margin-top: 0; color: #e17055;">If you need a cost-effective solution for simpler subscription models:</h4>
+                        <h4 style="margin-top: 0; color: var(--tone-orange);">If you need a cost-effective solution for simpler subscription models:</h4>
                         <p class="mb-0"><strong>Choose Loop.</strong> Competitive pricing with solid core features. Best value for brands with straightforward replenishment or basic box models.</p>
                     </div>
 
@@ -795,24 +813,28 @@
                               <li class="mb-0"><a class="link-brand" href="/blog/custom-shopify-theme-benefits">Why Your Brand Needs a Custom Shopify Theme</a></li>
                               </ul>
                          </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-app-conflicts-guide" class="related-reading-link">
+                            <a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Shopify App Conflicts: The Silent Killer of Your Conversion Rate</strong>
+                                <strong>Shopify Pre-Checked Checkbox Removal: The 2026 Compliance Deadline You Can't Ignore</strong>
                             </a>
-                            <a href="/blog/shopify-apps-to-delete-guide" class="related-reading-link">
+                            <a href="/blog/shopify-store-launch-checklist-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>5 Shopify Apps You Should DELETE Immediately (And How to Replace Them)</strong>
+                                <strong>The Fail-Proof Shopify Store Launch Checklist for 2026</strong>
                             </a>
                             <a href="/blog/shopify-admin-down-login-issues" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Is Shopify Down? Admin Login Issues Reported (Live Updates & Fixes)</strong>
+                            </a>
+                            <a href="/blog/shopify-app-conflicts-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify App Conflicts: The Silent Killer of Your Conversion Rate</strong>
                             </a>
                         </div>
                     </section>
@@ -849,6 +871,12 @@
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue

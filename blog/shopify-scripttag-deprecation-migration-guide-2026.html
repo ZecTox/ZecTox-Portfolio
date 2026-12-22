@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify Script Tag Deprecation: Migrate by October 2026</title>
+    <title>Shopify Script Tags Stop March 1, 2027: Migration Guide</title>
     <link href="/styles.css" rel="stylesheet">
     <!-- Font Awesome is icon-only: load it without blocking first paint -->
     <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
@@ -27,38 +27,38 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Shopify blocks scriptTagCreate and scriptTagUpdate on 1 October 2026. What Script Tags did, how to move to Web Pixels and Customer Events, and the risks.">
+        content="New Shopify script tags have been blocked since October 2026 and existing ones stop on March 1, 2027. How to move to Web Pixels, app embeds and Customer Events.">
     <meta name="keywords"
         content="shopify script tag deprecation, shopify scripttag October 2026, shopify web pixels migration, shopify customer events, scriptTagCreate blocked, shopify tracking migration 2026, shopify legacy scripttag">
     <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-scripttag-deprecation-migration-guide-2026">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Shopify Script Tag Deprecation: Migrate by October 2026">
-    <meta property="og:description" content="Shopify blocks scriptTagCreate and scriptTagUpdate on 1 October 2026. What Script Tags did, how to move to Web Pixels and Customer Events, and the risks.">
+    <meta property="og:title" content="Shopify Script Tags Stop March 1, 2027: Migration Guide">
+    <meta property="og:description" content="New Shopify script tags have been blocked since October 2026 and existing ones stop on March 1, 2027. How to move to Web Pixels, app embeds and Customer Events.">
     <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_scripttag_deprecation_2026_banner.webp">
     <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-scripttag-deprecation-migration-guide-2026">
     <meta property="og:site_name" content="Tejas Kedare Portfolio">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shopify Script Tag Deprecation: Migrate by October 2026">
-    <meta name="twitter:description" content="Shopify blocks scriptTagCreate and scriptTagUpdate on 1 October 2026. What Script Tags did, how to move to Web Pixels and Customer Events, and the risks.">
+    <meta name="twitter:title" content="Shopify Script Tags Stop March 1, 2027: Migration Guide">
+    <meta name="twitter:description" content="New Shopify script tags have been blocked since October 2026 and existing ones stop on March 1, 2027. How to move to Web Pixels, app embeds and Customer Events.">
     <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_scripttag_deprecation_2026_banner.webp">
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-09-04">
-    <meta property="article:modified_time" content="2026-09-04">
+    <meta property="article:modified_time" content="2026-12-22">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "Shopify Script Tag Deprecation 2026: Migrate Before October 1 Deadline",
+      "headline": "Shopify Script Tags Stop on March 1, 2027: The Migration Guide",
       "image": "https://zectox.is-a.dev/blog/images/shopify_scripttag_deprecation_2026_banner.webp",
       "datePublished": "2026-09-04",
-      "dateModified": "2026-09-04",
+      "dateModified": "2026-12-22",
       "author": {
         "@type": "Person",
         "name": "Tejas Kedare",
@@ -73,7 +73,7 @@
         }
       },
       "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-scripttag-deprecation-migration-guide-2026",
-      "description": "Shopify blocks scriptTagCreate and scriptTagUpdate on 1 October 2026. What Script Tags did, how to move to Web Pixels and Customer Events, and the risks.",
+      "description": "New Shopify script tags have been blocked since October 2026 and existing ones stop on March 1, 2027. How to move to Web Pixels, app embeds and Customer Events.",
       "wordCount": 2800
     }
     </script>
@@ -119,7 +119,7 @@
 
         .toc-box h3 {
             margin-top: 0;
-            color: #ff5c00;
+            color: var(--tone-orange);
         }
 
         .toc-list {
@@ -139,7 +139,7 @@
         }
 
         .toc-list a:hover {
-            color: #ff5c00;
+            color: var(--tone-orange);
         }
 
         .deadline-banner {
@@ -155,14 +155,14 @@
 
         .deadline-banner-icon {
             font-size: 2rem;
-            color: #dc2626;
+            color: var(--tone-red);
             flex-shrink: 0;
             margin-top: 2px;
         }
 
         .deadline-banner h3 {
             margin: 0 0 8px 0;
-            color: #dc2626;
+            color: var(--tone-red);
             font-size: 1.2rem;
         }
 
@@ -213,7 +213,7 @@
 
         .insight-card h3 {
             margin-top: 0;
-            color: #ff5c00;
+            color: var(--tone-orange);
         }
 
         .steps-list {
@@ -365,6 +365,14 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span>Stores</span>
                 </a>
+                <a href="/figma-to-shopify" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>Figma to Shopify</span>
+                </a>
+                <a href="/#services" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Services</span>
+                </a>
                 <a href="/blog" class="nav-item active">
                     <i class="fas fa-blog"></i>
                     <span>Blog</span>
@@ -395,7 +403,7 @@
             <nav class="desktop-nav" aria-label="Primary">
               <a
                 href="/#overview"
-                class="nav-item desktop-nav-link active"
+                class="nav-item desktop-nav-link"
                 data-section="overview"
                 >Overview</a
               >
@@ -404,6 +412,12 @@
                 class="nav-item desktop-nav-link"
                 data-section="projects"
                 >Work</a
+              >
+              <a
+                href="/#services"
+                class="nav-item desktop-nav-link"
+                data-section="services"
+                >Services</a
               >
               <a
                 href="/#process"
@@ -417,7 +431,7 @@
                 data-section="testimonials"
                 >Testimonials</a
               >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
+              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
               <a
                 href="/#contact"
                 class="nav-item desktop-nav-link"
@@ -448,9 +462,9 @@
 
                     <div class="article-header">
                         <span class="tag" style="background: #dc2626; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; text-transform: uppercase; margin-bottom: 12px; display: inline-block;">Urgent: Active Deadline</span>
-                        <h1>Shopify Script Tag Deprecation 2026: Migrate Before the October 1 Deadline</h1>
+                        <h1>Shopify Script Tags Stop on March 1, 2027: The Migration Guide</h1>
                         <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Published: September 4, 2026</span> • <span>14 min read</span>
+                            <span>By Tejas Kedare</span> • <span>Updated: December 22, 2026</span> • <span>14 min read</span>
                         </div>
                     </div>
 
@@ -459,12 +473,12 @@
                             <i class="fas fa-exclamation-triangle"></i>
                         </div>
                         <div>
-                            <h3>🚨 Critical Deadline: October 1, 2026</h3>
-                            <p>Shopify will <strong>permanently block</strong> the <code>scriptTagCreate</code> and <code>scriptTagUpdate</code> GraphQL mutations starting October 1, 2026. Any app or custom integration still relying on the legacy Script Tag API for tracking, pixels, or analytics injection will silently stop working. Final sunset for all Script Tag support is <strong>March 1, 2027</strong>. If you haven't audited your store yet, start today.</p>
+                            <h3>Final deadline: March 1, 2027</h3>
+                            <p>Since October 1, 2026, Shopify has <strong>blocked</strong> the <code>scriptTagCreate</code> and <code>scriptTagUpdate</code> GraphQL mutations. Script tags created before then still load, but only until <strong>March 1, 2027</strong>, when any app or custom integration that depends on them will silently stop working. If you haven't audited your store yet, start today.</p>
                         </div>
                     </div>
 
-                    <p class="lead">For years, Shopify's Script Tag API was the simplest way to inject JavaScript across a storefront — no theme editing required, just a quick API call and your pixel was live. That era is ending. Starting <strong>October 1, 2026</strong>, Shopify will permanently block the <code>scriptTagCreate</code> and <code>scriptTagUpdate</code> mutations in the GraphQL Admin API, with a <strong>complete final sunset on March 1, 2027</strong>.</p>
+                    <p class="lead">For years, Shopify's Script Tag API was the simplest way to inject JavaScript across a storefront — no theme editing required, just a quick API call and your pixel was live. That era is ending. On <strong>October 1, 2026</strong>, Shopify permanently blocked the <code>scriptTagCreate</code> and <code>scriptTagUpdate</code> mutations in the GraphQL Admin API, with a <strong>complete final sunset on March 1, 2027</strong>.</p>
 
                     <p>This is not a soft deprecation. Stores that miss this deadline will lose active tracking pixels, analytics integrations, and custom script injections without any warning. This guide gives you everything you need to understand the change, audit your exposure, and migrate cleanly to the modern alternatives.</p>
 
@@ -509,19 +523,19 @@
 
                     <div class="insight-grid">
                         <div class="insight-card">
-                            <h3><i class="fas fa-tachometer-alt" style="color:#ff5c00; margin-right:8px;"></i>Performance Impact</h3>
+                            <h3><i class="fas fa-tachometer-alt" style="color:var(--tone-orange); margin-right:8px;"></i>Performance Impact</h3>
                             <p>Script Tags loaded synchronously could block page rendering. Because any installed app's script could fire on any page, stores with many app installs suffered cumulative JavaScript bloat that directly hurt Lighthouse scores and Core Web Vitals — metrics Shopify merchants care deeply about.</p>
                         </div>
                         <div class="insight-card">
-                            <h3><i class="fas fa-shield-alt" style="color:#ff5c00; margin-right:8px;"></i>Privacy & Compliance</h3>
+                            <h3><i class="fas fa-shield-alt" style="color:var(--tone-orange); margin-right:8px;"></i>Privacy & Compliance</h3>
                             <p>GDPR, CCPA, and similar privacy laws require granular consent before firing tracking scripts. Script Tags had no native consent-awareness. Any script registered via the API would fire regardless of whether the visitor had given consent, creating legal liability for merchants.</p>
                         </div>
                         <div class="insight-card">
-                            <h3><i class="fas fa-chart-bar" style="color:#ff5c00; margin-right:8px;"></i>Data Accuracy</h3>
+                            <h3><i class="fas fa-chart-bar" style="color:var(--tone-orange); margin-right:8px;"></i>Data Accuracy</h3>
                             <p>Browser-based JavaScript pixels — the primary use case for Script Tags — are increasingly blocked by ad blockers, browser privacy settings, and Safari's Intelligent Tracking Prevention. Shopify wants merchants to use server-side, first-party data pipelines that are far more accurate.</p>
                         </div>
                         <div class="insight-card">
-                            <h3><i class="fas fa-lock" style="color:#ff5c00; margin-right:8px;"></i>Security Control</h3>
+                            <h3><i class="fas fa-lock" style="color:var(--tone-orange); margin-right:8px;"></i>Security Control</h3>
                             <p>Unmanaged third-party scripts introduced via the API could potentially be compromised at their source URL, injecting malicious code into a merchant's storefront without Shopify or the merchant having any visibility or control over the change.</p>
                         </div>
                     </div>
@@ -589,6 +603,10 @@ query {
                     <p>Run this query in the Shopify GraphQL Admin API explorer (available in the Partner Dashboard) or via your preferred API client. Any Script Tag returned here needs to be replaced with a Web Pixel equivalent before March 2027 — ideally before October 2026.</p>
 
                     <p>Alternatively, you can check from your Shopify Admin under <strong>Settings → Apps and sales channels</strong>, then look at the Shopify Flow "Script Tags" legacy section if surfaced by your admin theme.</p>
+
+                    <aside class="post-service">
+                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
+                    </aside>
 
                     <h2 id="modern-alternatives">5. Modern Alternatives: Web Pixels and Customer Events</h2>
                     <p>Shopify has built a comprehensive replacement ecosystem. The two core concepts you need to understand are <strong>Web Pixels</strong> and <strong>Customer Events</strong>.</p>
@@ -664,7 +682,7 @@ analytics.subscribe('page_viewed', (event) => {
                     <p>If you were loading GA4 via a Script Tag, migrate to the <strong>Google & YouTube Shopify app</strong> from the Shopify App Store. This uses a native Web Pixel with server-side event forwarding, giving you better data quality than browser-only tracking. If you are a developer building a custom GA4 integration, use the Web Pixel API to subscribe to Customer Events and call <code>gtag()</code> within the sandboxed environment.</p>
 
                     <div class="tip-box">
-                        <strong>Developer note:</strong> Within the Web Pixel sandbox, you have access to <code>gtag()</code> via a specifically allowed version of the GA4 library. The sandbox's allowlist for external scripts is managed by Shopify — not all scripts can be loaded. Check <a href="https://shopify.dev/docs/api/pixels" style="color: #6c5ce7; font-weight: 600;">Shopify's Web Pixel documentation</a> for the current list of allowed external libraries.
+                        <strong>Developer note:</strong> Within the Web Pixel sandbox, you have access to <code>gtag()</code> via a specifically allowed version of the GA4 library. The sandbox's allowlist for external scripts is managed by Shopify — not all scripts can be loaded. Check <a href="https://shopify.dev/docs/api/pixels" style="color: var(--tone-purple); font-weight: 600;">Shopify's Web Pixel documentation</a> for the current list of allowed external libraries.
                     </div>
 
                     <h3>Meta Pixel (Facebook Pixel)</h3>
@@ -727,8 +745,8 @@ register(({ analytics, browser, settings }) => {
                     <h2 id="faq">8. Frequently Asked Questions</h2>
 
                     <div class="faq-item">
-                        <h3>What happens if I do nothing before October 1, 2026?</h3>
-                        <p>Your existing Script Tags will continue to fire until March 1, 2027. However, you will not be able to create new ones or update existing ones after October 1, 2026. If your app creates a new Script Tag on each store install (which many do), new installs will fail immediately after October 1. If your app needs to update the Script Tag URL (for example, after a CDN change), that will also fail.</p>
+                        <h3>What happens if I do nothing before March 1, 2027?</h3>
+                        <p>Your existing Script Tags will continue to fire until March 1, 2027, then stop loading. You have not been able to create new ones or update existing ones since October 1, 2026. If your app creates a new Script Tag on each store install (which many do), new installs are already failing. If your app needs to update the Script Tag URL (for example, after a CDN change), that will also fail.</p>
                     </div>
 
                     <div class="faq-item">
@@ -762,11 +780,36 @@ register(({ analytics, browser, settings }) => {
 
                     <section style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 32px; margin-top: 48px; text-align: center;">
                         <h2 class="mt-0">Need Help With the Migration?</h2>
-                        <p>If you need a developer to audit your store's Script Tags, build a custom Web Pixel, or migrate your entire tracking setup before the October 1 deadline, I can help. As a Shopify developer, I've handled migrations like this for stores of all sizes.</p>
+                        <p>If you need a developer to audit your store's Script Tags, build a custom Web Pixel, or migrate your entire tracking setup before the March 1 deadline, I can help. As a Shopify developer, I've handled migrations like this for stores of all sizes.</p>
                         <a href="/#contact" class="btn-primary" style="display: inline-flex; margin-top: 16px;">
                             <i class="fas fa-envelope"></i>
                             Get in Touch
                         </a>
+                    </section>
+                                        <section class="related-reading" aria-labelledby="related-reading-title">
+                        <div class="related-reading-header">
+                            <p class="related-reading-kicker">Continue reading</p>
+                            <h2 id="related-reading-title">Related Shopify Guides</h2>
+                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
+                        </div>
+                        <div class="related-reading-grid">
+                            <a href="/blog/shopify-deadlines-2027-checklist" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify Deadlines in Early 2027: What to Check Before Things Break</strong>
+                            </a>
+                            <a href="/blog/shopify-app-conflicts-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Shopify App Conflicts: The Silent Killer of Your Conversion Rate</strong>
+                            </a>
+                            <a href="/blog/shopify-technical-audit-guide" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>The Comprehensive Shopify Technical Audit Checklist (2025 Edition)</strong>
+                            </a>
+                            <a href="/blog/shopify-enquiry-pages-group-orders-gifting" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Beyond Add to Cart: Shopify Enquiry Pages for Group Orders, Catering and Gifting</strong>
+                            </a>
+                        </div>
                     </section>
                 </article>
             </div>
@@ -802,6 +845,12 @@ register(({ analytics, browser, settings }) => {
                 <i class="fas fa-globe"></i>
               </a>
             </div>
+            <nav class="footer-links" aria-label="Services and guides">
+              <a href="/figma-to-shopify">Figma to Shopify</a>
+              <a href="/shopify-theme-developer">Shopify theme development</a>
+              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
+              <a href="/blog">Shopify guides</a>
+            </nav>
             <p class="footer-brand">Tejas Kedare</p>
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue
