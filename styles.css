@@ -479,7 +479,6 @@ body.night-mode .stat-value,
 body.night-mode .project-header h3,
 body.night-mode .skill-category h3,
 body.night-mode .contact-info h3,
-body.night-mode .resume-info h3,
 body.night-mode .profile-info h3 {
     color: #e3e3e3;
 }
@@ -954,38 +953,6 @@ body.night-mode .exp-card:hover .exp-skill-tag {
     font-size: 14px;
     font-weight: 500;
     border: 1px solid #e1e3e5;
-}
-
-/* Resume */
-.resume-section {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.resume-icon {
-    width: 60px;
-    height: 60px;
-    background-color: #ff6b6b;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    color: white;
-}
-
-.resume-info h3 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #202223;
-    margin-bottom: 8px;
-}
-
-.resume-info p {
-    color: #6d7175;
-    font-size: 14px;
-    margin-bottom: 16px;
 }
 
 /* Contact */
@@ -3961,44 +3928,6 @@ body.night-mode .testimonial-card::before {
     }
 }
 
-/* Resume UI Overhaul */
-.resume-section {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-@media (min-width: 768px) {
-    .resume-section {
-        flex-direction: row;
-        align-items: center;
-        gap: 24px;
-    }
-}
-
-.resume-info {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-}
-
-.resume-info h3 {
-    margin-bottom: 0;
-    word-break: break-all;
-    line-height: 1.4;
-}
-
-.resume-info p {
-    margin-bottom: 8px;
-    line-height: 1.5;
-}
-
-.resume-info .btn-primary {
-    align-self: flex-start;
-    margin-top: 4px;
-}
-
 /* Project Links with buttons */
 .project-links {
     display: flex;
@@ -5727,7 +5656,6 @@ body.night-mode .article-content strong { color: var(--tone-green); }
 
 .article-content .prompt-example p { color: #a8e6cf; }
 
-body.night-mode .resume-info p { color: #b5b5b5; }
 
 /* Highlighted total rows keep a readable surface in night mode */
 .article-content .row-total { background: #f0f0f0; font-weight: 600; }
@@ -6194,4 +6122,129 @@ body.night-mode .article-content .sparkle-demo .sparkle {
     .guide-index {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+/* ============================================
+   RESUME STRIP
+   Closes the experience section. Aimed at recruiters and agencies, so it stays
+   quieter than the project and service calls to action.
+   ============================================ */
+.resume-strip {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    margin-top: 28px;
+    padding: 0 36px 0 32px;
+    overflow: hidden;
+    border: 1px solid #e3e5e7;
+    border-radius: 16px;
+    background: #ffffff;
+    scroll-margin-top: 110px;
+}
+
+.resume-preview {
+    align-self: end;
+    display: block;
+    height: 172px;
+    margin-top: 28px;
+    overflow: hidden;
+    border: 1px solid #d5dadd;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: #ffffff;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    transition: transform 0.25s ease;
+}
+
+.resume-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.resume-strip:hover .resume-preview {
+    transform: translateY(-6px);
+}
+
+.resume-copy {
+    padding: 28px 0;
+}
+
+.resume-copy h3 {
+    margin: 0 0 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #202223;
+}
+
+.resume-copy p {
+    max-width: 560px;
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #4a4f54;
+}
+
+.resume-copy p a {
+    color: var(--tone-green);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .resume-strip {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 22px;
+    }
+
+    .resume-preview {
+        order: 2;
+        height: 130px;
+        margin-top: 0;
+    }
+
+    .resume-copy {
+        padding: 24px 0;
+    }
+
+    .resume-actions a {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-preview {
+        transition: none;
+    }
+
+    .resume-strip:hover .resume-preview {
+        transform: none;
+    }
+}
+
+body.night-mode .resume-strip {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: #1f1f1f;
+}
+
+body.night-mode .resume-preview {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.night-mode .resume-copy h3 {
+    color: #e8eaec;
+}
+
+body.night-mode .resume-copy p {
+    color: #b9bfc4;
 }
