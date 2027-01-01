@@ -56,9 +56,9 @@
 
 /* Client words: every quote shares one grid cell, so the page never jumps. Without script it is a plain list. */
 .home-words-list { display: grid; list-style: none; }
-.home-words-list li { display: grid; gap: 1.5rem; grid-area: 1 / 1; align-content: start; }
-.home-words-list li:not(.is-on) { visibility: hidden; }
-.home-words-list li:not(.is-on) img { display: none; }
+.home-words-list > div { display: grid; gap: 1.5rem; grid-area: 1 / 1; align-content: start; }
+.home-words-list > div:not(.is-on) { visibility: hidden; }
+.home-words-list > div:not(.is-on) img { display: none; }
 .home-word-shot { aspect-ratio: 3 / 2; }
 .home-word-shot .shot { height: 100%; object-fit: cover; object-position: top; }
 .home-words figure { margin: 0; }
@@ -70,8 +70,8 @@
 .home-words-names .is-on { color: var(--accent); text-decoration-line: underline; }
 @media (scripting: none) {
   .home-words-list { gap: 2.5rem; }
-  .home-words-list li { grid-area: auto; }
-  .home-words-list li:not(.is-on) { visibility: visible; }
+  .home-words-list > div { grid-area: auto; }
+  .home-words-list > div:not(.is-on) { visibility: visible; }
   .home-word-shot, .home-words-names { display: none; }
 }
 
@@ -124,7 +124,7 @@
   .home-work-nourya { grid-column: 1 / span 62; }
   .home-work-all { grid-column: 67 / -1; align-self: end; }
   .home-receive ul { grid-template-columns: 1fr 1fr; }
-  .home-words-list li { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .home-words-list > div { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .home-steps { grid-template-columns: repeat(3, 1fr); gap: 3.25rem; }
   .home-me { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
   .home-guides { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }

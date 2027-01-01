@@ -32,7 +32,6 @@ if (words) {
   const names = words.querySelector('.home-words-names');
   const tabs = [...names.children];
   names.setAttribute('role', 'tablist');
-  words.querySelector('ul').setAttribute('role', 'presentation');
   const show = (chosen) => {
     for (const tab of tabs) {
       const on = tab === chosen;

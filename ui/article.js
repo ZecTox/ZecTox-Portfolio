@@ -66,7 +66,7 @@ function setUpArticle(root) {
     code.id ||= `code-${i + 1}`;
     pre.tabIndex = 0;
     pre.setAttribute('role', 'region');
-    pre.setAttribute('aria-label', `${box.dataset.lang ?? 'Code'} example`);
+    pre.setAttribute('aria-label', `${box.dataset.lang ?? 'Code'} example ${[...document.querySelectorAll('.code')].indexOf(box) + 1}`);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'code-copy';
