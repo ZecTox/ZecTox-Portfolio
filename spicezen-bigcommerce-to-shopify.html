@@ -1,51 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Case Study: SpiceZen, BigCommerce to Shopify</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
-    <link rel="canonical" href="https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="website">
-                                    <meta property="og:title" content="Case Study: SpiceZen, BigCommerce to Shopify">
-                                    <meta property="og:description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/project_images/case_sz_hero.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>SpiceZen: BigCommerce to Shopify Case Study</title>
+<meta name="description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
+<link rel="canonical" href="https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SpiceZen: BigCommerce to Shopify Case Study">
+<meta property="og:description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
+<meta property="og:url" content="https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify">
+<meta property="og:image" content="https://zectox.is-a.dev/work/spicezen-cover.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SpiceZen: BigCommerce to Shopify Case Study">
+<meta name="twitter:description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/work/spicezen-cover.webp">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
       "@id": "https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify#article",
-      "headline": "Case Study: SpiceZen, BigCommerce to Shopify",
+      "headline": "SpiceZen: BigCommerce to Shopify Case Study",
       "description": "How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.",
-      "image": "https://zectox.is-a.dev/project_images/case_sz_hero.webp",
+      "image": "https://zectox.is-a.dev/work/spicezen-cover.webp",
       "datePublished": "2027-01-01",
       "dateModified": "2027-01-01",
       "author": {
@@ -69,6 +73,12 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "Work",
+          "item": "https://zectox.is-a.dev/work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "SpiceZen",
           "item": "https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify"
         }
@@ -76,271 +86,243 @@
     }
   ]
 }
-    </script>
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/spicezen-bigcommerce-to-shopify">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Case Study: SpiceZen, BigCommerce to Shopify">
-                                <meta name="twitter:description" content="How an Australian organic spice brand moved from BigCommerce to Shopify with 300+ products, 10,000+ customer records, order history and a new design.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/project_images/case_sz_hero.webp">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-<link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper service-page">
-            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">SpiceZen</span></nav>
-            <article class="study">
-              <h1>SpiceZen: BigCommerce to Shopify With 10,000+ Customers</h1>
-              <p class="study-lead">SpiceZen sells organic spices, teas and oils in Australia. I moved the store from BigCommerce to Shopify, along with its products, customers and order history, and built a new custom design at the same time.</p>
-              <dl class="study-facts"><div><dt>Location</dt><dd>Australia</dd></div><div><dt>Work</dt><dd>Migration and redesign</dd></div><div><dt>Products</dt><dd>300+</dd></div><div><dt>Customer records</dt><dd>10,000+</dd></div></dl>
-              <img class="study-hero" src="/project_images/case_sz_hero.webp" alt="SpiceZen homepage on Shopify" width="1200" height="754" fetchpriority="high" decoding="async">
-              <div class="study-row">
-                <img src="/project_images/case_sz_collection.webp" alt="Shop by collection layout on the SpiceZen store" width="1200" height="621" loading="lazy" decoding="async">
-                <div><h2>A catalogue that is easy to enter</h2><p>With hundreds of products, most visitors need a way in. The homepage opens with a magazine-style set of collections, and the menu groups the range into herbs, blends, teas and more, so nobody faces one long product list.</p></div>
-              </div>
-              <div class="study-row">
-                <img src="/project_images/case_sz_difference.webp" alt="The Spice Zen Difference section with certifications" width="1200" height="658" loading="lazy" decoding="async">
-                <div><h2>The reasons to trust the brand, up front</h2><p>Gluten-free, certified organic and locally made claims sit together in one section with their marks. Further down, customers can read about the founders, recipes and the journal.</p></div>
-              </div>
-              <div class="study-note"><h2>What moved, and what had to be rebuilt</h2><p>Products, customer records and order history were migrated. Shipping was set up again on Shopify, with rates that change by postcode. The design was rebuilt, because BigCommerce themes do not run on Shopify.</p></div>
-              <blockquote class="service-quote study-quote"><p>Tejas handled our massive platform migration from BigCommerce to Shopify flawlessly. Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.</p><cite>SpiceZen</cite></blockquote>
-              <p class="study-links"><a href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit SpiceZen</a><a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify service</a></p>
-            </article>
-            <section class="content-section service-end">
-              <div class="service-cta">
-                <h2>Have something similar in mind?</h2>
-                <p>Moving platforms is a good moment to fix what was awkward before. It is also when the most can go wrong, so the data is checked on a sample first.</p>
-                <div class="hero-buttons">
-                  <a href="/figma-to-shopify-estimator" class="hero-btn-primary">Estimate Your Project</a>
-                  <a href="/#schedule" class="hero-btn-secondary">Book a Call</a>
-                </div>
-              </div>
-            </section>
-            <section class="content-section" id="related">
-              <div class="section-title"><h2>More Projects</h2></div>
-              <div class="service-grid">
-                <a class="service-card" href="/aarshaveda-figma-to-shopify"><h3>Aarshaveda</h3><p>How a Figma design for an Ayurvedic brand became an editable Shopify theme on the Dawn foundation. Four page designs, section by section.</p><span class="service-more">Read the case study <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                <a class="service-card" href="/the-varsity-shopify-pages"><h3>The Varsity</h3><p>Two custom pages for an Atlanta restaurant that opened in 1928: a Tailgate Packs menu board and a food truck catering page, plus a clearer menu.</p><span class="service-more">Read the case study <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                <a class="service-card" href="/nourya-shopify-storefront"><h3>Nourya</h3><p>How a ghee and jaggery brand sells from its homepage with a tabbed product range, a shoppable lookbook and gift hamper orders over WhatsApp.</p><span class="service-more">Read the case study <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-              </div>
-            </section>
-          </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work" aria-current="true">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work" aria-current="true">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="work-case" data-work>
+  <header class="wrap work-top">
+    <div class="work-top-text">
+      <nav class="work-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/work">Work</a><span aria-hidden="true">/</span><span aria-current="page">SpiceZen</span></nav>
+      <h1>A spice shop moved from BigCommerce to Shopify</h1>
+      <p class="lead">SpiceZen sells organic spices, teas and oils in Australia. I moved its products, customers and order history, and built a new design at the same time.</p>
+      <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit SpiceZen <svg class="icon" aria-hidden="true"><use href="/icons.svg#out"></use></svg></a></div>
+    </div>
+    <img class="shot work-cover" src="/work/spicezen-cover.webp" alt="SpiceZen homepage on Shopify" width="1200" height="800" fetchpriority="high" decoding="async">
+  </header>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+  <div class="wrap section work-brief">
+    <dl class="work-facts">
+        <div><dt>Country</dt><dd>Australia</dd></div>
+        <div><dt>What I did</dt><dd>Migration and a new custom design</dd></div>
+        <div><dt>Moved from</dt><dd>BigCommerce</dd></div>
+        <div><dt>Products</dt><dd>300+</dd></div>
+        <div><dt>Customer records</dt><dd>10,000+</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+    </dl>
+    <div class="work-story">
+      <div><h2>The brief</h2><p>SpiceZen already had customers, orders and a large catalogue on BigCommerce. All of it had to arrive on Shopify, and the store needed a new look.</p></div>
+      <div><h2>The approach</h2><p>Products, customers and orders were transferred to Shopify. The storefront was built new, because a BigCommerce theme cannot run on Shopify.</p></div>
+    </div>
+  </div>
+  <figure class="wrap section work-quote">
+    <blockquote><p>“Tejas handled our massive platform migration from BigCommerce to Shopify flawlessly. Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.”</p></blockquote>
+    <figcaption>SpiceZen</figcaption>
+  </figure>
 
+  <section class="section work-viewer" data-viewer aria-labelledby="pages">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pages">See the new store</h2><p>Pages from the live store. Scroll inside the frame.</p></div>
+      <div class="work-bar">
+        <div class="work-tabs" data-tabs><a href="#page-home">Home</a><a href="#page-collection">Collection</a><a href="#page-product">Product</a></div>
+        <div class="work-switch" role="group" aria-label="Screen size" data-switch>
+          <button type="button" data-show="desktop" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#desktop"></use></svg> Desktop</button>
+          <button type="button" data-show="phone" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#phone"></use></svg> Phone</button>
+        </div>
+      </div>
+      <section class="work-panel" id="page-home" aria-labelledby="page-home-title">
+        <div class="work-panel-head"><h3 id="page-home-title">Homepage</h3><p class="soft">Collections first, then best sellers, the founders, recipes and the journal.</p></div>
+        <div class="work-screens">
+          <figure class="work-screen" data-device="desktop">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Homepage on a desktop, scrolls"><img src="/work/spicezen-home-desktop.webp" alt="Full SpiceZen homepage." width="1400" height="9000" loading="lazy" decoding="async"></div>
+            <figcaption><span class="soft">The page continues on the live store.</span><a class="text-link" href="/work/spicezen-home-desktop.webp" target="_blank" rel="noopener" data-enlarge data-title="Homepage, desktop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+          <figure class="work-screen" data-device="phone">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Homepage on a phone, scrolls"><img src="/work/spicezen-home-phone.webp" alt="Full SpiceZen homepage. Phone layout." width="780" height="12000" loading="lazy" decoding="async"></div>
+            <figcaption><span class="soft">The page continues on the live store.</span><a class="text-link" href="/work/spicezen-home-phone.webp" target="_blank" rel="noopener" data-enlarge data-title="Homepage, phone"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="work-panel" id="page-collection" aria-labelledby="page-collection-title">
+        <div class="work-panel-head"><h3 id="page-collection-title">Collection page</h3><p class="soft">Ground spices and herbs, with filters and sorting.</p></div>
+        <div class="work-screens">
+          <figure class="work-screen" data-device="desktop">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Collection page on a desktop, scrolls"><img src="/work/spicezen-collection-desktop.webp" alt="Full SpiceZen collection page for ground spices and herbs." width="1400" height="5089" loading="lazy" decoding="async"></div>
+            <figcaption><a class="text-link" href="/work/spicezen-collection-desktop.webp" target="_blank" rel="noopener" data-enlarge data-title="Collection page, desktop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+          <figure class="work-screen" data-device="phone">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Collection page on a phone, scrolls"><img src="/work/spicezen-collection-phone.webp" alt="Full SpiceZen collection page for ground spices and herbs. Phone layout." width="780" height="10130" loading="lazy" decoding="async"></div>
+            <figcaption><a class="text-link" href="/work/spicezen-collection-phone.webp" target="_blank" rel="noopener" data-enlarge data-title="Collection page, phone"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="work-panel" id="page-product" aria-labelledby="page-product-title">
+        <div class="work-panel-head"><h3 id="page-product-title">Product page</h3><p class="soft">Pack sizes, shipping thresholds, related products and reviews.</p></div>
+        <div class="work-screens">
+          <figure class="work-screen" data-device="desktop">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Product page on a desktop, scrolls"><img src="/work/spicezen-product-desktop.webp" alt="Full SpiceZen product page for turmeric powder." width="1400" height="7361" loading="lazy" decoding="async"></div>
+            <figcaption><a class="text-link" href="/work/spicezen-product-desktop.webp" target="_blank" rel="noopener" data-enlarge data-title="Product page, desktop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+          <figure class="work-screen" data-device="phone">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Product page on a phone, scrolls"><img src="/work/spicezen-product-phone.webp" alt="Full SpiceZen product page for turmeric powder. Phone layout." width="780" height="12000" loading="lazy" decoding="async"></div>
+            <figcaption><span class="soft">The page continues on the live store.</span><a class="text-link" href="/work/spicezen-product-phone.webp" target="_blank" rel="noopener" data-enlarge data-title="Product page, phone"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="moved">
+    <div class="section-head"><h2 id="moved">What moved, and how</h2></div>
+    <table class="table stack work-moved">
+      <thead><tr><th scope="col">Part of the store</th><th scope="col">What happened</th><th scope="col">How</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Products</th><td data-label="What happened">300+ moved</td><td data-label="How">Transferred from BigCommerce into the Shopify catalogue</td></tr>
+          <tr><th scope="row">Customers</th><td data-label="What happened">10,000+ records moved</td><td data-label="How">Transferred to the customer list in Shopify</td></tr>
+          <tr><th scope="row">Order history</th><td data-label="What happened">Moved</td><td data-label="How">Past orders were brought over with the customer records</td></tr>
+          <tr><th scope="row">Shipping</th><td data-label="What happened">Set up again</td><td data-label="How">Rates on Shopify that change with the customer’s postcode</td></tr>
+          <tr><th scope="row">Design</th><td data-label="What happened">Built new</td><td data-label="How">A custom storefront, since BigCommerce themes do not run on Shopify</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  <section class="wrap section" aria-labelledby="details">
+    <div class="section-head"><h2 id="details">How the new store works</h2></div>
+    <div class="work-details">
+      <article class="work-detail work-detail-wide">
+        <picture><source media="(max-width: 680px)" srcset="/work/spicezen-detail-1-phone.webp" width="780" height="1080"><img class="shot" src="/work/spicezen-detail-1.webp" alt="Shop by Collection, a loose arrangement of product photographs with labels" width="1400" height="694" loading="lazy" decoding="async"></picture>
+        <div><h3>Collections before products</h3><p class="soft">With more than 300 products, a visitor needs a way in. The homepage opens with a magazine-style spread of collections, and each picture leads to one part of the range.</p></div>
+      </article>
+      <article class="work-detail work-detail-phone">
+        <img class="shot" src="/work/spicezen-detail-2.webp" alt="Phone view of pack sizes, Add to Cart and two free shipping thresholds" width="740" height="1074" loading="lazy" decoding="async">
+        <div><h3>Delivery terms beside the button</h3><p class="soft">Free shipping starts at one amount in Sydney and another in the rest of Australia. Both are shown under the buy button, so there is no surprise at checkout.</p></div>
+      </article>
+      <article class="work-detail work-detail-left">
+        <img class="shot" src="/work/spicezen-detail-4.webp" alt="Portrait of the SpiceZen founders beside an About Us section that opens in parts" width="1400" height="905" loading="lazy" decoding="async">
+        <div><h3>The people behind the jars</h3><p class="soft">The founders’ story opens one part at a time, so it takes little room on the homepage and is there for anyone who wants it.</p></div>
+      </article>
+      <article class="work-detail work-detail-phone">
+        <img class="shot" src="/work/spicezen-detail-3.webp" alt="Phone view of the best seller row, with a bag button on the product" width="780" height="1020" loading="lazy" decoding="async">
+        <div><h3>Best sellers, one swipe away</h3><p class="soft">On a phone the best sellers sit in a row that moves sideways. A bag button on each one saves opening the product page first.</p></div>
+      </article>
+    </div>
+  </section>
+</article>
+
+<section class="wrap section work-prompt">
+  <h2>Planning a move to Shopify?</h2>
+  <div><p class="lead">Send your current store address and roughly how many products and customers you have. I will list what can move, what has to be rebuilt and what to check first.</p>
+  <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/bigcommerce-to-shopify-migration">See How I Migrate Stores</a></div></div>
+</section>
+
+<section class="wrap section" aria-labelledby="more">
+  <div class="work-more-head"><h2 id="more">Two more projects</h2><a class="text-link" href="/work">All work <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+  <div class="work-next">
+      <a class="work-next-item" href="/aarshaveda-figma-to-shopify">
+        <span class="frame"><img class="shot" src="/work/aarshaveda-cover.webp" alt="Aarshaveda homepage with three product bottles and the line Rooted in Ayurveda, Refined for Life" width="1200" height="800" loading="lazy" decoding="async"></span>
+        <strong>Aarshaveda</strong>
+        <span class="soft">Four Figma page designs, built as one custom theme.</span>
+      </a>
+      <a class="work-next-item" href="/the-varsity-shopify-pages">
+        <span class="frame"><img class="shot" src="/work/varsity-cover.webp" alt="Tailgate Packs page on The Varsity website" width="1200" height="800" loading="lazy" decoding="async"></span>
+        <strong>The Varsity</strong>
+        <span class="soft">Two custom pages and clearer navigation for an Atlanta restaurant.</span>
+      </a>
+  </div>
+</section>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

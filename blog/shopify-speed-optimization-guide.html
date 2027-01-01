@@ -1,347 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Why Is My Shopify Store Slow? Find the Cause and Fix It</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-speed-optimization-guide">
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
-    
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Why Is My Shopify Store Slow? Find the Cause and Fix It",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp",
-      "datePublished": "2025-11-27",
-      "dateModified": "2027-01-01",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 2115,
-      "description": "Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-speed-optimization-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Why is my Shopify store slow? Find the cause and fix it</title>
+<meta name="description" content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-speed-optimization-guide">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why is my Shopify store slow? Find the cause and fix it">
+<meta property="og:description" content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-speed-optimization-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why is my Shopify store slow? Find the cause and fix it">
+<meta name="twitter:description" content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp">
+<meta property="article:published_time" content="2025-11-27">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why is my Shopify store slow? Find the cause and fix it",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp",
+  "datePublished": "2025-11-27",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 2002,
+  "description": "Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-speed-optimization-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Speed Optimization Guide",
-        "item": "https://zectox.is-a.dev/blog/shopify-speed-optimization-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Why is my Shopify store slow? Find the cause and fix it",
+      "item": "https://zectox.is-a.dev/blog/shopify-speed-optimization-guide"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:type" content="article">
-                                <meta property="og:title" content="Why Is My Shopify Store Slow? Find the Cause and Fix It">
-                                <meta property="og:description" content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
-                                <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-speed-optimization-guide">
-                                <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Why Is My Shopify Store Slow? Find the Cause and Fix It">
-                                <meta name="twitter:description" content="Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_speed_optimization_banner.webp">
-                                <meta property="article:published_time" content="2025-11-27">
-                                <meta property="article:modified_time" content="2027-01-01">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_speed_optimization_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=speed-seo">Speed and SEO</a></p>
+    <h1>Why is my Shopify store slow? Find the cause and fix it</h1>
+    <p class="lead">Most slow Shopify stores are slowed by what has been added to them: apps, tracking scripts, a heavy banner at the top of the page, or code left behind by old apps. Start with Shopify's own performance reports, find which page and which measurement is poor, then work through the causes below in order.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 10 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side" aria-label="Contents and services">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+          <li><a href="#measure">What to measure first</a></li>
+          <li><a href="#score">What the score does and does not mean</a></li>
+          <li><a href="#drop">If your score dropped suddenly</a></li>
+          <li><a href="#causes">The usual causes, in the order I check them</a></li>
+          <li><a href="#yourself">What you can fix yourself</a></li>
+          <li><a href="#developer">When you need a developer</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Need this built?</strong> I add sections, pages and features to the theme you already have.</p><a class="text-link" href="/shopify-theme-developer">Custom sections and pages <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+      <p>Shopify already takes care of the hosting, caching and global delivery network. <a href="https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance" target="_blank" rel="noopener noreferrer">It names three things as the biggest factors</a>: your theme, your apps, and any other outside code you have added. All three are in your control.</p>
 
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
+      <h2 id="measure">What to measure first</h2>
+      <p>In your Shopify admin, open <strong>Online Store &gt; Themes</strong>. The performance summary there shows three measurements taken from real visits to your store. Google calls them Core Web Vitals.</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Measurement</th><th scope="col">What the shopper notices</th><th scope="col">Good</th><th scope="col">Poor</th></tr></thead>
+      <tbody>
+      <tr><td>LCP (Largest Contentful Paint)</td><td data-label="What the shopper notices">How long the main image or text takes to appear</td><td data-label="Good">2.5 seconds or less</td><td data-label="Poor">Over 4 seconds</td></tr>
+      <tr><td>INP (Interaction to Next Paint)</td><td data-label="What the shopper notices">How quickly the page reacts to a tap or click</td><td data-label="Good">200 milliseconds or less</td><td data-label="Poor">Over 500 milliseconds</td></tr>
+      <tr><td>CLS (Cumulative Layout Shift)</td><td data-label="What the shopper notices">How much the page jumps around</td><td data-label="Good">0.1 or less</td><td data-label="Poor">0.25 or more</td></tr>
+      </tbody></table></div>
+      <p>Anything in between is rated Moderate. These are <a href="https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports" target="_blank" rel="noopener noreferrer">Shopify's published limits</a>, and the "good" targets match <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">Google's</a>. Older guides mention FID (First Input Delay). Google replaced it with INP in 2024, so you can ignore it.</p>
+      <p>The number you see is the 75th percentile. In plain terms, three out of four visits were at least that fast.</p>
+      <p>Next, go to <strong>Analytics &gt; Reports</strong> and type a colon into the search box to list every performance report. Look at two things:</p>
+      <ul>
+      <li><strong>Page type.</strong> If only product pages are slow, the cause is on the product template. If every page is slow, look at what loads everywhere, such as apps, tracking and the header.</li>
+      <li><strong>Mobile and desktop.</strong> Check them separately. A store can be fine on a laptop and slow on a phone.</li>
+      </ul>
+      <aside class="note"><p><strong>Three limits of these reports.</strong></p><ul>
+      <li>Data can be up to 36 hours late, and only the last 90 days are kept.</li>
+      <li>A store with few visitors will see the numbers swing. Use the weekly or monthly view.</li>
+      <li>Shopify's help page says the data comes from <a href="https://help.shopify.com/en/manual/online-store/web-performance/overview" target="_blank" rel="noopener noreferrer">Chromium browsers, such as Chrome and Edge, and Firefox</a>. It does not list Safari, so test on an iPhone yourself as well.</li>
+      </ul></aside>
 
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
+      <h2 id="score">What the score does and does not mean</h2>
+      <p>There are two kinds of speed number, and they often disagree.</p>
+      <ul>
+      <li><strong>Real visits.</strong> Shopify's reports show what shoppers experienced. Use these to decide whether you have a problem.</li>
+      <li><strong>A test.</strong> The score out of 100 in <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> comes from a tool called Lighthouse. It loads one page once, on a simulated device. Use it to find the cause.</li>
+      </ul>
+      <p>PageSpeed Insights can also show real visits at the top of its page, if Google has enough data. Those cover Chrome users over <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener noreferrer">the previous 28 days</a>, so a fix you made yesterday will barely show.</p>
+      <p>If you remember a single Shopify speed score, that was also based on Lighthouse. Shopify <a href="https://performance.shopify.com/blogs/blog/web-performance-dashboard" target="_blank" rel="noopener noreferrer">began replacing it in January 2024</a> with the real-visit reports described above.</p>
+      <p>A low test score does not prove that shoppers are having a bad time, and a high one does not prove they are happy. For a sense of scale, Shopify asks themes sold in its Theme Store to <a href="https://shopify.dev/docs/storefronts/themes/store/requirements" target="_blank" rel="noopener noreferrer">average at least 60</a>, and that is measured on a test store. A working store with apps and tracking should not expect 100.</p>
+      <p>Speed does count in Google search, but it is one factor among many. Google says good results <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener noreferrer">do not guarantee top rankings</a>, and that chasing a perfect score only for SEO may not be the best use of your time.</p>
 
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
+      <h2 id="drop">If your score dropped suddenly</h2>
+      <p>First, make sure the drop is real. One Lighthouse run can differ from the next by <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/testing-for-performance" target="_blank" rel="noopener noreferrer">5 to 10 points</a> with no change to the store. Run the test at least three times in a private browser window and take the middle result.</p>
+      <p>If it is still lower, find the day it changed:</p>
+      <ol>
+      <li>Open the "Over Time" report for the measurement that got worse. Numbered vertical lines mark events such as app installs, theme updates and new code. Hover over the ones just before the drop.</li>
+      <li>Ask everyone with access what they changed that week. Include new banners, videos, pop-ups and tags added through Google Tag Manager, which may not be marked on the chart.</li>
+      <li>Undo one change at a time, then test again. If you undo five things together, you will not know which one mattered.</li>
+      </ol>
+      <p>Sometimes nothing in the store changed. A campaign can bring in more visitors on older phones or slower connections, and the real-visit numbers will fall with them. Compare sessions by device for the same dates before you start removing things.</p>
 
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_speed_optimization_banner.webp"
-                            alt="Shopify Speed Optimization" width="1536" height="1024" decoding="async" 
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>Why Is My Shopify Store Slow? Find the Cause and Fix It</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: January 1, 2027</span> • <span>10 min read</span>
-                        </div>
-                    </div>
-
-                    <div class="post-prose">
-                        <p class="lead">Most slow Shopify stores are slowed by what has been added to them: apps, tracking scripts, a heavy banner at the top of the page, or code left behind by old apps. Start with Shopify's own performance reports, find which page and which measurement is poor, then work through the causes below in order.</p>
-                        <p>Shopify already takes care of the hosting, caching and global delivery network. <a href="https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance" target="_blank" rel="noopener noreferrer">It names three things as the biggest factors</a>: your theme, your apps, and any other outside code you have added. All three are in your control.</p>
-
-                        <nav class="post-toc" aria-label="Table of contents">
-                        <h2>In this article</h2>
-                        <ol>
-                        <li><a href="#measure">What to measure first</a></li>
-                        <li><a href="#score">What the score does and does not mean</a></li>
-                        <li><a href="#drop">If your score dropped suddenly</a></li>
-                        <li><a href="#causes">The usual causes, in the order I check them</a></li>
-                        <li><a href="#yourself">What you can fix yourself</a></li>
-                        <li><a href="#developer">When you need a developer</a></li>
-                        </ol>
-                        </nav>
-
-                        <h2 id="measure">What to measure first</h2>
-                        <p>In your Shopify admin, open <strong>Online Store &gt; Themes</strong>. The performance summary there shows three measurements taken from real visits to your store. Google calls them Core Web Vitals.</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Measurement</th><th>What the shopper notices</th><th>Good</th><th>Poor</th></tr></thead>
-                        <tbody>
-                        <tr><td>LCP (Largest Contentful Paint)</td><td>How long the main image or text takes to appear</td><td>2.5 seconds or less</td><td>Over 4 seconds</td></tr>
-                        <tr><td>INP (Interaction to Next Paint)</td><td>How quickly the page reacts to a tap or click</td><td>200 milliseconds or less</td><td>Over 500 milliseconds</td></tr>
-                        <tr><td>CLS (Cumulative Layout Shift)</td><td>How much the page jumps around</td><td>0.1 or less</td><td>0.25 or more</td></tr>
-                        </tbody></table></div>
-                        <p>Anything in between is rated Moderate. These are <a href="https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports" target="_blank" rel="noopener noreferrer">Shopify's published limits</a>, and the "good" targets match <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">Google's</a>. Older guides mention FID (First Input Delay). Google replaced it with INP in 2024, so you can ignore it.</p>
-                        <p>The number you see is the 75th percentile. In plain terms, three out of four visits were at least that fast.</p>
-                        <p>Next, go to <strong>Analytics &gt; Reports</strong> and type a colon into the search box to list every performance report. Look at two things:</p>
-                        <ul>
-                        <li><strong>Page type.</strong> If only product pages are slow, the cause is on the product template. If every page is slow, look at what loads everywhere, such as apps, tracking and the header.</li>
-                        <li><strong>Mobile and desktop.</strong> Check them separately. A store can be fine on a laptop and slow on a phone.</li>
-                        </ul>
-                        <div class="post-note"><h3>Three limits of these reports</h3><ul>
-                        <li>Data can be up to 36 hours late, and only the last 90 days are kept.</li>
-                        <li>A store with few visitors will see the numbers swing. Use the weekly or monthly view.</li>
-                        <li>Shopify's help page says the data comes from <a href="https://help.shopify.com/en/manual/online-store/web-performance/overview" target="_blank" rel="noopener noreferrer">Chromium browsers, such as Chrome and Edge, and Firefox</a>. It does not list Safari, so test on an iPhone yourself as well.</li>
-                        </ul></div>
-
-                        <h2 id="score">What the score does and does not mean</h2>
-                        <p>There are two kinds of speed number, and they often disagree.</p>
-                        <ul>
-                        <li><strong>Real visits.</strong> Shopify's reports show what shoppers experienced. Use these to decide whether you have a problem.</li>
-                        <li><strong>A test.</strong> The score out of 100 in <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> comes from a tool called Lighthouse. It loads one page once, on a simulated device. Use it to find the cause.</li>
-                        </ul>
-                        <p>PageSpeed Insights can also show real visits at the top of its page, if Google has enough data. Those cover Chrome users over <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener noreferrer">the previous 28 days</a>, so a fix you made yesterday will barely show.</p>
-                        <p>If you remember a single Shopify speed score, that was also based on Lighthouse. Shopify <a href="https://performance.shopify.com/blogs/blog/web-performance-dashboard" target="_blank" rel="noopener noreferrer">began replacing it in January 2024</a> with the real-visit reports described above.</p>
-                        <p>A low test score does not prove that shoppers are having a bad time, and a high one does not prove they are happy. For a sense of scale, Shopify asks themes sold in its Theme Store to <a href="https://shopify.dev/docs/storefronts/themes/store/requirements" target="_blank" rel="noopener noreferrer">average at least 60</a>, and that is measured on a test store. A working store with apps and tracking should not expect 100.</p>
-                        <p>Speed does count in Google search, but it is one factor among many. Google says good results <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener noreferrer">do not guarantee top rankings</a>, and that chasing a perfect score only for SEO may not be the best use of your time.</p>
-
-                        <h2 id="drop">If your score dropped suddenly</h2>
-                        <p>First, make sure the drop is real. One Lighthouse run can differ from the next by <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/testing-for-performance" target="_blank" rel="noopener noreferrer">5 to 10 points</a> with no change to the store. Run the test at least three times in a private browser window and take the middle result.</p>
-                        <p>If it is still lower, find the day it changed:</p>
-                        <ol>
-                        <li>Open the "Over Time" report for the measurement that got worse. Numbered vertical lines mark events such as app installs, theme updates and new code. Hover over the ones just before the drop.</li>
-                        <li>Ask everyone with access what they changed that week. Include new banners, videos, pop-ups and tags added through Google Tag Manager, which may not be marked on the chart.</li>
-                        <li>Undo one change at a time, then test again. If you undo five things together, you will not know which one mattered.</li>
-                        </ol>
-                        <p>Sometimes nothing in the store changed. A campaign can bring in more visitors on older phones or slower connections, and the real-visit numbers will fall with them. Compare sessions by device for the same dates before you start removing things.</p>
-
-                        <h2 id="causes">The usual causes, in the order I check them</h2>
-                        <p>This is a working order. The causes that are easiest to confirm and undo come near the top. Your reports may point you straight to a later one.</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>What is poor</th><th>Start with</th></tr></thead>
-                        <tbody>
-                        <tr><td>LCP: the page is slow to appear</td><td>Causes 2, 1 and 6</td></tr>
-                        <tr><td>INP: taps feel delayed</td><td>Causes 1, 3 and 4</td></tr>
-                        <tr><td>CLS: the page jumps</td><td>Causes 1 and 5, and images with no set size</td></tr>
-                        </tbody></table></div>
-
-                        <h3>1. Apps and tracking scripts</h3>
-                        <p>Many apps add their own code to your pages. Chat widgets, pop-ups, reviews, social feeds and testing tools are the ones to look at first. Some load on every page, even when they are only used on one. Shopify's developer guide calls removing unused scripts <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/audit-remove-third-party-scripts" target="_blank" rel="noopener noreferrer">the highest-impact change</a> for how responsive a store feels.</p>
-                        <p>List every app and tag, and write down who uses it and what for. Look for two tools doing the same job. Remove what nobody can defend. For the rest, ask the app's support team whether it can load only on the pages that need it.</p>
-                        <p>Moving tags into Google Tag Manager does not make them free. They still run in the shopper's browser, so audit that list too.</p>
-
-                        <h3>2. The image or video at the top of the page</h3>
-                        <p>The largest thing on the first screen usually sets your LCP. On a homepage that is often the banner. On a product page it is often the main photo.</p>
-                        <p>Shopify resizes and compresses images for you, as long as the theme asks for the right size. Two mistakes are common. The theme may send a desktop-sized image to a phone. Or it may "lazy-load" the banner, which means the browser waits before fetching it. Lazy loading is right for images further down the page and wrong for the first one.</p>
-                        <p>For a developer, this is a safe pattern for a banner image. It goes in the banner's section file, for example <code>sections/image-banner.liquid</code>, and assumes the section has an image setting called <code>image</code>:</p>
-                        <div class="post-code" role="region" aria-label="Liquid code for a banner image"><pre><code>{%- liquid
+      <h2 id="causes">The usual causes, in the order I check them</h2>
+      <p>This is a working order. The causes that are easiest to confirm and undo come near the top. Your reports may point you straight to a later one.</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">What is poor</th><th scope="col">Start with</th></tr></thead>
+      <tbody>
+      <tr><td>LCP: the page is slow to appear</td><td data-label="Start with">Causes 2, 1 and 6</td></tr>
+      <tr><td>INP: taps feel delayed</td><td data-label="Start with">Causes 1, 3 and 4</td></tr>
+      <tr><td>CLS: the page jumps</td><td data-label="Start with">Causes 1 and 5, and images with no set size</td></tr>
+      </tbody></table></div>
+      <h3>1. Apps and tracking scripts</h3>
+      <p>Many apps add their own code to your pages. Chat widgets, pop-ups, reviews, social feeds and testing tools are the ones to look at first. Some load on every page, even when they are only used on one. Shopify's developer guide calls removing unused scripts <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/audit-remove-third-party-scripts" target="_blank" rel="noopener noreferrer">the highest-impact change</a> for how responsive a store feels.</p>
+      <p>List every app and tag, and write down who uses it and what for. Look for two tools doing the same job. Remove what nobody can defend. For the rest, ask the app's support team whether it can load only on the pages that need it.</p>
+      <p>Moving tags into Google Tag Manager does not make them free. They still run in the shopper's browser, so audit that list too.</p>
+      <h3>2. The image or video at the top of the page</h3>
+      <p>The largest thing on the first screen usually sets your LCP. On a homepage that is often the banner. On a product page it is often the main photo.</p>
+      <p>Shopify resizes and compresses images for you, as long as the theme asks for the right size. Two mistakes are common. The theme may send a desktop-sized image to a phone. Or it may "lazy-load" the banner, which means the browser waits before fetching it. Lazy loading is right for images further down the page and wrong for the first one.</p>
+      <p>For a developer, this is a safe pattern for a banner image. It goes in the banner's section file, for example <code>sections/image-banner.liquid</code>, and assumes the section has an image setting called <code>image</code>:</p>
+      <div class="code" data-lang="Liquid"><pre><code>{%- liquid
   assign hero_loading = 'eager'
   assign hero_priority = 'auto'
   if section.index == 1
@@ -361,152 +255,107 @@
       sizes: '100vw'
   }}
 {%- endif -%}</code></pre></div>
-                        <p>It loads the image first when the banner is the first section, and lazy-loads it only when the banner sits lower down. The <code>sizes</code> value suits a full-width banner, so change it for a narrower one. It follows <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/never-lazy-load-lcp-image" target="_blank" rel="noopener noreferrer">Shopify's own example</a>.</p>
-                        <p>Video is heavier than a still image. If a banner video is not helping people buy, replace it with a photo and compare. Rotating banners deserve the same question.</p>
+      <p>It loads the image first when the banner is the first section, and lazy-loads it only when the banner sits lower down. The <code>sizes</code> value suits a full-width banner, so change it for a narrower one. It follows <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/never-lazy-load-lcp-image" target="_blank" rel="noopener noreferrer">Shopify's own example</a>.</p>
+      <p>Video is heavier than a still image. If a banner video is not helping people buy, replace it with a photo and compare. Rotating banners deserve the same question.</p>
+      <h3>3. Code left behind by old apps</h3>
+      <p>Uninstalling an app <a href="https://help.shopify.com/en/manual/apps/uninstalling-apps" target="_blank" rel="noopener noreferrer">does not always remove the code it added to your theme</a>. That code can keep loading files for a feature you no longer have.</p>
+      <p>The usual places are <code>layout/theme.liquid</code> and the <code>snippets</code> folder, where file names often include the app's name. Work on a copy of the theme. Deleting a snippet that another file still uses will cause errors on the page.</p>
+      <h3>4. Too much on one page</h3>
+      <p>Shopify advises against adding too many sections to a page, and suggests pagination for large collections. Long homepages with several product carousels, and menus with hundreds of links, give a phone a lot to draw before it can respond.</p>
+      <p>Cut sections that few people reach or use. Show fewer products and link to the full collection.</p>
+      <p>Animation is worth checking too. Shopify suggests comparing your numbers before and after you turn on page transitions or other effects.</p>
+      <h3>5. Fonts</h3>
+      <p>Each font family and weight is another file to download. Text can also shift when the real font replaces the temporary one. Two families with a few weights are enough for most stores.</p>
+      <p>Fonts loaded from an outside service need an extra connection. <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/self-host-web-fonts" target="_blank" rel="noopener noreferrer">Serving them from Shopify</a> avoids it. Built-in system fonts need no download at all.</p>
+      <h3>6. Slow theme code</h3>
+      <p>Shopify builds each page from Liquid, its template language. If the theme does too much work at that stage, such as looping through large collections, everything after it starts late. The sign is a long wait before anything appears, even on a page with few images.</p>
+      <p>A developer can confirm this with <a href="https://shopify.dev/docs/storefronts/themes/tools/theme-inspector" target="_blank" rel="noopener noreferrer">Shopify Theme Inspector</a>, a free Chrome extension that shows which parts of the theme take the longest. I leave this until last because it takes the most work to fix.</p>
 
-                        <h3>3. Code left behind by old apps</h3>
-                        <p>Uninstalling an app <a href="https://help.shopify.com/en/manual/apps/uninstalling-apps" target="_blank" rel="noopener noreferrer">does not always remove the code it added to your theme</a>. That code can keep loading files for a feature you no longer have.</p>
-                        <p>The usual places are <code>layout/theme.liquid</code> and the <code>snippets</code> folder, where file names often include the app's name. Work on a copy of the theme. Deleting a snippet that another file still uses will cause errors on the page.</p>
+      <h2 id="yourself">What you can fix yourself</h2>
+      <p>None of these need code. Duplicate your theme first, make one change at a time, and note the date of each.</p>
+      <ol>
+      <li><strong>Turn off app embeds you do not use.</strong> In the theme editor, open <strong>Theme settings &gt; App embeds</strong>. These are app features that can run across the whole store.</li>
+      <li><strong>Uninstall apps you no longer need.</strong> Before you do, ask the developer whether the app leaves code behind, and export any data you want to keep.</li>
+      <li><strong>Replace the heaviest banner.</strong> Swap a video or slider for one good photo, sized for where it appears.</li>
+      <li><strong>Shorten the homepage.</strong> Remove sections you would not miss.</li>
+      <li><strong>Clean up Google Tag Manager.</strong> Remove tags for ad platforms and trials you have stopped using.</li>
+      <li><strong>Try the store on an ordinary phone.</strong> Use mobile data, not Wi-Fi. Go from the homepage to the cart and note where you wait.</li>
+      </ol>
+      <p>Then wait. Give the real-visit report a week or two before you judge the result.</p>
+      <aside class="note"><p><strong>Advice you can ignore.</strong> General speed tools may tell you to add a delivery network, turn on compression or change server caching. <a href="https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance" target="_blank" rel="noopener noreferrer">Shopify already does these</a>. Be careful with apps that promise a higher score, too. Shopify warns that <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance" target="_blank" rel="noopener noreferrer">some only cheat the test</a>, and the store is no faster for shoppers.</p></aside>
 
-                        <h3>4. Too much on one page</h3>
-                        <p>Shopify advises against adding too many sections to a page, and suggests pagination for large collections. Long homepages with several product carousels, and menus with hundreds of links, give a phone a lot to draw before it can respond.</p>
-                        <p>Cut sections that few people reach or use. Show fewer products and link to the full collection.</p>
-                        <p>Animation is worth checking too. Shopify suggests comparing your numbers before and after you turn on page transitions or other effects.</p>
+      <h2 id="developer">When you need a developer</h2>
+      <p>Get help when:</p>
+      <ul>
+      <li>You have removed apps and simplified the page, and the reports are still Poor after a few weeks.</li>
+      <li>You suspect leftover code but cannot tell what is safe to delete.</li>
+      <li>The banner image is loading late or at the wrong size, and the theme has no setting for it.</li>
+      <li>Pages take a long time to start loading, even simple ones.</li>
+      <li>An app you rely on is the cause, and you want the feature built into the theme instead.</li>
+      </ul>
+      <p>That last option can make sense for small, stable features. For Ratnaya Organics, for example, I built a custom cart drawer. Custom code still has to be written with care and looked after, so it is not automatically faster than a good app.</p>
+      <p>Ask for three things before work starts: which pages and measurements are poor today, what is causing it, and how the result will be checked. Be wary of anyone who promises a score before looking at your store.</p>
+      <p>A new theme is the last resort. It makes sense when years of edits have made every small change risky, or when you were planning a redesign anyway. If you move the same apps and tags across, much of the slowness can come with them.</p>
+      <aside class="note"><p><strong>A date to know: March 1, 2027.</strong> Some older apps load through a method called script tags. Those <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation" target="_blank" rel="noopener noreferrer">stop running on storefronts on March 1, 2027</a>. If you are reviewing your apps now, check this at the same time. My <a href="/blog/shopify-scripttag-deprecation-migration-guide-2026">script tags guide</a> explains how.</p></aside>
 
-                        <h3>5. Fonts</h3>
-                        <p>Each font family and weight is another file to download. Text can also shift when the real font replaces the temporary one. Two families with a few weights are enough for most stores.</p>
-                        <p>Fonts loaded from an outside service need an extra connection. <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/self-host-web-fonts" target="_blank" rel="noopener noreferrer">Serving them from Shopify</a> avoids it. Built-in system fonts need no download at all.</p>
-
-                        <h3>6. Slow theme code</h3>
-                        <p>Shopify builds each page from Liquid, its template language. If the theme does too much work at that stage, such as looping through large collections, everything after it starts late. The sign is a long wait before anything appears, even on a page with few images.</p>
-                        <p>A developer can confirm this with <a href="https://shopify.dev/docs/storefronts/themes/tools/theme-inspector" target="_blank" rel="noopener noreferrer">Shopify Theme Inspector</a>, a free Chrome extension that shows which parts of the theme take the longest. I leave this until last because it takes the most work to fix.</p>
-
-                        <aside class="post-service">
-                            <p><strong>Is the theme the problem?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
-                        </aside>
-
-                        <h2 id="yourself">What you can fix yourself</h2>
-                        <p>None of these need code. Duplicate your theme first, make one change at a time, and note the date of each.</p>
-                        <ol>
-                        <li><strong>Turn off app embeds you do not use.</strong> In the theme editor, open <strong>Theme settings &gt; App embeds</strong>. These are app features that can run across the whole store.</li>
-                        <li><strong>Uninstall apps you no longer need.</strong> Before you do, ask the developer whether the app leaves code behind, and export any data you want to keep.</li>
-                        <li><strong>Replace the heaviest banner.</strong> Swap a video or slider for one good photo, sized for where it appears.</li>
-                        <li><strong>Shorten the homepage.</strong> Remove sections you would not miss.</li>
-                        <li><strong>Clean up Google Tag Manager.</strong> Remove tags for ad platforms and trials you have stopped using.</li>
-                        <li><strong>Try the store on an ordinary phone.</strong> Use mobile data, not Wi-Fi. Go from the homepage to the cart and note where you wait.</li>
-                        </ol>
-                        <p>Then wait. Give the real-visit report a week or two before you judge the result.</p>
-                        <div class="post-note is-warning"><h3>Advice you can ignore</h3><p>General speed tools may tell you to add a delivery network, turn on compression or change server caching. <a href="https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance" target="_blank" rel="noopener noreferrer">Shopify already does these</a>. Be careful with apps that promise a higher score, too. Shopify warns that <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance" target="_blank" rel="noopener noreferrer">some only cheat the test</a>, and the store is no faster for shoppers.</p></div>
-
-                        <h2 id="developer">When you need a developer</h2>
-                        <p>Get help when:</p>
-                        <ul>
-                        <li>You have removed apps and simplified the page, and the reports are still Poor after a few weeks.</li>
-                        <li>You suspect leftover code but cannot tell what is safe to delete.</li>
-                        <li>The banner image is loading late or at the wrong size, and the theme has no setting for it.</li>
-                        <li>Pages take a long time to start loading, even simple ones.</li>
-                        <li>An app you rely on is the cause, and you want the feature built into the theme instead.</li>
-                        </ul>
-                        <p>That last option can make sense for small, stable features. For Ratnaya Organics, for example, I built a custom cart drawer. Custom code still has to be written with care and looked after, so it is not automatically faster than a good app.</p>
-                        <p>Ask for three things before work starts: which pages and measurements are poor today, what is causing it, and how the result will be checked. Be wary of anyone who promises a score before looking at your store.</p>
-                        <p>A new theme is the last resort. It makes sense when years of edits have made every small change risky, or when you were planning a redesign anyway. If you move the same apps and tags across, much of the slowness can come with them.</p>
-                        <div class="post-note"><h3>A date to know: March 1, 2027</h3><p>Some older apps load through a method called script tags. Those <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation" target="_blank" rel="noopener noreferrer">stop running on storefronts on March 1, 2027</a>. If you are reviewing your apps now, check this at the same time. My <a href="/blog/shopify-scripttag-deprecation-migration-guide-2026">script tags guide</a> explains how.</p></div>
-                    </div>
-
-                    <div class="post-cta">
-                        <h2>Not sure what is slowing your store?</h2>
-                        <p>Book a free 30-minute call. Bring your store address and we will look at the reports and the likely causes together.</p>
-                        <a href="/#schedule" class="btn-primary">Book a Call</a>
-                    </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/common-shopify-issues-and-fixes" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)</strong>
-                            </a>
-                            <a href="/blog/shopify-cro-playbook" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)</strong>
-                            </a>
-                            <a href="/blog/shopify-technical-seo-checklist-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Technical SEO Checklist: 17 Checks With Fixes</strong>
-                            </a>
-                            <a href="/blog/shopify-plus-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Plus Migration: The ROI Calculator & Technical Checklist</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+      <div class="article-end"><h2>Find out what is slowing your store</h2><p>Book a free 30-minute call. Bring your store address and we will look at the reports and the likely causes together.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
     </div>
-
-    <!-- Reusing the main script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-technical-audit-guide"><span><strong>Shopify technical audit checklist: speed, SEO and apps</strong><span>Speed and SEO, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-technical-seo-checklist-2026"><span><strong>Shopify technical SEO checklist: 17 checks with fixes</strong><span>Speed and SEO, 11 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-subscription-apps-comparison-2026"><span><strong>Shopify subscription apps: Recharge, Bold, Skio and Loop</strong><span>Checkout and apps, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/nourya-shopify-storefront"><span class="frame"><img class="shot" src="/work/nourya-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Nourya: a homepage built for a small range</strong><span>Tabbed products, quick add and gift hampers ordered over WhatsApp.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

@@ -38,33 +38,6 @@
       ]
     },
     {
-      "source": "/script.([0-9a-f]{8}).js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/css/all.([0-9a-f]{8}).min.css",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/webfonts/(.*).([0-9a-f]{8}).woff2",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "source": "/(.*).(jpg|jpeg|png|gif|webp|avif|svg|ico)",
       "headers": [
         {
@@ -150,6 +123,11 @@
     {
       "source": "/blog/page-builders-seo-guide",
       "destination": "/blog/shopify-theme-vs-custom-development",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work",
       "permanent": true
     }
   ]

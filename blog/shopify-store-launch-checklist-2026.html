@@ -1,956 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>The Shopify Store Launch Checklist for 2026</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Everything to settle before you go live: domain and DNS, payments, shipping, legal pages, SEO setup, email flows and the final pre-launch QA pass.">
-    <meta name="keywords"
-        content="Shopify Store Launch Checklist, Start Ecommerce Business, Shopify Setup Guide, Shopify Launch List, Ecommerce Launch Strategy, Shopify Pre-Launch, New Shopify Store, Shopify Store Setup">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="The Shopify Store Launch Checklist for 2026">
-                                    <meta property="og:description" content="Everything to settle before you go live: domain and DNS, payments, shipping, legal pages, SEO setup, email flows and the final pre-launch QA pass.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "The Fail-Proof Shopify Store Launch Checklist for 2026",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp",
-      "datePublished": "2025-12-25",
-      "dateModified": "2025-12-25",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 2218,
-      "description": "Everything to settle before you go live: domain and DNS, payments, shipping, legal pages, SEO setup, email flows and the final pre-launch QA pass.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify Store Launch Checklist: What to Test First</title>
+<meta name="description" content="A practical checklist for opening a Shopify store: products, payments, shipping, policies, search, tracking, test orders and what to do on launch day.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Store Launch Checklist: What to Test First">
+<meta property="og:description" content="A practical checklist for opening a Shopify store: products, payments, shipping, policies, search, tracking, test orders and what to do on launch day.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Store Launch Checklist: What to Test First">
+<meta name="twitter:description" content="A practical checklist for opening a Shopify store: products, payments, shipping, policies, search, tracking, test orders and what to do on launch day.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp">
+<meta property="article:published_time" content="2025-12-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Store Launch Checklist: What to Test First",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp",
+  "datePublished": "2025-12-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 1224,
+  "description": "A practical checklist for opening a Shopify store: products, payments, shipping, policies, search, tracking, test orders and what to do on launch day.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Launch Checklist",
-        "item": "https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify Store Launch Checklist",
+      "item": "https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026"
     }
-    </script>
-
-    <style>
-        .toc-box {
-            background: rgba(0, 128, 96, 0.05);
-            border: 1px solid rgba(0, 128, 96, 0.2);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 40px;
-        }
-
-        .toc-box h3 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .toc-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc-list li {
-            margin-bottom: 12px;
-        }
-
-        .toc-list a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .toc-list a:hover {
-            color: var(--tone-green);
-        }
-
-        .phase-section {
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            /* padding: 32px; */
-            margin-bottom: 40px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .phase-section h2 {
-            color: var(--tone-green);
-            margin-top: 0;
-            margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 2px solid #008060;
-            padding-bottom: 12px;
-        }
-
-        .checklist-item {
-            background: rgba(0, 128, 96, 0.05);
-            border-left: 4px solid #008060;
-            padding: 20px;
-            margin-bottom: 24px;
-            border-radius: 4px;
-        }
-
-        .checklist-item h3 {
-            margin: 0 0 12px 0;
-            color: #1a1a1a;
-            font-size: 1.4em;
-        }
-
-        .alert-box {
-            background: rgba(255, 92, 0, 0.1);
-            border-left: 4px solid #ff5c00;
-            padding: 16px 20px;
-            margin: 20px 0;
-            border-radius: 0 4px 4px 0;
-            color: var(--text-color);
-        }
-
-        .success-box {
-            background: rgba(0, 128, 96, 0.1);
-            border-left: 4px solid #008060;
-            padding: 16px 20px;
-            margin: 20px 0;
-            border-radius: 0 4px 4px 0;
-            color: var(--text-color);
-        }
-
-        .step-number {
-            display: inline-block;
-            background: #008060;
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 32px;
-            font-weight: bold;
-            margin-right: 12px;
-        }
-    </style>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-store-launch-checklist-2026">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="The Shopify Store Launch Checklist for 2026">
-                                <meta name="twitter:description" content="Everything to settle before you go live: domain and DNS, payments, shipping, legal pages, SEO setup, email flows and the final pre-launch QA pass.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_store_launch_checklist_banner.webp">
-                                <meta property="article:published_time" content="2025-12-25">
-                                <meta property="article:modified_time" content="2025-12-25">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_store_launch_checklist_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_store_launch_checklist_banner.webp" alt="Shopify Store Launch Checklist 2026" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>The Fail-Proof Shopify Store Launch Checklist for 2026</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: Dec 25, 2025</span> • <span>30 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">Launching a Shopify store in 2026 is more competitive than ever. One missing legal page, broken payment gateway, or unconfigured shipping zone can cost you thousands in lost sales and brand reputation damage. This comprehensive 5000-word checklist covers EVERY critical element you need to verify before removing that password page and going live.</p>
-
-                    <p>Whether you're a first-time entrepreneur or a seasoned ecommerce veteran, this step-by-step guide ensures nothing falls through the cracks. We've organized this checklist into 6 phases, from foundational technical setup through post-launch monitoring.</p>
-
-                    <div class="toc-box">
-                        <h3>Complete Launch Checklist - Table of Contents</h3>
-                        <ul class="toc-list">
-                            <li><a href="#phase-1">Phase 1: Domain, Branding & Technical Foundation</a></li>
-                            <li><a href="#phase-2">Phase 2: Product Catalog & Content</a></li>
-                            <li><a href="#phase-3">Phase 3: Payment & Fulfillment Configuration</a></li>
-                            <li><a href="#phase-4">Phase 4: Legal, Trust & Security</a></li>
-                            <li><a href="#phase-5">Phase 5: Marketing & Analytics Setup</a></li>
-                            <li><a href="#phase-6">Phase 6: Pre-Launch Testing & Go-Live</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="phase-section" id="phase-1">
-                        <h2><i class="fas fa-server"></i> Phase 1: Domain, Branding & Technical Foundation</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">1</span>Custom Domain Connected & Verified</h3>
-                            <p>Your store's URL is its identity. The default <code>yourstore.myshopify.com</code> looks unprofessional and hurts trust.</p>
-                            
-                            <p><strong>What to do:</strong></p>
-                            <ul>
-                                <li>Purchase a custom domain (ideally from Shopify for simplicity, or external registrars like Namecheap, GoDaddy)</li>
-                                <li>Connect domain in Shopify Admin → Settings → Domains</li>
-                                <li>Set custom domain as primary domain (not the .myshopify.com URL)</li>
-                                <li>Verify domain is resolving correctly (can take 24-48 hours)</li>
-                            </ul>
-
-                            <p><strong>Choosing the right domain:</strong></p>
-                            <ul>
-                                <li>Keep it short, memorable, and brandable</li>
-                                <li>Avoid numbers and hyphens (hard to communicate verbally)</li>
-                                <li>.com is still king for credibility, but .co, .store, .shop work for modern brands</li>
-                                <li>Check trademark availability before purchasing</li>
-                            </ul>
-
-                            <div class="alert-box">
-                                <strong>Common Mistake:</strong> Leaving the .myshopify.com URL accessible. Ensure it redirects to your custom domain to avoid duplicate content issues. Shopify handles this automatically once you set a primary domain.
-                            </div>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">2</span>SSL Certificate Active & HTTPS Enforced</h3>
-                            <p>HTTPS (the padlock icon) is NON-NEGOTIABLE in 2026. Google penalizes non-HTTPS sites, and customers don't trust them.</p>
-                            
-                            <p><strong>Good news:</strong> Shopify provides free SSL certificates for all stores. However, you must verify:</p>
-                            <ul>
-                                <li>Green padlock appears in browser address bar</li>
-                                <li>All pages load via HTTPS (check /collections, /products, /pages)</li>
-                                <li>Mixed content warnings don't appear (check browser console)</li>
-                                <li>HTTP requests automatically redirect to HTTPS</li>
-                            </ul>
-
-                            <p><strong>Test it:</strong> Visit your store in Incognito mode and check for any "Not Secure" warnings.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">3</span>Favicon Uploaded</h3>
-                            <p>A favicon is the small icon that appears in browser tabs and bookmarks. It's a tiny detail with massive branding impact.</p>
-                            
-                            <p><strong>Best practices:</strong></p>
-                            <ul>
-                                <li>Size: 32x32px or 16x16px (Shopify accepts larger and auto-scales)</li>
-                                <li>Format: PNG or ICO</li>
-                                <li>Design: Simple, recognizable, works at tiny sizes</li>
-                                <li>Upload in Theme Customizer → Theme Settings → Favicon</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">4</span>Theme Fully Customized (No Placeholder Content)</h3>
-                            <p>Nothing screams "amateur" louder than placeholder text and demo products.</p>
-                            
-                            <p><strong>Verify:</strong></p>
-                            <ul>
-                                <li>All "Lorem ipsum" text replaced with real copy</li>
-                                <li>Demo products deleted or hidden</li>
-                                <li>Theme colors match brand guidelines</li>
-                                <li>Fonts loaded correctly (Google Fonts or custom)</li>
-                                <li>Logo displayed properly at all screen sizes</li>
-                                <li>All theme sections configured (announcement bar, footer, etc.)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="phase-section" id="phase-2">
-                        <h2><i class="fas fa-box-open"></i> Phase 2: Product Catalog & Content</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">5</span>All Products Have Complete Information</h3>
-                            <p>Incomplete product listings kill conversions. Every product MUST have:</p>
-                            
-                            <p><strong>Essential Product Fields:</strong></p>
-                            <ul>
-                                <li><strong>Title:</strong> Clear, descriptive, SEO-friendly (include primary keyword)</li>
-                                <li><strong>Description:</strong> Benefits, features, measurements, materials, care instructions</li>
-                                <li><strong>Price:</strong> Accurate pricing with compare-at prices if running sales</li>
-                                <li><strong>SKU:</strong> Unique identifier for inventory tracking</li>
-                                <li><strong>Barcode:</strong> If selling via retail channels or using fulfillment services</li>
-                                <li><strong>Weight:</strong> CRITICAL for shipping calculation accuracy</li>
-                                <li><strong>Images:</strong> Minimum 3-5 high-quality photos per product (more details below)</li>
-                            </ul>
-
-                            <p><strong>Variant Configuration:</strong></p>
-                            <ul>
-                                <li>All size/color/material combinations created</li>
-                                <li>Each variant has correct pricing</li>
-                                <li>Variant-specific images assigned (so selecting "Blue" shows blue product photos)</li>
-                                <li>Out-of-stock variants handled appropriately (hide or show "notify me")</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">6</span>Product Images Optimized</h3>
-                            <p>Product images are your #1 conversion driver. Poor images = poor sales.</p>
-                            
-                            <p><strong>Image Quality Checklist:</strong></p>
-                            <ul>
-                                <li>Minimum 1000px width (allows zoom without pixelation)</li>
-                                <li>Consistent background (pure white #FFFFFF for clean look)</li>
-                                <li>Multiple angles: front, back, side, detail shots, lifestyle photos</li>
-                                <li>Compressed for fast loading (use TinyPNG before uploading)</li>
-                                <li>Descriptive filenames: "blue-cotton-tshirt-front.jpg" not "IMG_4728.jpg"</li>
-                                <li>ALT text added to every image (essential for SEO and accessibility)</li>
-                            </ul>
-
-                            <p><strong>Pro Tip:</strong> Include a size chart image for apparel, dimension diagram for furniture/home goods, or usage instructions for electronics.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">7</span>Collections Organized Logically</h3>
-                            <p>Collections are how customers browse your store. Poor organization = lost sales.</p>
-                            
-                            <p><strong>Collection Strategy:</strong></p>
-                            <ul>
-                                <li>Create both manual and automated collections</li>
-                                <li>Use descriptive titles: "Men's Winter Jackets" not "Collection 1"</li>
-                                <li>Add collection descriptions with keywords for SEO</li>
-                                <li>Set featured product for each collection</li>
-                                <li>Organize collections in navigation menu (limit to 5-7 main categories)</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">8</span>Essential Pages Created</h3>
-                            <p>Beyond products, your store needs content pages that build trust and answer questions.</p>
-                            
-                            <p><strong>Mandatory Pages:</strong></p>
-                            <ul>
-                                <li><strong>About Us:</strong> Your brand story, mission, why you're different</li>
-                                <li><strong>Contact:</strong> Email, phone (if offering support), contact form</li>
-                                <li><strong>FAQ:</strong> Anticipate and answer common customer questions</li>
-                                <li><strong>Shipping Information:</strong> Delivery times, international shipping, tracking</li>
-                                <li><strong>Size Guide:</strong> For apparel/footwear stores (reduces returns)</li>
-                            </ul>
-
-                            <p>All pages should be linked in footer navigation and accessible from main menu where appropriate.</p>
-                        </div>
-                    </div>
-
-                    <div class="phase-section" id="phase-3">
-                        <h2><i class="fas fa-credit-card"></i> Phase 3: Payment & Fulfillment Configuration</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">9</span>Payment Gateways Tested End-to-End</h3>
-                            <p>A broken checkout means ZERO revenue. This is the most critical section.</p>
-                            
-                            <p><strong>Payment Provider Setup:</strong></p>
-                            <ul>
-                                <li><strong>Shopify Payments (recommended):</strong> Lowest fees, fastest setup, built-in</li>
-                                <li><strong>PayPal:</strong> Adds familiar option for customers (enable Express Checkout)</li>
-                                <li><strong>Alternative payments:</strong> Consider Apple Pay, Google Pay, Shop Pay for faster checkout</li>
-                            </ul>
-
-                            <p><strong>CRITICAL: Test Mode Orders</strong></p>
-                            <p>Before going live, process test orders using Shopify's Bogus Gateway:</p>
-                            <ol>
-                                <li>Enable test mode in Payment Settings</li>
-                                <li>Add product to cart and checkout</li>
-                                <li>Use test credit card: 1 for success, will fail for different error types</li>
-                                <li>Verify order confirmation email sends</li>
-                                <li>Check order appears in Shopify admin</li>
-                                <li>Verify inventory decrements correctly</li>
-                            </ol>
-
-                            <div class="alert-box">
-                                <strong>Launch Day Blocker:</strong> Many merchants forget to disable password protection OR test mode before launch, resulting in customers unable to complete purchases. Double-check both settings!
-                            </div>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">10</span>Shipping Profiles Configured for All Zones</h3>
-                            <p>Incorrect shipping configuration is a top reason for cart abandonment and negative reviews.</p>
-                            
-                            <p><strong>Shipping Setup Checklist:</strong></p>
-                            <ul>
-                                <li>All shipping zones defined (domestic, international, specific countries)</li>
-                                <li>Rates configured for each zone (flat rate, weight-based, or carrier-calculated)</li>
-                                <li>Free shipping threshold set if offering (e.g., free over $50)</li>
-                                <li>Delivery timeframes estimated accurately</li>
-                                <li>Product weights entered for ALL products (required for accurate rates)</li>
-                            </ul>
-
-                            <p><strong>Test Shipping Rates:</strong></p>
-                            <ul>
-                                <li>Add product to cart</li>
-                                <li>Enter address from different zones (domestic, Canada, UK, Australia)</li>
-                                <li>Verify reasonable shipping cost appears (not $0.00 or $9999)</li>
-                                <li>Check international orders show customs/duties disclaimers if applicable</li>
-                            </ul>
-
-                            <p><strong>Advanced:</strong> If using real-time carrier rates (USPS, UPS, FedEx), verify API connection is working and rates display correctly.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">11</span>Tax Configuration</h3>
-                            <p>Incorrectly configured taxes can result in legal issues and lost profit.</p>
-                            
-                            <p><strong>U.S. Merchants:</strong></p>
-                            <ul>
-                                <li>Enable automatic tax collection for states where you have nexus</li>
-                                <li>Verify tax rates are current (Shopify auto-updates, but confirm)</li>
-                                <li>Consider using Shopify Tax if selling in multiple states</li>
-                            </ul>
-
-                            <p><strong>International:</strong></p>
-                            <ul>
-                                <li>Configure VAT for EU sales if applicable</li>
-                                <li>GST for Canada, Australia, UK</li>
-                                <li>Import duties disclaimers for cross-border commerce</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="phase-section" id="phase-4">
-                        <h2><i class="fas fa-gavel"></i> Phase 4: Legal, Trust & Security</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">12</span>Legal Pages Published & Linked</h3>
-                            <p>Legal pages aren't optional. They're required by law and payment processors.</p>
-                            
-                            <p><strong>Required Legal Pages:</strong></p>
-                            <ul>
-                                <li><strong>Privacy Policy:</strong> How you collect, use, and protect customer data (GDPR/CCPA compliant)</li>
-                                <li><strong>Terms of Service:</strong> Rules for using your website, dispute resolution</li>
-                                <li><strong>Refund Policy:</strong> Return window, refund process, exceptions</li>
-                                <li><strong>Shipping Policy:</strong> Delivery times, carriers, international shipping</li>
-                            </ul>
-
-                            <p><strong>How to Create:</strong></p>
-                            <p>Shopify provides free legal page templates: Settings → Legal. These are legally reviewed templates you can customize. Don't skip this!</p>
-
-                            <p><strong>Where to Link:</strong></p>
-                            <ul>
-                                <li>Footer navigation (standard practice)</li>
-                                <li>Checkout page (automatic for Shopify-generated policies)</li>
-                                <li>Contact page (link to policies there too)</li>
-                            </ul>
-
-                            <div class="alert-box">
-                                <strong>Legal Risk:</strong> Payment processors (Shopify Payments, PayPal) require these pages. Missing legal pages can result in account suspension or hold on funds.
-                            </div>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">13</span>Cookie Consent Banner (GDPR/CCPA Compliance)</h3>
-                            <p>If you have customers in EU or California, cookie consent is legally required.</p>
-                            
-                            <p><strong>Solution:</strong> Use Shopify's built-in customer privacy features or apps like Cookiebot, CookieYes.</p>
-                            <p>Ensure banner:</p>
-                            <ul>
-                                <li>Appears on first visit</li>
-                                <li>Allows users to accept or reject non-essential cookies</li>
-                                <li>Links to full Privacy Policy</li>
-                                <li>Remembers user choice (doesn't show on every visit)</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">14</span>Security & Fraud Prevention</h3>
-                            <p>Protect yourself and your customers from fraud.</p>
-                            
-                            <p><strong>Essential Security Measures:</strong></p>
-                            <ul>
-                                <li><strong>Enable 2FA (Two-Factor Authentication):</strong> Protect admin access with 2FA in Account Settings</li>
-                                <li><strong>Fraud Analysis:</strong> Enable Shopify's built-in fraud detection (flags suspicious orders)</li>
-                                <li><strong>Limit Staff Permissions:</strong> Only give admin access to trusted team members</li>
-                                <li><strong>Secure PCI Compliance:</strong> Shopify handles this, but verify you're not storing card data anywhere</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="phase-section" id="phase-5">
-                        <h2><i class="fas fa-chart-line"></i> Phase 5: Marketing & Analytics Setup</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">15</span>Google Analytics 4 Installed</h3>
-                            <p>You can't improve what you don't measure. Google Analytics tracks traffic, conversions, and user behavior.</p>
-                            
-                            <p><strong>Setup Steps:</strong></p>
-                            <ol>
-                                <li>Create Google Analytics 4 property (analytics.google.com)</li>
-                                <li>Get Measurement ID (starts with G-)</li>
-                                <li>Add to Shopify: Online Store → Preferences → Google Analytics field</li>
-                                <li>Enable Enhanced Ecommerce (shows product performance, cart abandonment)</li>
-                                <li>Verify tracking with Real-Time reports (visit your store, should see active user)</li>
-                            </ol>
-
-                            <p><strong>Bonus:</strong> Set up goals/conversions for purchases, newsletter signups, contact form submissions.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">16</span>Facebook Pixel & Meta Business Suite</h3>
-                            <p>If you plan to run Facebook/Instagram ads (you should), install the pixel NOW to start collecting data.</p>
-                            
-                            <p><strong>Why install before launch:</strong></p>
-                            <ul>
-                                <li>Pixel needs time to learn and optimize (minimum 2 weeks)</li>
-                                <li>Building audience data for retargeting</li>
-                                <li>Tracking adds-to-cart, checkouts, purchases for later ad campaigns</li>
-                            </ul>
-
-                            <p><strong>How to install:</strong> Use Shopify's Facebook channel from App Store (simplest method).</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">17</span>Email Marketing Platform Connected</h3>
-                            <p>Email is your highest-ROI marketing channel. Set it up before launch.</p>
-                            
-                            <p><strong>Recommended platforms:</strong></p>
-                            <ul>
-                                <li><strong>Klaviyo:</strong> Best for ecommerce, powerful segmentation ($0-45/month)</li>
-                                <li><strong>Mailchimp:</strong> Easier for beginners, good templates (free-$350/month)</li>
-                                <li><strong>Omnisend:</strong> Built for ecommerce, SMS + Email (free-$59/month)</li>
-                            </ul>
-
-                            <p><strong>Must-Have Flows to Set Up:</strong></p>
-                            <ul>
-                                <li><strong>Welcome Series:</strong> 3-email sequence for new subscribers</li>
-                                <li><strong>Abandoned Cart:</strong> Recover lost sales (can recover 10-30% of abandoned carts)</li>
-                                <li><strong>Post-Purchase:</strong> Thank you, request review, cross-sell</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">18</span>SEO Foundation Set</h3>
-                            <p>Start SEO right from day one. It takes months to see results, so don't delay.</p>
-                            
-                            <p><strong>Pre-Launch SEO Checklist:</strong></p>
-                            <ul>
-                                <li><strong>Google Search Console:</strong> Verify ownership, submit sitemap</li>
-                                <li><strong>Title Tags:</strong> Optimized for all pages (products, collections, homepage)</li>
-                                <li><strong>Meta Descriptions:</strong> Compelling descriptions for all pages</li>
-                                <li><strong>Image ALT Text:</strong> Descriptive alt text on all product images</li>
-                                <li><strong>Blog Setup:</strong> Create blog even if not posting yet (shows commitment to content)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="phase-section" id="phase-6">
-                        <h2><i class="fas fa-rocket"></i> Phase 6: Pre-Launch Testing & Go-Live</h2>
-                        
-                        <div class="checklist-item">
-                            <h3><span class="step-number">19</span>Cross-Device & Browser Testing</h3>
-                            <p>Your store might look perfect on your MacBook desktop but broken on an Android phone.</p>
-                            
-                            <p><strong>Test on:</strong></p>
-                            <ul>
-                                <li><strong>Devices:</strong> Desktop (Windows/Mac), iPhone, Android phone, iPad/tablet</li>
-                                <li><strong>Browsers:</strong> Chrome, Safari, Firefox, Edge</li>
-                                <li><strong>Screen Sizes:</strong> Small (375px), Medium (768px), Large (1920px+)</li>
-                            </ul>
-
-                            <p><strong>What to check:</strong></p>
-                            <ul>
-                                <li>Navigation menu works (hamburger menu on mobile)</li>
-                                <li>Images display correctly and don't overflow</li>
-                                <li>Text is readable (not too small)</li>
-                                <li>Buttons are tappable (enough spacing)</li>
-                                <li>Checkout process flows smoothly</li>
-                                <li>Forms work (contact form, newsletter signup)</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">20</span>Complete Test Purchase</h3>
-                            <p>This is your final verification that everything works.</p>
-                            
-                            <p><strong>Full Purchase Test:</strong></p>
-                            <ol>
-                                <li>Add product to cart</li>
-                                <li>Proceed to checkout</li>
-                                <li>Enter test customer information</li>
-                                <li>Apply discount code if testing promotions</li>
-                                <li>Review shipping cost calculation</li>
-                                <li>Review tax calculation</li>
-                                <li>Complete purchase with test card</li>
-                                <li>Verify order confirmation email received</li>
-                                <li>Check order appears in Shopify admin</li>
-                                <li>Verify inventory decremented</li>
-                            </ol>
-
-                            <p><strong>Pro Tip:</strong> Do this test from multiple devices and as a guest (not logged into admin) to replicate real customer experience.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">21</span>Final Speed & Performance Check</h3>
-                            <p>Slow stores lose sales. Every second of delay reduces conversions by 7%.</p>
-                            
-                            <p><strong>Test your speed:</strong></p>
-                            <ul>
-                                <li>Google PageSpeed Insights: pagespeed.web.dev</li>
-                                <li>Target: 80+ on mobile, 90+ on desktop</li>
-                                <li>Focus on Core Web Vitals (LCP, INP, CLS all green)</li>
-                            </ul>
-
-                            <p><strong>Quick speed wins before launch:</strong></p>
-                            <ul>
-                                <li>Remove unused apps (each app adds code weight)</li>
-                                <li>Compress all images</li>
-                                <li>Minimize custom code in theme.liquid</li>
-                                <li>Use lazy loading for below-fold images</li>
-                            </ul>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">22</span>Proofread ALL Content</h3>
-                            <p>Typos and grammar errors destroy credibility.</p>
-                            
-                            <p><strong>What to review:</strong></p>
-                            <ul>
-                                <li>Product titles and descriptions</li>
-                                <li>Collection descriptions</li>
-                                <li>Homepage copy</li>
-                                <li>About Us and other content pages</li>
-                                <li>Email templates (welcome, order confirmation)</li>
-                                <li>Error messages (404 page, etc.)</li>
-                            </ul>
-
-                            <p>Use Grammarly or have someone else review—you'll miss your own errors.</p>
-                        </div>
-
-                        <div class="checklist-item">
-                            <h3><span class="step-number">23</span>Launch Day Checklist</h3>
-                            <p>The moment of truth. Here's your go-live sequence:</p>
-                            
-                            <ol>
-                                <li><strong>Disable password protection:</strong> Online Store → Preferences → Password protection OFF</li>
-                                <li><strong>Disable test mode:</strong> Settings → Payments → ensure test mode is OFF</li>
-                                <li><strong>Verify payment gateway is live</strong></li>
-                                <li><strong>Announce launch:</strong> Email list, social media, friends/family</li>
-                                <li><strong>Monitor Real-Time Analytics:</strong> Watch Google Analytics Real-Time to see first visitors</li>
-                                <li><strong>Monitor Orders:</strong> Keep Shopify admin open for first few orders to catch any issues</li>
-                                <li><strong>Test email deliverability:</strong> Ensure order confirmations are sending</li>
-                            </ol>
-
-                            <div class="success-box">
-                                <strong>Congratulations!</strong> If you've completed every item on this checklist, your store is professionally configured and ready to scale. Most failed launches are due to skipping steps in this guide.
-                            </div>
-                        </div>
-                    </div>
-
-                    <hr style="margin: 60px 0; border: 0; border-top: 2px solid #e1e3e5;">
-
-                    <aside class="post-service">
-                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
-                    </aside>
-
-                    <h2 style="text-align: center; margin-bottom: 20px;">Need Expert Help Launching Your Store?</h2>
-                    <p style="text-align: center; font-size: 1.1em; color: var(--tone-grey); max-width: 700px; margin: 0 auto 30px;">Launching a store is overwhelming. One missed configuration can cost thousands in lost sales. Don't leave it to chance.</p>
-                    
-                    <div style="background: linear-gradient(135deg, #008060 0%, #004d3d 100%); color: white; padding: 40px; border-radius: 12px; text-align: center;">
-                        <h3 style="color: white; margin-top: 0; font-size: 1.8em;">Professional Shopify Store Launch Service</h3>
-                        <p style="font-size: 1.1em; opacity: 0.95; margin: 20px 0;">I offer complete launch preparation including:</p>
-                        <ul style="text-align: left; max-width: 600px; margin: 20px auto; font-size: 1.05em;">
-                            <li>Complete technical configuration review</li>
-                            <li>Payment & shipping testing on real devices</li>
-                            <li>SEO optimization before launch</li>
-                            <li>Legal page customization</li>
-                            <li>Launch day monitoring (first 48 hours)</li>
-                            <li>Post-launch optimization recommendations</li>
-                        </ul>
-                        <a href="/#contact" class="btn-primary" style="background: white; color: #008060; margin-top: 20px; border: none; font-size: 1.1em; padding: 14px 32px;">Get Your Free Launch Consultation</a>
-                    </div>
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify Technical SEO Checklist for 2026</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-cro-playbook">Shopify CRO Playbook: How to Double Your Conversion Rate</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-theme-vs-custom-development">Why Your Brand Needs a Custom Shopify Theme</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify SEO Guide for 2025</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-admin-down-login-issues" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Is Shopify Down? Admin Login Issues Reported (Live Updates & Fixes)</strong>
-                            </a>
-                            <a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Pre-Checked Checkbox Removal: The 2026 Compliance Deadline You Can't Ignore</strong>
-                            </a>
-                            <a href="/blog/shopify-subscription-apps-comparison-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Subscription Apps: Recharge vs Bold vs Skio vs Loop</strong>
-                            </a>
-                            <a href="/blog/shopify-app-conflicts-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify App Audit: Find Conflicts, Cut Costs, Remove Safely</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    <!-- Reusing the main project script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=operations">Running a store</a></p>
+    <h1>Shopify Store Launch Checklist: What to Test First</h1>
+    <p class="lead">Before you open, make sure a stranger can find a product on their phone, pay for it, and get the right confirmation email. Check those first, then work through the rest of this list.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+        <li><a href="#first-checks">The five checks that matter most</a></li>
+        <li><a href="#domain">Domain and email</a></li>
+        <li><a href="#products">Products and collections</a></li>
+        <li><a href="#policies">Pages and policies</a></li>
+        <li><a href="#payments">Payments, shipping and tax</a></li>
+        <li><a href="#theme">The theme on a phone</a></li>
+        <li><a href="#speed">Speed</a></li>
+        <li><a href="#search">Search and tracking</a></li>
+        <li><a href="#access">Accounts and access</a></li>
+        <li><a href="#launch-day">Launch day</a></li>
+        <li><a href="#questions">Common questions</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Still need the store built?</strong> I turn finished Figma designs into Shopify themes your team can edit.</p><a class="text-link" href="/figma-to-shopify">Figma to Shopify <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+<h2 id="first-checks">The five checks that matter most</h2>
+<p>If time is short, do these before anything else. A problem here means lost orders.</p>
+<ul class="checklist">
+  <li>A test order goes through on a phone, from the homepage to the confirmation email.</li>
+  <li>Your payment provider is out of test mode.</li>
+  <li>Every country you sell to shows a sensible shipping rate.</li>
+  <li>Prices, tax and stock are right on your best-selling products.</li>
+  <li>The contact address and order emails work, and somebody reads the replies.</li>
+</ul>
+<h2 id="domain">Domain and email</h2>
+<p>Connect your own domain and set it as the primary one. Shopify then sends visitors from the myshopify.com address to it.</p>
+<p>Do this a few days early. A domain bought elsewhere can take <a href="https://help.shopify.com/en/manual/domains/managing-domains/secure-connections">up to 48 hours</a> to get its security certificate, and shows as pending until then.</p>
+<ul class="checklist">
+  <li>The domain shows as connected in the admin.</li>
+  <li>Addresses with and without "www" both reach the store.</li>
+  <li>The sender address uses your own domain, and that domain is authenticated for email.</li>
+  <li>Order emails arrive in the inbox, not in spam. Try Gmail and Outlook.</li>
+</ul>
+<p><strong>Moving from another platform?</strong> Your old product and category addresses need redirects before the domain is switched. The <a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce migration guide</a> and <a href="/blog/woocommerce-to-shopify-migration-guide">WooCommerce migration guide</a> explain how.</p>
+<h2 id="products">Products and collections</h2>
+<p>Check your top 20 products by hand, then spot-check the rest.</p>
+<ul class="checklist">
+  <li>The title says what the product is.</li>
+  <li>The description covers size, material, contents and care.</li>
+  <li>Every variant has the right price, stock and image.</li>
+  <li>Weights are filled in, if shipping depends on weight.</li>
+  <li>Photos are sharp, and show scale and detail.</li>
+  <li>Images have short, accurate alt text.</li>
+  <li>Sold-out variants are clearly marked.</li>
+  <li>Demo products and placeholder text are gone.</li>
+</ul>
+<p>Keep the main menu short. Name collections the way customers would, such as "Winter jackets" and not "Collection 1".</p>
+<h2 id="policies">Pages and policies</h2>
+<p>Customers look for these before they buy from a shop they do not know:</p>
+<ul class="checklist">
+  <li><strong>Contact:</strong> a working address or form, and when to expect a reply.</li>
+  <li><strong>About:</strong> who you are and where you are based.</li>
+  <li><strong>Shipping:</strong> countries, costs and delivery times.</li>
+  <li><strong>Returns:</strong> how long customers have, who pays, and how to start one.</li>
+  <li><strong>Privacy policy and terms of service.</strong></li>
+</ul>
+<p>Shopify has templates for store policies in the admin settings. They are a starting point, so edit them to match what you really do. Rules differ by country, and a lawyer is the right person to ask about yours.</p>
+<p>If your visitors need to consent to tracking, switch on the cookie banner in Shopify's customer privacy settings. Then check that your pixels respect it.</p>
+<h2 id="payments">Payments, shipping and tax</h2>
+<p>There are three ways to test payments. Which one you use depends on your provider.</p>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Shopify Payments test mode</td><td data-label="How it works">Use <a href="https://help.shopify.com/en/manual/payments/shopify-payments/testing-shopify-payments">Shopify's test card numbers</a> for one checkout, or for the whole store</td><td data-label="Watch out for">Customers cannot place live orders while the whole store is in test mode</td></tr>
+<tr><td>Test payment gateway</td><td data-label="How it works">Enter 1 as the card number for approved, 2 for declined, 3 for a gateway failure</td><td data-label="Watch out for">Switch it off afterwards, and turn your real provider back on</td></tr>
+<tr><td>A real order</td><td data-label="How it works">Buy something, then cancel and refund it</td><td data-label="Watch out for">Your provider may keep its fee</td></tr>
+</tbody>
+</table></div>
+<p>For shipping, test one address in each zone, then try a very light and a very heavy basket. A missing rate stops the customer at checkout. If you charge by postcode or weight, see the <a href="/blog/shopify-custom-shipping-rates-guide">shipping rates guide</a>.</p>
+<p>For tax, enter your registrations and check whether prices should show tax included. Ask your accountant which places you need to register in. Shopify can calculate the tax, but it does not decide where you owe it.</p>
+<h2 id="theme">The theme on a phone</h2>
+<p>Use a real phone, and hand it to someone who has never seen the store. Ask them to find a product, choose a size and reach checkout. Watch without helping.</p>
+<ul class="checklist">
+  <li>The menu, search and filters are easy to use with a thumb.</li>
+  <li>Text is readable without zooming.</li>
+  <li>Nothing makes the page slide sideways.</li>
+  <li>The add to cart button is easy to find.</li>
+  <li>Cart changes, discount codes and the newsletter form work.</li>
+  <li>The 404 page and empty cart offer a way back.</li>
+  <li>You can move through the page with a keyboard and see where you are.</li>
+</ul>
+<p>Repeat the main steps in Safari on an iPhone and Chrome on Android, then on a laptop.</p>
+<h2 id="speed">Speed</h2>
+<p>Test the homepage, one collection and one product in <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>. Google's targets for a <a href="https://web.dev/articles/vitals">good experience</a> are:</p>
+<ul>
+  <li>Main content visible within 2.5 seconds.</li>
+  <li>A response to taps within 200 milliseconds.</li>
+  <li>Very little movement as the page loads, a score of 0.1 or less.</li>
+</ul>
+<p>A new store has no visitor data yet, so you will only see lab results at first. Remove apps you are not using and shrink oversized images. Those two jobs are easy to do before launch. The <a href="/blog/shopify-speed-optimization-guide">speed guide</a> covers the rest.</p>
+<h2 id="search">Search and tracking</h2>
+<ul class="checklist">
+  <li>The homepage, main collections and top products have clear titles and descriptions.</li>
+  <li>The store is added to Google Search Console, and your sitemap at /sitemap.xml is submitted.</li>
+  <li>Google Analytics 4 is connected through the <a href="https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/getting-setup/connect">Google &amp; YouTube app</a>, if you plan to use it.</li>
+  <li>Advertising pixels are connected once each, through the platform's own app.</li>
+  <li>A test order appears once in your reports.</li>
+</ul>
+<p>Two abandoned cart emails and a welcome email are enough to begin with. Write them yourself, in the same voice as the store.</p>
+<h2 id="access">Accounts and access</h2>
+<ul class="checklist">
+  <li>The store owner account uses an address the business controls.</li>
+  <li>Everyone has their own login, with only the access they need.</li>
+  <li>Two-step authentication is on, and the recovery codes are stored safely.</li>
+  <li>Old developers and unused apps are removed.</li>
+  <li>There is a copy of the theme, and an export of your products.</li>
+</ul>
+<h2 id="launch-day">Launch day</h2>
+<p>Choose a quiet weekday morning, not a Friday evening.</p>
+<ol>
+  <li>Choose a paid plan, if you are still on a trial.</li>
+  <li>Confirm that test mode is off.</li>
+  <li>Remove the password under <strong>Online Store &gt; Preferences</strong>.</li>
+  <li>Open the store in a private window and place one real order.</li>
+  <li>Check the order, stock level, email and payment in the admin. Then refund it.</li>
+  <li>Tell your customers and followers.</li>
+  <li>Keep an eye on orders and messages for the rest of the day.</li>
+</ol>
+<p>Avoid changing the theme or adding apps in the first week, unless something is broken. If something goes wrong, you will want to know that nothing else has changed. Note any improvements for week two, when you will have real visitors to learn from.</p>
+<h2 id="questions">Common questions</h2>
+<div class="faq">
+  <details><summary><h3>Can I launch with only a few products?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes. A few products with good photos and full descriptions are better than a large range with gaps. Hide empty collections until you have something to put in them.</p></details>
+  <details><summary><h3>Do I need a custom theme to launch?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>No. A well-set-up standard theme is a fine start. A custom build makes sense when you already have a design, or when the standard layout does not suit how people buy from you. Compare the two in the <a href="/blog/shopify-theme-vs-custom-development">theme guide</a>.</p></details>
+</div>
+<div class="article-end"><h2>Want a second pair of eyes before you open?</h2><p>Send your store address and launch date. I can check the theme on real screen sizes and fix what gets in the way of an order.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-b2b-wholesale-guide-2025"><span><strong>Shopify B2B for Wholesale: Plans, Catalogs and Setup</strong><span>Running a store, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-enquiry-pages-group-orders-gifting"><span><strong>Shopify enquiry pages for group orders and gifting</strong><span>Running a store, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-plus-migration-guide"><span><strong>Shopify Plus migration: when it pays and what to check</strong><span>Migration, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/the-varsity-shopify-pages"><span class="frame"><img class="shot" src="/work/varsity-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>The Varsity: two new pages and a clearer menu</strong><span>Tailgate Packs and food truck catering for an Atlanta restaurant.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

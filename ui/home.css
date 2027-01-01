@@ -1,0 +1,143 @@
+/* Homepage */
+
+/* Hero: a wireframe that drags into the finished store. --split is where they meet. */
+.home-hero { padding-top: clamp(2rem, 4.5vw, 4rem); }
+.home-hero h1 span { display: block; }
+.home-hero-lead { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.home-hero-lead .lead { max-width: 37rem; }
+.home-hero-note { margin-top: 0.9rem; }
+.build-legend { display: flex; justify-content: space-between; margin-top: clamp(1.75rem, 3.5vw, 3rem); padding-bottom: 0.5rem; font-weight: 600; }
+.build-legend span:first-child { color: var(--accent); }
+@property --split { syntax: '<percentage>'; inherits: true; initial-value: 44%; }
+.build { --split: 44%; position: relative; overflow: hidden; aspect-ratio: 1472 / 846; border: 1px solid var(--line); border-radius: 6px; background: #f1f0fd; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; animation: build-sweep 1.9s 0.5s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.build.is-touched { animation: none; }
+@keyframes build-sweep { from { --split: 90%; } to { --split: 44%; } }
+.build-store, .build-draft, .build-wire { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.build-store { object-fit: cover; object-position: left center; pointer-events: none; }
+.build-draft { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.build-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.build-handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: #4634e6; pointer-events: none; }
+.build-handle svg { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; max-width: none; padding: 14px; border-radius: 50%; background: #4634e6; fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+.build-range:focus-visible + .build-handle svg { outline: 3px solid #ffffff; box-shadow: 0 0 0 7px #4634e6; }
+/* The drawing keeps its light colours in both themes, like the store beside it. */
+.w-page { fill: #ffffff; }
+.w-image { fill: #f1f0fd; }
+.w-line { fill: none; stroke: #b5aef2; stroke-width: 2; }
+.w-cross { fill: none; stroke: #d8d4f8; stroke-width: 2; }
+.w-bar { fill: #c5bff5; }
+.w-shape { fill: #e3e0fc; stroke: #8478ef; stroke-width: 2.5; stroke-dasharray: 9 7; }
+.w-text { fill: #2a1f8f; font: 700 50px Georgia, 'Times New Roman', serif; letter-spacing: 0; }
+.w-button, .w-select { fill: none; stroke: #4634e6; stroke-width: 2.5; }
+.w-label { fill: #4634e6; font: 600 20px var(--text); }
+.w-handle { fill: #ffffff; stroke: #4634e6; stroke-width: 2.5; }
+
+/* Work: two Figma builds large, the rest smaller. Column widths follow the image shapes, so each row lines up. */
+.home-work { display: grid; gap: 2rem; list-style: none; }
+.home-work li > a:not(.text-link) { display: block; color: var(--ink); text-decoration: none; }
+.home-work .frame { display: block; }
+.home-work .shot { object-fit: cover; object-position: top; }
+.home-work-text { display: grid; gap: 0.25rem; padding-top: 1rem; line-height: 1.5; }
+.home-work a:hover h3, .home-needs a:hover h3, .home-guides a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+/* Services: the visitor's own words, one line each */
+.home-needs { border-top: 2px solid var(--ink); list-style: none; }
+.home-needs a { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1.25rem; align-items: center; padding-block: 1.2rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.home-needs h3 { font-size: clamp(1.4rem, 2.7vw, 2.1rem); }
+.home-needs span { grid-row: 2; color: var(--soft); line-height: 1.5; text-wrap: balance; }
+.home-needs .icon { grid-area: 1 / 2 / 3 / 3; width: 1.75rem; height: 1.75rem; color: var(--accent); transition: transform 0.15s; }
+.home-needs a:hover .icon { transform: translateX(6px); }
+
+/* Cost */
+.home-cost { padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--accent-wash); }
+.home-cost .wrap { display: grid; gap: 1.25rem; }
+.home-cost .wrap > div { display: grid; gap: 1.25rem; justify-items: start; max-width: 44rem; }
+.home-cost-main { font: 600 clamp(1.45rem, 2.8vw, 2.25rem)/1.25 var(--display); letter-spacing: -0.015em; }
+.home-cost-main strong { font-weight: 800; color: var(--accent); white-space: nowrap; }
+
+/* Client words: every quote shares one grid cell, so the page never jumps. Without script it is a plain list. */
+.home-words-list { display: grid; list-style: none; }
+.home-words-list li { display: grid; gap: 1.5rem; grid-area: 1 / 1; align-content: start; }
+.home-words-list li:not(.is-on) { visibility: hidden; }
+.home-words-list li:not(.is-on) img { display: none; }
+.home-word-shot { aspect-ratio: 3 / 2; }
+.home-word-shot .shot { height: 100%; object-fit: cover; object-position: top; }
+.home-words figure { margin: 0; }
+.home-words blockquote { margin: 0; font: 500 clamp(1.25rem, 2.1vw, 1.75rem)/1.4 var(--display); letter-spacing: -0.01em; }
+.home-words figcaption { display: grid; margin-top: 1.1rem; line-height: 1.5; }
+.home-words-names { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.home-words-names button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-weight: 500; cursor: pointer; text-underline-offset: 0.45em; text-decoration-thickness: 2px; }
+.home-words-names button:hover { color: var(--ink); }
+.home-words-names .is-on { color: var(--accent); text-decoration-line: underline; }
+@media (scripting: none) {
+  .home-words-list { gap: 2.5rem; }
+  .home-words-list li { grid-area: auto; }
+  .home-words-list li:not(.is-on) { visibility: visible; }
+  .home-word-shot, .home-words-names { display: none; }
+}
+
+/* How it works */
+.home-steps { display: grid; gap: 1.5rem; list-style: none; counter-reset: step; }
+.home-steps li { position: relative; padding-left: 2rem; counter-increment: step; }
+.home-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; color: var(--accent); font: 700 clamp(1.2rem, 1.8vw, 1.45rem)/1.12 var(--display); }
+.home-steps p { margin-top: 0.35rem; color: var(--soft); }
+.home-receive { display: grid; gap: 1rem; margin-top: 2.25rem; padding-block: 1.5rem; border-block: 1px solid var(--line); }
+.home-receive ul { display: grid; gap: 0.6rem 2rem; list-style: none; }
+.home-receive li { display: flex; gap: 0.6rem; line-height: 1.45; }
+.home-receive .icon { margin-top: 0.1em; color: var(--accent); }
+.home-call { margin-top: 1.25rem; }
+.home-call a { display: inline-block; padding-block: 0.55rem; font-weight: 600; }
+
+/* Bio */
+.home-me { display: grid; gap: 1.5rem; }
+.home-me img { display: block; width: 100%; max-width: 480px; aspect-ratio: 1; border-radius: 6px; object-fit: cover; }
+.home-me h2 { margin-bottom: 0.9rem; }
+.home-me .text-link { margin-top: 0.75rem; }
+
+.home-faq { display: grid; gap: 1.5rem; align-items: start; }
+
+/* Guides */
+.home-guides-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 1rem; }
+.home-guides { display: grid; list-style: none; }
+.home-guides a { display: grid; gap: 0.3rem; height: 100%; align-content: start; padding-block: 1.1rem; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.5; text-decoration: none; }
+
+@media (max-width: 699px) {
+  .home-hero .button { flex: 1 1 auto; padding-inline: 1rem; }
+  .build { aspect-ratio: 5 / 4; }
+  .build-handle svg { width: 46px; height: 46px; padding: 12px; }
+  .home-work li:is(.home-work-varsity, .home-work-spicezen, .home-work-nourya) > a:not(.text-link) { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; align-items: center; }
+  .home-work-varsity .shot, .home-work-spicezen .shot, .home-work-nourya .shot { aspect-ratio: 1; }
+  .home-work-varsity .home-work-text, .home-work-spicezen .home-work-text, .home-work-nourya .home-work-text { padding-top: 0; }
+  .home-work-eating .shot { aspect-ratio: 5 / 4; }
+  .home-work-all .lead { display: none; }
+  .home-me img { width: 180px; }
+}
+
+@media (min-width: 700px) {
+  .home-work { grid-template-columns: repeat(100, minmax(0, 1fr)); gap: clamp(2.5rem, 4.5vw, 4rem) 0; }
+  .home-work-aarshaveda { grid-column: 1 / span 58; }
+  .home-work-eating { grid-column: 62 / -1; }
+  .home-work-eating .shot { aspect-ratio: 1.046; }
+  .home-work-varsity { grid-column: 1 / span 39; }
+  .home-work-varsity .shot { aspect-ratio: 1.356; }
+  .home-work-spicezen { grid-column: 43 / -1; }
+  .home-work-spicezen .shot { aspect-ratio: 2.017; }
+  .home-work-nourya { grid-column: 1 / span 62; }
+  .home-work-all { grid-column: 67 / -1; align-self: end; }
+  .home-receive ul { grid-template-columns: 1fr 1fr; }
+  .home-words-list li { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .home-steps { grid-template-columns: repeat(3, 1fr); gap: 3.25rem; }
+  .home-me { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+  .home-guides { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .home-guides a { border-top-width: 2px; border-color: var(--ink); }
+}
+
+@media (min-width: 900px) {
+  .home-hero-lead { grid-template-columns: 1fr auto; gap: 3rem; align-items: end; }
+  .home-needs a { grid-template-columns: 5fr 6fr auto; gap: 2rem; padding-block: 1.75rem; }
+  .home-needs span { grid-row: auto; }
+  .home-needs .icon { grid-area: auto; }
+  .home-cost .wrap, .home-faq { grid-template-columns: 4fr 8fr; gap: 3rem; }
+  .home-receive { grid-template-columns: 4fr 8fr; gap: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .build { animation: none; } }

@@ -1,0 +1,179 @@
+/* Guides: the article layout and the list at /blog. */
+
+/* Article head */
+.article-head { display: grid; gap: 1.1rem; padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 3.5vw, 2.75rem); }
+.article-head h1 { max-width: 21ch; font-size: clamp(2.1rem, 5vw, 3.75rem); line-height: 1.06; }
+.article-head .lead { max-width: 46rem; }
+.article-topic a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.article-by { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; }
+.article-by img { flex: none; border-radius: 50%; }
+.article-by p { font-size: 1rem; line-height: 1.45; }
+.article-by a { color: var(--ink); font-weight: 600; }
+.article-by span { color: var(--soft); }
+
+/* Contents and offer */
+.article-grid { display: grid; gap: 2rem; }
+.toc { border-block: 1px solid var(--line); }
+.toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-weight: 600; cursor: pointer; list-style: none; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ''; flex: none; width: 0.55rem; height: 0.55rem; margin: -0.3rem 0.35rem 0 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.toc[open] summary::after { margin-top: 0.3rem; transform: rotate(225deg); }
+.toc ol { padding-bottom: 0.9rem; list-style: none; }
+.toc li a { display: flex; align-items: center; min-height: 44px; padding: 0.4rem 0; color: var(--soft); font-size: 1rem; line-height: 1.35; text-decoration: none; }
+.toc li a:hover { color: var(--ink); text-decoration: underline; }
+.article-offer p { font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.article-offer strong { display: block; margin-bottom: 0.25rem; color: var(--ink); font: 700 1.2rem/1.25 var(--display); letter-spacing: -0.01em; }
+.prose > .article-offer { margin-block: 2.75rem; padding-block: 1.4rem 0.9rem; border-block: 2px solid var(--ink); }
+
+/* On a phone article.js closes the contents and moves the offer into the text.
+   Hidden until then, so nothing jumps. Without script both simply stay open. */
+@media (max-width: 999px) and (scripting: enabled) {
+  .toc:not([data-ready]) nav, .article-side > .article-offer { display: none; }
+}
+
+@media (min-width: 1000px) {
+  .article-grid { grid-template-columns: 16.5rem minmax(0, 1fr); gap: clamp(3rem, 6vw, 5.5rem); align-items: start; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .article-side { position: sticky; top: 92px; display: grid; gap: 1.5rem; max-height: calc(100vh - 108px); margin: -8px; padding: 8px; overflow-y: auto; scrollbar-width: thin; }
+  .toc { border: 0; }
+  .toc summary { min-height: 40px; }
+  .toc ol { display: grid; gap: 2px; padding-bottom: 0; }
+  .toc li a { min-height: 0; margin-inline: -8px; padding: 0.38rem 8px; font-size: 0.975rem; }
+  .article-offer { padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+  /* The selection frame, drawn small: corner handles plus a thin outline */
+  .toc a[aria-current] { color: var(--ink); font-weight: 600; outline: 1.5px solid var(--accent); outline-offset: -1.5px; background: linear-gradient(var(--accent), var(--accent)) 0 0, linear-gradient(var(--accent), var(--accent)) 100% 0, linear-gradient(var(--accent), var(--accent)) 0 100%, linear-gradient(var(--accent), var(--accent)) 100% 100%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .toc a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+}
+
+/* Reading text. Lines stop at a comfortable length; tables and code may run wider. */
+.prose { min-width: 0; font-size: 1.0625rem; line-height: 1.7; }
+.prose > * { max-width: 43rem; }
+.prose > .table-box, .prose > .code { max-width: 52rem; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose > h2 { margin-top: 3.25rem; font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.15; }
+.prose > h3 { margin-top: 2.1rem; font-size: clamp(1.2rem, 1.7vw, 1.35rem); line-height: 1.25; }
+.prose > h2 + *, .prose > h3 + * { margin-top: 0.8rem; }
+.prose > :first-child { margin-top: 0; }
+.prose > ul:not(.checklist), .prose > ol, .prose .note ul, .prose details ul { padding-left: 1.35rem; }
+.prose > ul:not(.checklist) > li, .prose > ol > li { padding-left: 0.3rem; }
+.prose li + li { margin-top: 0.55rem; }
+.prose li > ul, .prose li > ol { margin-top: 0.55rem; padding-left: 1.25rem; }
+.prose li::marker { color: var(--soft); font-weight: 600; }
+.prose a { overflow-wrap: anywhere; }
+.prose :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--wash); font: 0.9em/1.4 var(--code); overflow-wrap: anywhere; }
+.prose img { display: block; }
+
+/* Tables */
+.prose > .table-box { margin-block: 1.75rem; overflow-x: auto; }
+.table-box .table { font-size: 1rem; }
+.table-box th:first-child, .table-box td:first-child { padding-left: 0; }
+.table-box .table thead th { vertical-align: bottom; line-height: 1.3; }
+@media (max-width: 680px) {
+  .table-box .table.stack { border-top: 2px solid var(--ink); }
+  .table-box .table.stack td:first-child, .table-box .table.stack tbody th { font-size: 1.1rem; line-height: 1.35; }
+  /* Column name on the left, value on the right. The float keeps links and text inside one cell in normal flow. */
+  .table-box .table.stack td[data-label]:not(:first-child) { display: flow-root; padding: 0.5rem 0 0 7.75rem; overflow-wrap: anywhere; }
+  .table-box .table.stack td[data-label]:not(:first-child)::before { float: left; width: 7.1rem; margin-left: -7.75rem; font-size: 0.95rem; line-height: 1.5rem; overflow-wrap: break-word; }
+}
+
+/* Code. The top bar holds the language (data-lang, only when known) and the copy button. */
+.code { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--wash); }
+.prose > .code { margin-block: 1.5rem; }
+.code::before { content: attr(data-lang); display: flex; align-items: center; min-height: 46px; padding-left: 1.1rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; font-weight: 600; color: var(--soft); }
+.code pre { margin: 0; padding: 1rem 1.1rem 1.15rem; overflow-x: auto; font: 0.9375rem/1.6 var(--code); tab-size: 2; }
+.code code { font: inherit; }
+.code-copy { position: absolute; top: 1px; right: 0.25rem; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.8rem; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.code-copy:hover { color: var(--accent); }
+@media (scripting: none) { .code:not([data-lang])::before { display: none; } }
+
+/* Notes, checklists, questions */
+.note { padding: 1.15rem 1.3rem 1.25rem; border-radius: 6px; background: var(--accent-wash); }
+.prose > .note { margin-block: 1.9rem; }
+.note > * + * { margin-top: 0.6rem; }
+.note :not(pre) > code { background: var(--paper); }
+.checklist { border-top: 1px solid var(--line); list-style: none; }
+.prose > .checklist { margin-block: 1.5rem; }
+.checklist li { position: relative; padding: 0.75rem 0 0.75rem 2.1rem; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.prose .checklist li + li { margin-top: 0; }
+.checklist li::before { content: ''; position: absolute; left: 0.1rem; top: 1rem; width: 1.3rem; height: 1.3rem; background: var(--accent); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.prose > .faq { margin-top: 1.25rem; }
+.prose .faq summary h3 { line-height: 1.35; }
+.prose .faq details > * + * { margin-top: 0; }
+.prose .faq details > p + p { margin-top: -0.6rem; }
+
+.article-end { padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--wash); }
+.prose > .article-end { margin-top: 3.5rem; max-width: 52rem; }
+.article-end h2 { max-width: 24ch; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.15; }
+.article-end p { max-width: 38rem; margin-block: 0.75rem 1.4rem; color: var(--soft); }
+@media (max-width: 519px) { .article-end .button { width: 100%; } }
+
+/* Read next, filled by scripts/inject-related-reading.mjs */
+.related { display: grid; gap: 2.25rem; padding-top: var(--gap); }
+.related h2 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
+.related-list { margin-top: 1.1rem; border-top: 2px solid var(--ink); list-style: none; }
+.related-list a { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.related-list strong { display: block; font: 600 1.15rem/1.3 var(--display); text-wrap: balance; }
+.related-list span span { display: block; margin-top: 0.3rem; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+.related-list .icon { color: var(--accent); }
+.related-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.related-case { display: block; color: var(--ink); text-decoration: none; }
+.related-case .frame { display: block; margin-top: 1.1rem; }
+.related-case strong { display: block; margin-top: 1.1rem; font: 600 1.15rem/1.3 var(--display); }
+.related-case > span:last-child { display: block; margin-top: 0.3rem; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.related-case:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (min-width: 820px) { .related { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; } }
+
+/* Live example in shopify-menu-sparkle-animation. Keep in step with the code printed there. */
+.prose > .sparkle-demo { max-width: 52rem; margin-block: 1.75rem; padding: 3rem 1.25rem; border: 1px solid var(--line); border-radius: 6px; text-align: center; font-size: 1.65rem; font-weight: 700; }
+.sparkle { position: relative; display: inline-block; }
+.sparkle-demo .sparkle { color: #b30d28; text-decoration: none; }
+:root[data-theme='dark'] .sparkle-demo .sparkle { color: #ff9aa8; }
+.sparkle__stars i { position: absolute; width: 0.7em; height: 0.7em; background: currentColor; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; pointer-events: none; animation: sparkle 3s ease-in-out infinite; }
+.sparkle__stars i:nth-child(1) { top: -0.5em; left: -0.7em; }
+.sparkle__stars i:nth-child(2) { top: -0.6em; right: -0.4em; animation-delay: 0.7s; }
+.sparkle__stars i:nth-child(3) { bottom: -0.4em; right: -0.8em; animation-delay: 1.4s; }
+@keyframes sparkle {
+  0%, 40%, 100% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  18% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .sparkle__stars i { animation: none; opacity: 1; } }
+
+/* The list of guides */
+.guides-head { display: grid; gap: 1rem; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.guides-head .lead { max-width: 42rem; }
+.guides-tools { padding-block: 1.25rem; border-block: 1px solid var(--line); }
+.guides-search { display: flex; gap: 0.6rem; max-width: 36rem; }
+.guides-search .input { min-width: 0; }
+.guides-search .input::placeholder { color: var(--soft); opacity: 1; }
+.guides-topics { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; list-style: none; }
+.guides-topics a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 2px solid transparent; color: var(--soft); font-weight: 500; text-decoration: none; }
+.guides-topics a:hover { color: var(--ink); border-color: var(--line); }
+.guides-topics a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.guides-status { padding-top: 1.25rem; color: var(--soft); }
+.guides-group { display: grid; gap: 0.75rem; padding-top: clamp(2.25rem, 4.5vw, 3.75rem); }
+.guides-status + .guides-group { padding-top: 1.75rem; }
+.guides-group h2 { font-size: clamp(1.5rem, 2.3vw, 1.85rem); line-height: 1.15; }
+.guides-list { border-top: 2px solid var(--ink); list-style: none; }
+.guides-list li { position: relative; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.guides-list h3 { max-width: 40rem; font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.28; letter-spacing: -0.01em; }
+.guides-list h3 a { color: var(--ink); text-decoration: none; }
+.guides-list h3 a::after { content: ''; position: absolute; inset: 0; }
+.guides-list li:hover h3 a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.guides-list h3 a:focus-visible { outline: 0; }
+.guides-list h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.guides-list p { max-width: 42rem; margin-top: 0.35rem; line-height: 1.5; color: var(--soft); }
+.guides [hidden] { display: none; }
+.guides-empty { padding-block: 2rem 0; }
+.guides-empty > p { max-width: 40rem; margin-block: 0.6rem 1.25rem; color: var(--soft); }
+@media (max-width: 519px) { .article-by p { font-size: 0.95rem; } }
+.guides-empty strong { font: 600 1.15rem/1.3 var(--display); }
+.guides-empty li a { display: block; margin-block: -0.5rem; padding-block: 0.5rem; }
+.guides-empty h3 { margin: 2.25rem 0 0.9rem; }
+.guides-empty h2 { font-size: clamp(1.5rem, 2.3vw, 1.85rem); overflow-wrap: anywhere; }
+.guides-ask { display: grid; gap: 1.25rem; margin-top: var(--gap); padding-top: 1.75rem; border-top: 2px solid var(--ink); }
+.guides-ask p { max-width: 40rem; margin-top: 0.6rem; color: var(--soft); }
+@media (scripting: none) { .guides-search, .guides-status { display: none; } }
+@media (min-width: 900px) {
+  .guides-group { grid-template-columns: 16.5rem minmax(0, 1fr); gap: clamp(3rem, 6vw, 5.5rem); }
+  .guides-group h2 { position: sticky; top: 96px; align-self: start; padding-top: 1rem; }
+  .guides-ask { grid-template-columns: 1fr auto; align-items: end; }
+}

@@ -1,528 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>5 Shopify Issues That Quietly Kill Your Sales</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Slow load times, mobile failures and app conflicts cost Shopify stores real revenue. Here are the five most common technical issues and how a developer fixes them.">
-    <meta name="keywords"
-        content="Shopify Developer, Fix Shopify Store, Shopify Speed Optimization, Liquid Coding, Mobile Responsiveness, Shopify SEO, Tejas Kedare">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="5 Shopify Issues That Quietly Kill Your Sales">
-                                    <meta property="og:description" content="Slow load times, mobile failures and app conflicts cost Shopify stores real revenue. Here are the five most common technical issues and how a developer fixes them.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp",
-      "datePublished": "2025-11-25",
-      "dateModified": "2026-04-10",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1153,
-      "description": "Slow load times, mobile failures and app conflicts cost Shopify stores real revenue. Here are the five most common technical issues and how a developer fixes them.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Common Shopify issues and how to fix them</title>
+<meta name="description" content="Slow pages, broken phone layouts, app leftovers, cart errors and search problems on Shopify: how to find the cause, what to try first and who to ask.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Common Shopify issues and how to fix them">
+<meta property="og:description" content="Slow pages, broken phone layouts, app leftovers, cart errors and search problems on Shopify: how to find the cause, what to try first and who to ask.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Common Shopify issues and how to fix them">
+<meta name="twitter:description" content="Slow pages, broken phone layouts, app leftovers, cart errors and search problems on Shopify: how to find the cause, what to try first and who to ask.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp">
+<meta property="article:published_time" content="2025-11-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Common Shopify issues and how to fix them",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp",
+  "datePublished": "2025-11-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 1096,
+  "description": "Slow pages, broken phone layouts, app leftovers, cart errors and search problems on Shopify: how to find the cause, what to try first and who to ask.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Common Shopify Issues",
-        "item": "https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Common Shopify issues and how to fix them",
+      "item": "https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/common-shopify-issues-and-fixes">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="5 Shopify Issues That Quietly Kill Your Sales">
-                                <meta name="twitter:description" content="Slow load times, mobile failures and app conflicts cost Shopify stores real revenue. Here are the five most common technical issues and how a developer fixes them.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_issues_banner.webp">
-                                <meta property="article:published_time" content="2025-11-25">
-                                <meta property="article:modified_time" content="2026-04-10">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_issues_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_issues_banner.webp" alt="Shopify Issues and Fixes" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>8 min read</span>
-                        </div>
-                    </div>
-
-                    <p>Running a Shopify store is more than just listing products. Behind the scenes, technical
-                        glitches, slow loading times, and poor mobile optimization can be silently draining your
-                        revenue. As a <strong>Shopify Developer</strong>, I audit dozens of stores every month, and I
-                        see the same costly mistakes repeated over and over.</p>
-
-                    <p>Here are the top 5 critical issues that might be killing your sales right now—and exactly how I
-                        fix them.</p>
-
-                    <h2>1. Slow Page Load Speed (The Silent Killer)</h2>
-                    <p><strong>The Problem:</strong> Did you know that 53% of mobile users abandon a site if it takes
-                        longer than 3 seconds to load? A slow store doesn't just annoy customers; it hurts your Google
-                        rankings (SEO) and drives up your Facebook Ad costs.</p>
-                    <p><strong>Common Causes:</strong></p>
-                    <ul>
-                        <li>Uncompressed, massive product images.</li>
-                        <li>Too many third-party apps running scripts in the background.</li>
-                        <li>Bloated theme code.</li>
-                    </ul>
-                    <p><strong>How I Fix It:</strong></p>
-                    <ul>
-                        <li><strong>Image Optimization:</strong> I implement automated compression and next-gen formats
-                            (WebP) without losing quality.</li>
-                        <li><strong>Code Splitting:</strong> I refactor the Liquid code to ensure only necessary scripts
-                            load on each page.</li>
-                        <li><strong>App Audit:</strong> I identify and remove "ghost code" left behind by uninstalled
-                            apps.</li>
-                    </ul>
-
-                    <h2>2. Mobile Responsiveness Failures</h2>
-                    <p><strong>The Problem:</strong> With over 70% of e-commerce traffic coming from mobile devices, a
-                        "desktop-first" design is a death sentence. I often see buttons that are too small to tap, text
-                        that overflows the screen, or pop-ups that are impossible to close on a phone.</p>
-                    <p><strong>How I Fix It:</strong></p>
-                    <p>I write custom CSS media queries to ensure your store looks perfect on every device—from an
-                        iPhone SE to a large desktop monitor. I test rigorously to ensure the "Add to Cart" button is
-                        always accessible and the checkout flow is frictionless on mobile.</p>
-
-                    <h2>3. App Conflicts & "Ghost Code"</h2>
-                    <p><strong>The Problem:</strong> Shopify's App Store is great, but installing too many apps can
-                        break your theme. Apps often inject code into your theme files, and when you delete the app, the
-                        code stays there, slowing down your site or causing layout bugs.</p>
-                    <p><strong>How I Fix It:</strong></p>
-                    <p>I perform a manual code cleanup. I dive into the <code>theme.liquid</code> and asset files to
-                        surgically remove old, unused code snippets. For essential features, I often build
-                        <strong>custom lightweight solutions</strong> using Liquid and JavaScript instead of relying on
-                        heavy monthly-subscription apps.</p>
-
-                    <h2>4. Broken Checkout & Cart Glitches</h2>
-                    <p><strong>The Problem:</strong> Nothing is worse than a customer trying to pay you and failing.
-                        Issues like the cart drawer not opening, discount codes not applying, or the checkout button
-                        being unresponsive are surprisingly common.</p>
-                    <p><strong>How I Fix It:</strong></p>
-                    <p>I debug the JavaScript events controlling your cart. I ensure that your AJAX cart updates
-                        instantly without requiring a page refresh. I also verify that your payment gateways and
-                        shipping rules are correctly configured to prevent checkout errors.</p>
-
-                    <aside class="post-service">
-                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
-                    </aside>
-
-                    <h2>5. SEO & Indexing Problems</h2>
-                    <p><strong>The Problem:</strong> You have great products, but no one can find them. Common Shopify
-                        SEO issues include duplicate content (canonical tag errors), missing meta descriptions, and poor
-                        URL structures.</p>
-                    <p><strong>How I Fix It:</strong></p>
-                    <ul>
-                        <li><strong>Structured Data (Schema Markup):</strong> I add JSON-LD code so Google understands
-                            your products, reviews, and prices, helping you get those rich snippets in search results.
-                        </li>
-                        <li><strong>Canonical Tags:</strong> I ensure your theme correctly handles product variants and
-                            collection URLs to avoid duplicate content penalties.</li>
-                        <li><strong>Sitemap Management:</strong> I verify your sitemap is clean and submitted to Google
-                            Search Console.</li>
-                    </ul>
-
-                    <h2>Conclusion: Invest in a Technical Foundation</h2>
-                    <p>Your Shopify store is a machine. If the gears are grinding, you can't go fast. Fixing these
-                        technical issues isn't just an expense; it's an investment with a high ROI. A faster, smoother,
-                        bug-free store converts more visitors into paying customers.</p>
-
-                    <div class="article-end-cta"
-                       >
-                        <p><strong>Is your store suffering from these issues?</strong></p>
-                        <p>Don't let technical glitches cost you another sale.</p>
-                        <a href="/#contact" class="btn-primary mt-16">Hire Me to Audit Your
-                            Store</a>
-                    </div>
-                    <h2>Advanced Troubleshooting Techniques</h2>
-
-                    <h3>Using Chrome DevTools for Shopify Debugging</h3>
-                    <p>Chrome DevTools is your best friend when debugging Shopify issues. Here are the most useful techniques:</p>
-                    <ul>
-                        <li><strong>Console tab:</strong> Look for JavaScript errors (red text). Many cart and checkout issues are caused by JS errors from apps or theme code.</li>
-                        <li><strong>Network tab:</strong> Filter by "Fetch/XHR" to see AJAX requests. If your "Add to Cart" isn't working, check if the /cart/add.js request is returning a 422 error (variant not available) or failing silently.</li>
-                        <li><strong>Application tab → Cookies:</strong> Shopify uses cookies for cart sessions. If customers report losing their cart, cookie settings or browser privacy extensions may be the cause.</li>
-                        <li><strong>Performance tab:</strong> Record a page load to see exactly which scripts are blocking rendering. This identifies the slow apps.</li>
-                    </ul>
-
-                    <h3>Common Liquid Template Errors</h3>
-                    <p>If you're seeing broken layouts or missing content, common Liquid errors include:</p>
-                    <ul>
-                        <li><strong>Undefined object:</strong> Referencing <code>product.metafields.custom.field</code> when the metafield doesn't exist. Always wrap in <code>{% if %}</code> checks.</li>
-                        <li><strong>Section schema conflicts:</strong> Two sections having the same block type name causes the Theme Customizer to malfunction.</li>
-                        <li><strong>Missing closing tags:</strong> Unclosed <code>{% if %}</code> or <code>{% for %}</code> blocks that silently break the rest of the page.</li>
-                    </ul>
-
-                    <h2>When to Contact Shopify Support vs. Hire a Developer</h2>
-                    <div class="scroll-x">
-                        <table class="data-table">
-                            <thead>
-                                <tr class="badge-brand">
-                                    <th class="cell cell-left">Issue Type</th>
-                                    <th class="cell cell-left">Contact Shopify</th>
-                                    <th class="cell cell-left">Hire a Developer</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="cell">Billing/account issues</td>
-                                    <td class="cell">✅</td>
-                                    <td class="cell">❌</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Platform-wide outages</td>
-                                    <td class="cell">✅</td>
-                                    <td class="cell">❌</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Theme layout broken</td>
-                                    <td class="cell">❌</td>
-                                    <td class="cell">✅</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">App conflict debugging</td>
-                                    <td class="cell">❌</td>
-                                    <td class="cell">✅</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Speed optimization</td>
-                                    <td class="cell">❌</td>
-                                    <td class="cell">✅</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>Why does my Shopify store look different on different devices?</h3>
-                    <p>This is usually a CSS responsive design issue. Themes have <code>@media</code> queries that apply different styles at different screen widths. If a recent theme update or app installation broke the responsive behavior, check for CSS conflicts in Chrome DevTools.</p>
-
-                    <h3>My discount codes aren't working. What should I check?</h3>
-                    <p>Common causes: the discount has expired, it's limited to specific products/collections that don't match the cart contents, the minimum purchase requirement isn't met, or another discount is already applied (Shopify limits discount stacking unless configured otherwise).</p>
-
-                    <h3>How do I fix "cart not updating" issues?</h3>
-                    <p>This is typically a JavaScript error. Open Chrome DevTools, go to Console, and look for errors when you click "Add to Cart." Common causes include app conflicts (see my <a class="text-brand-strong" href="/blog/shopify-app-conflicts-guide">app conflicts guide</a>), variant unavailability, or cart drawer JavaScript breaking.</p>
-
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-admin-down-login-issues">Shopify Admin Down? Login Issues & Fixes</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-app-conflicts-guide">Shopify App Conflicts: The Silent Killer of Your Conversion Rate</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-speed-optimization-guide">Why Is My Shopify Store Slow? The Complete Performance Guide</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-technical-audit-guide">The Complete Shopify Technical Audit Guide</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-cro-playbook" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)</strong>
-                            </a>
-                            <a href="/blog/shopify-speed-optimization-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Why Is My Shopify Store Slow? Find the Cause and Fix It</strong>
-                            </a>
-                            <a href="/blog/shopify-technical-seo-checklist-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Technical SEO Checklist: 17 Checks With Fixes</strong>
-                            </a>
-                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+<header class="wrap article-head">
+  <p class="article-topic"><a href="/blog?topic=speed-seo">Speed and SEO</a></p>
+  <h1>Common Shopify issues and how to fix them</h1>
+  <p class="lead">Most Shopify faults come from the theme, an app or a setting, and you can usually work out which in ten minutes. Here is how to find the cause of the five most common ones.</p>
+  <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 5 min read</span></p></div>
+</header>
+<div class="wrap article-grid">
+<aside class="article-side">
+  <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+    <li><a href="#first">Three checks before you change anything</a></li>
+    <li><a href="#slow">1. Pages load slowly</a></li>
+    <li><a href="#mobile">2. The layout breaks on phones</a></li>
+    <li><a href="#apps">3. Apps leave code behind or clash</a></li>
+    <li><a href="#cart">4. The cart or checkout fails</a></li>
+    <li><a href="#search">5. Pages do not appear in Google</a></li>
+    <li><a href="#empty">Missing content and Liquid errors</a></li>
+    <li><a href="#who">Who to ask</a></li>
+  </ol></nav></details>
+  <div class="article-offer"><p><strong>I fix and extend Shopify themes.</strong> From one stubborn bug to new sections and pages.</p><a class="text-link" href="/shopify-theme-developer">See theme development <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+</aside>
+<div class="prose">
 
-    <!-- Reusing the main script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+<h2 id="first">Three checks before you change anything</h2>
+<ol>
+  <li><strong>Try a private window on another device.</strong> If the fault disappears, it may be a browser extension or saved data.</li>
+  <li><strong>Look at what changed.</strong> Ask who edited the theme, installed an app or changed a setting just before it started.</li>
+  <li><strong>Check <a href="https://www.shopifystatus.com/">Shopify's status page</a>.</strong> If Shopify itself has a problem, wait. There is also a guide for <a href="/blog/shopify-admin-down-login-issues">when the admin is down</a>.</li>
+</ol>
+<aside class="note"><p><strong>Work on a copy.</strong> <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes">Duplicate the theme</a> and test fixes on the copy. You can preview it without customers seeing it, and the original stays as your way back.</p></aside>
 
+<h2 id="slow">1. Pages load slowly</h2>
+<p>Run your homepage, a collection and a product page through <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>. If there is data from real visitors at the top, trust that before the score below it.</p>
+<p>Google's targets are <a href="https://web.dev/articles/vitals">main content shown within 2.5 seconds, a response to taps within 200 milliseconds, and a layout shift score of 0.1 or less</a>.</p>
+<p>Common causes, in the order I would check them:</p>
+<ul>
+  <li><strong>A large first image or a slideshow.</strong> Use one image, sized for the screen, and do not delay its loading.</li>
+  <li><strong>Apps that load on every page.</strong> A reviews app has no work to do on the contact page.</li>
+  <li><strong>Videos and chat widgets</strong> that start before anyone asks for them.</li>
+  <li><strong>Old tracking tags</strong> in the theme or tag manager.</li>
+</ul>
+<p>The <a href="/blog/shopify-speed-optimization-guide">speed guide</a> goes through each fix.</p>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+<h2 id="mobile">2. The layout breaks on phones</h2>
+<p>Test on a real phone as well as in a resized browser window. Look for text running off the screen, buttons too close together, pop-ups you cannot close, and a page that slides sideways.</p>
+<p>Sideways scrolling usually has one cause: something wider than the screen. Paste this into the browser console on a narrow window to list the suspects:</p>
+<div class="code"><pre><code>document.querySelectorAll('body *').forEach((el) =&gt; {
+  if (el.getBoundingClientRect().right &gt; document.documentElement.clientWidth + 1) {
+    console.log(el);
+  }
+});</code></pre></div>
+<p>Typical culprits are a fixed-width image, a table, an app widget or a long word with no break. Some results are normal, such as slides waiting off screen in a carousel, so start with the first item that should not be there.</p>
+<p>If the layout broke after a theme update, compare it with your previous theme version. Custom code may not have been carried across.</p>
+
+<h2 id="apps">3. Apps leave code behind or clash</h2>
+<p>Older apps often added code straight into theme files. Uninstalling the app does not always remove it. Signs include a gap where a widget used to be, errors in the browser console, or requests to a company you no longer use.</p>
+<p>Newer apps use app embeds and app blocks, which you can switch off in the theme editor under App embeds.</p>
+<p>To find a clash:</p>
+<ol>
+  <li>Duplicate the theme and open the copy in the editor.</li>
+  <li>Turn off all app embeds and check if the fault is gone.</li>
+  <li>Turn them back on one at a time, testing after each.</li>
+  <li>When the fault returns, you have the app. Contact its support with the steps to repeat it.</li>
+</ol>
+<p>Search the theme code for the app's name before deleting anything, and delete only what you can identify. The <a href="/blog/shopify-app-conflicts-guide">app conflicts guide</a> has more on this.</p>
+
+<h2 id="cart">4. The cart or checkout fails</h2>
+<p>Open the browser's developer tools and press Add to Cart while you watch two tabs.</p>
+<ul>
+  <li><strong>Console.</strong> A red error that appears as you press the button often names the file, and so the theme or app, that failed.</li>
+  <li><strong>Network.</strong> Look for a request to <code>/cart/add</code>. A 422 response means Shopify refused the item, often because the variant is sold out or the quantity is too high. No request at all means the button's script did not run.</li>
+</ul>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">What to try</th></tr></thead>
+  <tbody>
+    <tr><td>Button does nothing</td><td data-label="Likely cause">A script error from the theme or an app</td><td data-label="What to try">Turn off app embeds on a copy of the theme</td></tr>
+    <tr><td>Item is added but the drawer stays empty</td><td data-label="Likely cause">The drawer is not refreshed after adding</td><td data-label="What to try">Reload the page to confirm, then check recent theme changes</td></tr>
+    <tr><td>No shipping options at checkout</td><td data-label="Likely cause">No rate covers that address or weight</td><td data-label="What to try">Check zones, weights and the highest weight range</td></tr>
+    <tr><td>Payment option is missing</td><td data-label="Likely cause">Country, currency or provider settings</td><td data-label="What to try">Check the payment settings and try another address</td></tr>
+    <tr><td>Discount code is refused</td><td data-label="Likely cause">Dates, minimum spend, products or another discount</td><td data-label="What to try">Read the code's conditions, then its combination setting</td></tr>
+  </tbody>
+</table></div>
+<p>Shopify applies <a href="https://help.shopify.com/en/manual/discounts/discount-combinations">the best available discount</a> when two cannot be combined. So a code that seems to fail may simply be losing to an automatic discount.</p>
+<p>For missing shipping options, the <a href="/blog/shopify-custom-shipping-rates-guide">shipping rates guide</a> explains how zones and weights work.</p>
+
+<h2 id="search">5. Pages do not appear in Google</h2>
+<p>Start with the URL inspection tool in Google Search Console. It tells you if Google knows the page and why it may have left it out.</p>
+<ul>
+  <li><strong>New store.</strong> Check that the store password is off. Search engines cannot read a store that is behind one.</li>
+  <li><strong>Discovered but not indexed.</strong> Google knows the address and has not added it. Link to the page from a collection or menu, and make sure the text is your own and not the supplier's.</li>
+  <li><strong>Duplicate without a chosen page.</strong> Shopify can show a product under a collection address as well as its main one. The theme should name the main one as canonical. View the page source and check.</li>
+  <li><strong>Wrong details in results.</strong> Two sets of product data, one from the theme and one from an app, can disagree. Test the page with Google's <a href="https://search.google.com/test/rich-results">Rich Results Test</a>.</li>
+</ul>
+<p>The <a href="/blog/shopify-technical-seo-checklist-2026">technical SEO checklist</a> covers this in order.</p>
+
+<h2 id="empty">Missing content and Liquid errors</h2>
+<p>If a heading or label appears with nothing after it, the theme is probably printing a field that is empty for that product. The fix is to check for a value first:</p>
+<div class="code"><pre><code>{% if product.metafields.custom.ingredients != blank %}
+  &lt;h2&gt;Ingredients&lt;/h2&gt;
+  {{ product.metafields.custom.ingredients | metafield_tag }}
+{% endif %}</code></pre></div>
+<p>If you see the words "Liquid error" on the page, read the whole line. It often names a file that no longer exists, which is a common leftover from a removed app.</p>
+
+<h2 id="who">Who to ask</h2>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Problem</th><th scope="col">Who can help</th></tr></thead>
+  <tbody>
+    <tr><td>Billing, login, domain or payouts</td><td data-label="Who can help">Shopify Support</td></tr>
+    <tr><td>A Shopify outage</td><td data-label="Who can help">Shopify Support, after checking the status page</td></tr>
+    <tr><td>A widget or feature from an app</td><td data-label="Who can help">The app's own support team first</td></tr>
+    <tr><td>A paid theme with no custom changes</td><td data-label="Who can help">The company that made the theme</td></tr>
+    <tr><td>Custom code, layout faults or several apps at once</td><td data-label="Who can help">A developer</td></tr>
+  </tbody>
+</table></div>
+<p>Whoever you ask, send the page address, the device and browser, the steps to repeat the fault, and the date it started. That is often half of the work.</p>
+<p>If the same kind of fault keeps returning, run through the <a href="/blog/shopify-technical-audit-guide">technical audit checklist</a> once. It looks for causes across the store and not just the latest symptom.</p>
+
+<div class="article-end"><h2>Stuck on a fault?</h2><p>Send the page address, what you expected and what happens instead. A screenshot or short screen recording helps.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+</div>
+</div>
+<!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-cro-playbook"><span><strong>Shopify CRO playbook: what to fix, in what order</strong><span>Speed and SEO, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-speed-optimization-guide"><span><strong>Why is my Shopify store slow? Find the cause and fix it</strong><span>Speed and SEO, 10 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/figma-to-shopify-guide"><span><strong>How to convert Figma to Shopify, step by step</strong><span>Figma and themes, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/nourya-shopify-storefront"><span class="frame"><img class="shot" src="/work/nourya-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Nourya: a homepage built for a small range</strong><span>Tabbed products, quick add and gift hampers ordered over WhatsApp.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

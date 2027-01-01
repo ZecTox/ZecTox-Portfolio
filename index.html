@@ -1,1857 +1,599 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <title>Shopify Developer for Figma Builds and Migrations | Tejas Kedare</title>
-    <meta name="description" content="Shopify developer Tejas Kedare turns Figma designs into fast custom themes and moves stores to Shopify. See 18 store projects and book a free 30-minute call." />
-    <link rel="canonical" href="https://zectox.is-a.dev/" />
-    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="author" content="Tejas Kedare" />
-
-    <!-- Critical asset hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link href="/styles.css" rel="stylesheet" />
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link
-      rel="stylesheet"
-      href="/css/all.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="/css/all.min.css"
-    /></noscript>
-
-    <!-- Icons / PWA -->
-    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tejas Kedare — Shopify Developer" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://zectox.is-a.dev/" />
-    <meta property="og:title" content="Shopify Developer for Figma Builds and Migrations | Tejas Kedare" />
-    <meta property="og:description" content="Shopify developer Tejas Kedare turns Figma designs into fast custom themes and moves stores to Shopify. See 18 store projects and book a free 30-minute call." />
-    <meta property="og:image" content="https://zectox.is-a.dev/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tejas Kedare — Shopify developer building stores that load fast and convert" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shopify Developer for Figma Builds and Migrations | Tejas Kedare" />
-    <meta name="twitter:description" content="Shopify developer Tejas Kedare turns Figma designs into fast custom themes and moves stores to Shopify. See 18 store projects and book a free 30-minute call." />
-    <meta name="twitter:image" content="https://zectox.is-a.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Tejas Kedare — Shopify developer building stores that load fast and convert" />
-
-    <meta name="google-site-verification" content="a2toUJO2OC-l2PZqyyH10QihPaY3wnntxhvZsmjAP9k" />
-    <meta name="google-site-verification" content="KHNxJbUyTaPw_tmtlling3_yKKmM4vIITve3fP68ZX0" />
-
-    <!-- Google Tag Manager -->
-    <script>
-    (function (w, d, s, l, i) {
-    w[l] = w[l] || [];
-    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-    var f = d.getElementsByTagName(s)[0],
-    j = d.createElement(s),
-    dl = l != "dataLayer" ? "&l=" + l : "";
-    j.async = true;
-    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-    f.parentNode.insertBefore(j, f);
-    })(window, document, "script", "dataLayer", "GTM-N8KD9MB7");
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Structured data: one connected graph so Google can resolve the entities -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
+<head>
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Freelance Shopify Developer for Figma Builds | Tejas Kedare</title>
+<meta name="description" content="I'm Tejas Kedare, a freelance Shopify developer in India. Send me your finished design and I build it as a Shopify theme your team can edit. See 18 projects.">
+<link rel="canonical" href="https://zectox.is-a.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Shopify Developer for Figma Builds | Tejas Kedare">
+<meta property="og:description" content="I'm Tejas Kedare, a freelance Shopify developer in India. Send me your finished design and I build it as a Shopify theme your team can edit. See 18 projects.">
+<meta property="og:url" content="https://zectox.is-a.dev/">
+<meta property="og:image" content="https://zectox.is-a.dev/og-image.jpg">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Shopify Developer for Figma Builds | Tejas Kedare">
+<meta name="twitter:description" content="I'm Tejas Kedare, a freelance Shopify developer in India. Send me your finished design and I build it as a Shopify theme your team can edit. See 18 projects.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zectox.is-a.dev/#website",
+      "url": "https://zectox.is-a.dev/",
+      "name": "Tejas Kedare, Shopify Developer",
+      "description": "I'm Tejas Kedare, a freelance Shopify developer in India. Send me your finished design and I build it as a Shopify theme your team can edit. See 18 projects.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://zectox.is-a.dev/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zectox.is-a.dev/#webpage",
+      "url": "https://zectox.is-a.dev/",
+      "name": "Freelance Shopify Developer for Figma Builds | Tejas Kedare",
+      "description": "I'm Tejas Kedare, a freelance Shopify developer in India. Send me your finished design and I build it as a Shopify theme your team can edit. See 18 projects.",
+      "isPartOf": {
+        "@id": "https://zectox.is-a.dev/#website"
+      },
+      "about": {
+        "@id": "https://zectox.is-a.dev/#person"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://zectox.is-a.dev/#logo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://zectox.is-a.dev/#logo",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp",
+      "contentUrl": "https://zectox.is-a.dev/src/tejas_website_image.webp",
+      "width": 1080,
+      "height": 1080,
+      "caption": "Tejas Kedare"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zectox.is-a.dev/#person",
+      "name": "Tejas Kedare",
+      "url": "https://zectox.is-a.dev/",
+      "image": {
+        "@id": "https://zectox.is-a.dev/#logo"
+      },
+      "jobTitle": "Shopify Developer",
+      "email": "mailto:tejaskedare.22@gmail.com",
+      "description": "Freelance Shopify developer in India who builds themes from finished designs, adds custom pages and sections, and moves stores to Shopify.",
+      "sameAs": [
+        "https://www.linkedin.com/in/zectox/",
+        "https://github.com/ZecTox"
+      ],
+      "knowsAbout": [
+        "Figma to Shopify theme development",
+        "Shopify theme development",
+        "Liquid",
+        "Metafields and metaobjects",
+        "BigCommerce to Shopify migration"
+      ],
+      "worksFor": {
+        "@id": "https://zectox.is-a.dev/#service"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://zectox.is-a.dev/#service",
+      "name": "Tejas Kedare, Shopify Development",
+      "url": "https://zectox.is-a.dev/",
+      "image": {
+        "@id": "https://zectox.is-a.dev/#logo"
+      },
+      "description": "Shopify themes built from finished designs, custom pages and sections, and store migrations, for store owners and design agencies.",
+      "founder": {
+        "@id": "https://zectox.is-a.dev/#person"
+      },
+      "areaServed": "Worldwide",
+      "availableLanguage": [
+        "en"
+      ],
+      "serviceType": [
+        "Figma to Shopify development",
+        "Shopify theme development",
+        "Shopify store migration",
+        "White label Shopify development"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Shopify development services",
+        "itemListElement": [
           {
-            "@type": "WebSite",
-            "@id": "https://zectox.is-a.dev/#website",
-            "url": "https://zectox.is-a.dev/",
-            "name": "Tejas Kedare — Shopify Developer",
-            "description": "Shopify developer Tejas Kedare turns Figma designs into fast custom themes and moves stores to Shopify. See 18 store projects and book a free 30-minute call.",
-            "inLanguage": "en",
-            "publisher": { "@id": "https://zectox.is-a.dev/#person" }
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://zectox.is-a.dev/#webpage",
-            "url": "https://zectox.is-a.dev/",
-            "name": "Shopify Developer for Figma Builds and Migrations | Tejas Kedare",
-            "description": "Shopify developer Tejas Kedare turns Figma designs into fast custom themes and moves stores to Shopify. See 18 store projects and book a free 30-minute call.",
-            "isPartOf": { "@id": "https://zectox.is-a.dev/#website" },
-            "about": { "@id": "https://zectox.is-a.dev/#person" },
-            "primaryImageOfPage": { "@id": "https://zectox.is-a.dev/#logo" },
-            "inLanguage": "en"
-          },
-          {
-            "@type": "ImageObject",
-            "@id": "https://zectox.is-a.dev/#logo",
-            "url": "https://zectox.is-a.dev/src/tejas_website_image.webp",
-            "contentUrl": "https://zectox.is-a.dev/src/tejas_website_image.webp",
-            "width": 1080,
-            "height": 1080,
-            "caption": "Tejas Kedare"
-          },
-          {
-            "@type": "Person",
-            "@id": "https://zectox.is-a.dev/#person",
-            "name": "Tejas Kedare",
-            "url": "https://zectox.is-a.dev/",
-            "image": { "@id": "https://zectox.is-a.dev/#logo" },
-            "jobTitle": "Shopify Developer & Consultant",
-            "email": "mailto:tejaskedare.22@gmail.com",
-            "description": "Shopify developer specializing in custom themes, store migrations, performance optimization, and conversion rate optimization.",
-            "sameAs": [
-              "https://www.linkedin.com/in/zectox/",
-              "https://github.com/ZecTox"
-            ],
-            "knowsAbout": [
-              "Figma to Shopify theme development",
-              "Shopify Development",
-              "Shopify Plus",
-              "Liquid Programming",
-              "Shopify Theme Development",
-              "Conversion Rate Optimization",
-              "Core Web Vitals",
-              "E-commerce Migration",
-              "Technical SEO"
-            ],
-            "worksFor": { "@id": "https://zectox.is-a.dev/#service" }
-          },
-          {
-            "@type": "ProfessionalService",
-            "@id": "https://zectox.is-a.dev/#service",
-            "name": "Tejas Kedare — Shopify Development",
-            "url": "https://zectox.is-a.dev/",
-            "image": { "@id": "https://zectox.is-a.dev/#logo" },
-            "description": "Shopify design, development, migration, speed optimization and CRO for direct-to-consumer and B2B merchants.",
-            "founder": { "@id": "https://zectox.is-a.dev/#person" },
-            "areaServed": "Worldwide",
-            "availableLanguage": ["en"],
-            "serviceType": [
-              "Figma to Shopify development",
-              "Shopify theme development",
-              "Shopify store migration",
-              "Shopify speed optimization",
-              "Conversion rate optimization",
-              "Shopify maintenance and support"
-            ],
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Shopify development services",
-              "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@id": "https://zectox.is-a.dev/figma-to-shopify#service" } },
-                { "@type": "Offer", "itemOffered": { "@id": "https://zectox.is-a.dev/shopify-theme-developer#service" } },
-                { "@type": "Offer", "itemOffered": { "@id": "https://zectox.is-a.dev/bigcommerce-to-shopify-migration#service" } }
-              ]
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://zectox.is-a.dev/figma-to-shopify#service"
             }
           },
           {
-            "@type": "FAQPage",
-            "@id": "https://zectox.is-a.dev/#faq",
-            "isPartOf": { "@id": "https://zectox.is-a.dev/#webpage" },
-            "mainEntity": [
-{"@type": "Question","name": "Why hire a specialized Shopify Developer like Tejas Kedare?","acceptedAnswer": {"@type": "Answer","text": "Specialized developers ensure your store is optimized for speed, conversions, and scalability. Unlike generalists, I bring deep expertise in custom themes, Liquid programming, and e-commerce strategy to deliver enterprise-grade results."}},
-{"@type": "Question","name": "Do you offer custom Shopify theme development?","acceptedAnswer": {"@type": "Answer","text": "Yes, I specialize in building pixel-perfect, high-converting custom themes tailored to your brand's unique identity. Whether you need a fresh design or a complete overhaul, I create stores that stand out and sell more."}},
-{"@type": "Question","name": "Can you help with Shopify speed optimization?","acceptedAnswer": {"@type": "Answer","text": "Absolutely. I optimize code, images, and app integrations to ensure lightning-fast load times. A faster store improves SEO rankings, reduces bounce rates, and significantly boosts conversion rates."}},
-{"@type": "Question","name": "What is your experience with E-commerce migration?","acceptedAnswer": {"@type": "Answer","text": "I have extensive experience migrating stores from platforms like Wix, WordPress, and WooCommerce to Shopify. I ensure a seamless transition with zero data loss, preserving your SEO rankings and customer history."}},
-{"@type": "Question","name": "Do you provide ongoing support after the store launch?","acceptedAnswer": {"@type": "Answer","text": "Yes, I offer post-launch support and maintenance packages. From regular updates and bug fixes to adding new features, I ensure your store continues to run smoothly and grows with your business."}}
-            ]
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://zectox.is-a.dev/shopify-theme-developer#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://zectox.is-a.dev/bigcommerce-to-shopify-migration#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://zectox.is-a.dev/white-label-shopify-developer#service"
+            }
           }
         ]
       }
-    </script>
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
-  </head>
-
-  <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <a class="skip-link" href="#swup">Skip to main content</a>
-
-    <div class="shopify-dashboard">
-      <!-- Mobile Overlay -->
-      <div class="mobile-overlay" id="mobileOverlay"></div>
-
-      <!-- Sidebar -->
-      <nav class="sidebar">
-        <div class="sidebar-header">
-          <div class="night-mode-toggle">
-            <label class="toggle-switch">
-              <input
-                type="checkbox"
-                id="nightModeToggle"
-                aria-label="Toggle Night Mode"
-              />
-              <span class="toggle-slider"></span>
-            </label>
-            <span class="toggle-label">Night Mode</span>
-          </div>
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zectox.is-a.dev/#faq",
+      "isPartOf": {
+        "@id": "https://zectox.is-a.dev/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What will my project cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends mostly on how many unique sections the design has. Missing phone layouts, unusual product options and app integrations add to it. You get a written scope with a price before any work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Figma file need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A link with view access is enough to begin. Phone layouts for the main pages, and the fonts and images, save time. If you only have desktop layouts, I can work out the phone versions and show you them early for approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. The theme lives in your own Shopify account, nothing depends on a subscription to me, and another developer can take over from the documentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to share my Shopify password?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and please do not. Shopify has collaborator access: I send a request, you choose what I can see, and you can remove it at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get documentation, and support through the first weeks after launch. Your team can change text, images and section order in the theme editor. You only need a developer for new layouts or behaviour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we work across time zones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly in writing and on preview links, so you can review when it suits you, with calls when they help. I work from India with clients in Australia, the UK, the US and elsewhere."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
         </div>
-
-        <div class="nav-section">
-          <a href="#overview" class="nav-item" data-section="overview">
-            <i class="fas fa-home"></i>
-            <span>Overview</span>
-          </a>
-          <a href="#projects" class="nav-item" data-section="projects">
-            <i class="fas fa-shopping-cart"></i>
-            <span>Shopify Stores</span>
-          </a>
-          <a href="#services" class="nav-item" data-section="services">
-            <i class="fas fa-code"></i>
-            <span>Services</span>
-          </a>
-          <a href="#testimonials" class="nav-item" data-section="testimonials">
-            <i class="fas fa-quote-left"></i>
-            <span>Testimonials</span>
-          </a>
-          <a href="#process" class="nav-item" data-section="process">
-            <i class="fas fa-route"></i>
-            <span>How We Work</span>
-          </a>
-          <a href="#schedule" class="nav-item" data-section="schedule">
-            <i class="fas fa-calendar-alt"></i>
-            <span>Book a Call</span>
-          </a>
-          <a href="#faq" class="nav-item" data-section="faq">
-            <i class="fas fa-question-circle"></i>
-            <span>FAQ</span>
-          </a>
-          <a href="#experience" class="nav-item" data-section="experience">
-            <i class="fas fa-briefcase"></i>
-            <span>Experience</span>
-          </a>
-          <a href="#resume" class="nav-item" data-section="resume">
-            <i class="fas fa-file-alt"></i>
-            <span>Resume</span>
-          </a>
-          <a href="/blog" class="nav-item">
-            <i class="fas fa-blog"></i>
-            <span>Blog</span>
-          </a>
-          <a href="#skills" class="nav-item" data-section="skills">
-            <i class="fas fa-code"></i>
-            <span>Technical Skills</span>
-          </a>
-          <a href="#contact" class="nav-item" data-section="contact">
-            <i class="fas fa-envelope"></i>
-            <span>Contact</span>
-          </a>
-        </div>
-      </nav>
-
-      <!-- Main Content -->
-      <main id="swup" class="main-content transition-fade" tabindex="-1">
-        <!-- Header -->
-        <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link active"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-        <!-- Content Sections -->
-        <div class="content-wrapper">
-          <!-- All sections now visible in single page -->
-          <section id="overview" class="content-section">
-            <!-- Hero: a wireframe that drags into the finished store -->
-            <div class="intro">
-              <h1>You bring the design. <span>I build the Shopify store.</span></h1>
-              <div class="intro-lead">
-                <p>
-                  I'm Tejas, a Shopify developer. I turn finished designs into
-                  fast themes your team can edit, move stores over from other
-                  platforms, and improve the ones already live.
-                </p>
-                <div class="intro-actions">
-                  <a href="#projects" class="intro-btn">View My Work</a>
-                  <a href="#schedule" class="intro-btn is-quiet">Book a Call</a>
-                  <a class="intro-estimate" href="/figma-to-shopify-estimator">Estimate a Figma build</a>
-                </div>
-              </div>
-
-              <div class="build-legend" aria-hidden="true">
-                <span>Wireframe</span>
-                <span>Finished store</span>
-              </div>
-              <div class="build">
-                <img class="build-store" src="/project_images/hero_store.webp" srcset="/project_images/hero_store_960.webp 960w, /project_images/hero_store.webp 1472w" sizes="(max-width: 700px) 470px, 1200px" alt="Aarshaveda homepage on Shopify, built from a Figma design" width="1472" height="846" fetchpriority="high" decoding="async">
-                <span class="build-tag is-dev" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 1 15 6.6 8.6 8.6 6.6 15Z"/></svg><b>Tejas</b></span>
-                <div class="build-draft">
-                  <svg class="build-wire" viewBox="0 40 1472 846" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
-                    <rect class="w-page" x="0" y="40" width="1472" height="846"/>
-                    <g class="w-line">
-                      <rect x="165" y="60" width="201" height="34" rx="4"/>
-                      <rect x="504" y="57" width="688" height="39" rx="5"/>
-                      <circle cx="529" cy="77" r="8"/>
-                      <circle cx="1341" cy="77" r="11"/><circle cx="1381" cy="77" r="11"/><circle cx="1422" cy="77" r="11"/>
-                      <path d="M0 113H1472M0 161H1472"/>
-                    </g>
-                    <g class="w-bar"><rect x="549" y="72" width="250" height="10" rx="5"/><rect x="449" y="133" width="84" height="10" rx="5"/><rect x="594" y="133" width="123" height="10" rx="5"/><rect x="779" y="133" width="119" height="10" rx="5"/><rect x="959" y="133" width="60" height="10" rx="5"/><rect x="1063" y="133" width="88" height="10" rx="5"/></g>
-                    <rect class="w-image" x="0" y="161" width="1472" height="725"/>
-                    <path class="w-cross" d="M0 161 1472 886M1472 161 0 886"/>
-                    <g class="w-shape">
-                      <circle cx="558" cy="825" r="42"/><circle cx="629" cy="833" r="46"/><circle cx="1366" cy="818" r="52"/>
-                      <rect x="682" y="363" width="180" height="54" rx="12"/>
-                      <path d="M704 417H840Q881 436 881 482V832Q881 874 840 874H704Q662 874 662 832V482Q662 436 704 417Z"/>
-                      <path d="M680 832V562Q680 542 706 540 718 490 771 490 824 490 836 540 862 542 862 562V832Z"/>
-                      <path d="M960 196H1030Q1070 190 1101 206L1092 215Q1060 206 1030 212V262H972V212H960Z"/>
-                      <rect x="949" y="262" width="95" height="64" rx="7"/>
-                      <path d="M957 336H1036Q1081 354 1081 410V800Q1081 840 1040 840H952Q910 840 910 800V410Q910 354 957 336Z"/>
-                      <path d="M923 798V446Q923 428 946 426 954 388 994 388 1034 388 1042 426 1066 428 1066 446V798Z"/>
-                      <path d="M1168 504 1174 428Q1176 403 1198 403 1220 403 1222 428L1228 504Z"/>
-                      <rect x="1145" y="506" width="107" height="86" rx="6"/>
-                      <rect x="1122" y="592" width="152" height="272" rx="20"/>
-                      <path d="M1145 836V656Q1145 650 1164 648 1170 620 1200 620 1230 620 1236 648 1255 650 1255 656V836Z"/>
-                    </g>
-                    <g class="w-bar"><rect x="93" y="410" width="231" height="10" rx="5"/><rect x="93" y="584" width="418" height="10" rx="5"/><rect x="93" y="608" width="366" height="10" rx="5"/></g>
-                    <text class="w-text" x="93" y="492" textLength="465">Rooted in Ayurveda,</text>
-                    <text class="w-text" x="93" y="551" textLength="359">Refined for Life</text>
-                    <rect class="w-button" x="93" y="655" width="177" height="57" rx="5"/>
-                    <text class="w-label" x="181" y="691" text-anchor="middle">Button</text>
-                    <rect class="w-select" x="79" y="440" width="494" height="126"/>
-                    <g class="w-handle"><rect x="73" y="434" width="12" height="12"/><rect x="73" y="560" width="12" height="12"/><rect x="567" y="434" width="12" height="12"/><rect x="567" y="560" width="12" height="12"/></g>
-                  </svg>
-                  <span class="build-tag is-design" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 1 15 6.6 8.6 8.6 6.6 15Z"/></svg><b>Your designer</b></span>
-                </div>
-                <input class="build-range" type="range" min="0" max="100" step="2" value="44" aria-label="Compare the wireframe with the finished Aarshaveda store">
-                <span class="build-handle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
-                </span>
-              </div>
-
-              <div class="intro-foot">
-                <div class="intro-me">
-                  <img src="/project_images/tejas_120.webp" alt="Tejas Kedare" width="52" height="52" decoding="async">
-                  <p><strong>Tejas Kedare, Senior Shopify Developer</strong>Available for store builds and migrations</p>
-                </div>
-                <ul class="intro-links" aria-label="What I do">
-                  <li><a href="/figma-to-shopify">Figma to Shopify</a></li>
-                  <li><a href="/shopify-theme-developer">Custom themes</a></li>
-                  <li><a href="/bigcommerce-to-shopify-migration">Store migrations</a></li>
-                  <li><a href="/blog/shopify-speed-optimization-guide">Speed optimization</a></li>
-                  <li><a href="#contact">Ongoing support</a></li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Headline figures -->
-            <ul class="proof-band" aria-label="Work at a glance">
-              <li>
-                <strong class="proof-value">18</strong>
-                <span class="proof-label">Store projects</span>
-                <span class="proof-note">Built, migrated or improved, B2C and B2B</span>
-              </li>
-              <li>
-                <strong class="proof-value">3,700+</strong>
-                <span class="proof-label">Products listed and migrated</span>
-                <span class="proof-note">Categorised and SEO-ready</span>
-              </li>
-              <li>
-                <strong class="proof-value">10,000+</strong>
-                <span class="proof-label">Customer records moved</span>
-                <span class="proof-note">In one migration, order history intact</span>
-              </li>
-              <li>
-                <strong class="proof-value">5</strong>
-                <span class="proof-label">Countries served</span>
-                <span class="proof-note">India, Australia, UK, Germany and US</span>
-              </li>
-            </ul>
-          </section>
-
-          <section id="projects" class="content-section">
-            <div class="section-title">
-              <h2>Selected Store Builds</h2>
-              <p class="section-copy">
-                Real Shopify stores I have built, migrated, customized or
-                supported &mdash; across 5 countries and
-                7 industries.
-              </p>
-            </div>
-
-            <div class="featured-work">
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/nourya.webp" alt="Nourya Shopify homepage with jaggery cubes and ghee hero slider" width="1240" height="620" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">Storefront build <span aria-hidden="true">·</span> India</p>
-                  <h3>Nourya</h3>
-                  <p class="case-lede">A farm-to-kitchen ghee and jaggery brand. The homepage does the selling, with a tabbed range, a shoppable lookbook and a sourcing story.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>Lookbook</strong><span>shoppable hotspots</span></div>
-                    <div class="case-stat"><strong>Quick add</strong><span>with slide-out cart</span></div>
-                    <div class="case-stat"><strong>WhatsApp</strong><span>gift hamper orders</span></div>
-                  </div>
-                  <div class="case-actions">
-                    <a class="case-visit" href="https://nourya.in" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="/project_images/nourya_design_1.webp" class="case-gallery glightbox" data-gallery="nourya"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View 3 pages</a>
-                    <a href="/project_images/nourya_design_2.webp" class="glightbox is-gallery-item" data-gallery="nourya" aria-hidden="true" tabindex="-1"></a>
-                    <a href="/project_images/nourya_design_3.webp" class="glightbox is-gallery-item" data-gallery="nourya" aria-hidden="true" tabindex="-1"></a>
-                  <a class="case-study-link" href="/nourya-shopify-storefront">Case study<span class="sr"> for Nourya</span></a>
-</div>
-                </div>
-              </article>
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/thevarsity.webp" alt="Tailgate Packs page built for The Varsity on Shopify" width="1240" height="620" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">Custom pages <span aria-hidden="true">·</span> United States</p>
-                  <h3>The Varsity</h3>
-                  <p class="case-lede">Two custom pages for an Atlanta restaurant that opened in 1928: Tailgate Packs, live now, and food truck catering. We also reworked the menu.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>2 pages</strong><span>built for a live store</span></div>
-                    <div class="case-stat"><strong>Menu</strong><span>navigation restructured</span></div>
-                    <div class="case-stat"><strong>CSS only</strong><span>star animation</span></div>
-                  </div>
-                  <div class="case-actions">
-                    <a class="case-visit" href="https://thevarsity.com/pages/tailgate-packs" target="_blank" rel="noopener noreferrer">Visit page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="/project_images/thevarsity_design_1.webp" class="case-gallery glightbox" data-gallery="thevarsity"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View the work</a>
-                    <a href="/project_images/thevarsity_food_truck_page.webp" class="glightbox is-gallery-item" data-gallery="thevarsity" aria-hidden="true" tabindex="-1"></a>
-                    <a href="/project_images/thevarsity_design_3.webp" class="glightbox is-gallery-item" data-gallery="thevarsity" aria-hidden="true" tabindex="-1"></a>
-                  <a class="case-study-link" href="/the-varsity-shopify-pages">Case study<span class="sr"> for The Varsity</span></a>
-</div>
-                </div>
-              </article>
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/aarshaveda_project_image.webp" alt="Aarshaveda" width="1000" height="500" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">Custom build <span aria-hidden="true">·</span> India</p>
-                  <h3>Aarshaveda</h3>
-                  <p class="case-lede">A scratch-built theme on Shopify&#x27;s Dawn foundation, matched pixel-for-pixel to the client&#x27;s Figma designs, with Metaobjects driving dynamic product content.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>Dawn</strong><span>built from scratch</span></div>
-                    <div class="case-stat"><strong>Figma</strong><span>matched pixel for pixel</span></div>
-                    <div class="case-stat"><strong>Metaobjects</strong><span>dynamic product data</span></div>
-                  </div>
-                  <div class="case-actions">
-                    
-                  <a href="/project_images/aarshaveda_design_1.webp" class="case-gallery glightbox" data-gallery="aarshaveda"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View 4 page designs</a>
-                  <a href="/project_images/aarshaveda_design_2.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda" aria-hidden="true" tabindex="-1"></a>
-                  <a href="/project_images/aarshaveda_design_3.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda" aria-hidden="true" tabindex="-1"></a>
-                  <a href="/project_images/aarshaveda_design_4.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda" aria-hidden="true" tabindex="-1"></a>
-                  <a class="case-study-link" href="/aarshaveda-figma-to-shopify">Case study<span class="sr"> for Aarshaveda</span></a>
-</div>
-                </div>
-              </article>
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/eatingforlife.webp" alt="Eating for Life Cookbook Shopify homepage" width="1000" height="500" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">Figma build <span aria-hidden="true">·</span> International</p>
-                  <h3>Eating for Life</h3>
-                  <p class="case-lede">A cookbook launch store with hand-drawn details and an editorial layout, built on the Savor theme with custom pages matched to Figma.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>Savor</strong><span>starting theme</span></div>
-                    <div class="case-stat"><strong>Figma</strong><span>custom pages to match</span></div>
-                    <div class="case-stat"><strong>Tuned</strong><span>theme performance</span></div>
-                  </div>
-                  <div class="case-actions">
-                    <a class="case-visit" href="https://shop.eatingforlifecookbook.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="/project_images/eatingforlife_full.webp" class="case-gallery glightbox" data-gallery="eatingforlife"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View the page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/spicezen.webp" alt="SpiceZen - BigCommerce to Shopify Migration" width="1000" height="500" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">Migration <span aria-hidden="true">·</span> Australia</p>
-                  <h3>SpiceZen</h3>
-                  <p class="case-lede">A full BigCommerce to Shopify replatform for an Australian organic spice brand — 300+ products and over 10,000 customer records moved with order history intact.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>300+</strong><span>products migrated</span></div>
-                    <div class="case-stat"><strong>10,000+</strong><span>customer records</span></div>
-                    <div class="case-stat"><strong>BigCommerce</strong><span>platform moved off</span></div>
-                  </div>
-                  <div class="case-actions">
-                    <a class="case-visit" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a class="case-study-link" href="/spicezen-bigcommerce-to-shopify">Case study<span class="sr"> for SpiceZen</span></a>
-</div>
-                </div>
-              </article>
-              <article class="case-card">
-                <div class="case-media"><img src="/project_images/totalingredients.webp" alt="total-ingredients" width="1000" height="500" decoding="async" class="img-cover"></div>
-                <div class="case-body">
-                  <p class="case-kicker">B2B <span aria-hidden="true">·</span> United States</p>
-                  <h3>Total Ingredients</h3>
-                  <p class="case-lede">A US wholesale ingredients supplier moved from retail to B2B. I converted the storefront to Shopify B2B and have run the 600+ product catalogue single-handedly since.</p>
-                  <div class="case-stats">
-                    <div class="case-stat"><strong>600+</strong><span>product catalogue</span></div>
-                    <div class="case-stat"><strong>500+</strong><span>products I added</span></div>
-                    <div class="case-stat"><strong>B2B</strong><span>converted from retail</span></div>
-                  </div>
-                  <div class="case-actions">
-                    <a class="case-visit" href="https://total-ingredients.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div class="work-more">
-              <button type="button" class="work-more-btn" data-open-projects>
-                See all 18 projects
-                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-              </button>
-              <p class="work-more-note">
-                Filterable by industry &mdash; Food &amp; Beverage (7), Health & Wellness (3), Fashion & Footwear (3) and more.
-              </p>
-            </div>
-          </section>
-
-          <!-- All-projects modal -->
-          <div class="projects-modal" id="projectsModal" hidden>
-            <div class="projects-modal-backdrop" data-close-projects></div>
-            <div
-              class="projects-modal-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="projectsModalTitle"
-            >
-              <header class="projects-modal-head">
-                <div>
-                  <h3 id="projectsModalTitle">Every store I have worked on</h3>
-                  <p class="projects-modal-sub">
-                    18 projects across 7 industries. Filter by the one closest to yours.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  class="projects-modal-close"
-                  data-close-projects
-                  aria-label="Close all projects"
-                >
-                  <i class="fas fa-xmark" aria-hidden="true"></i>
-                </button>
-              </header>
-
-              <div class="projects-filters" role="group" aria-label="Filter projects by industry">
-                <button type="button" class="filter-chip is-active" data-filter="all">All <span class="chip-count">18</span></button>
-                <button type="button" class="filter-chip" data-filter="Food &amp; Beverage">Food &amp; Beverage <span class="chip-count">7</span></button>
-                <button type="button" class="filter-chip" data-filter="Health &amp; Wellness">Health &amp; Wellness <span class="chip-count">3</span></button>
-                <button type="button" class="filter-chip" data-filter="Fashion &amp; Footwear">Fashion &amp; Footwear <span class="chip-count">3</span></button>
-                <button type="button" class="filter-chip" data-filter="B2B &amp; Wholesale">B2B &amp; Wholesale <span class="chip-count">2</span></button>
-                <button type="button" class="filter-chip" data-filter="Kids &amp; Baby">Kids &amp; Baby <span class="chip-count">1</span></button>
-                <button type="button" class="filter-chip" data-filter="Home &amp; Lifestyle">Home &amp; Lifestyle <span class="chip-count">1</span></button>
-                <button type="button" class="filter-chip" data-filter="Beauty &amp; Fragrance">Beauty &amp; Fragrance <span class="chip-count">1</span></button>
-              </div>
-
-              <div class="projects-modal-grid">
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/nourya.webp" alt="Nourya Shopify homepage with jaggery cubes and ghee hero slider" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">India</span></p>
-                    <h4>Nourya</h4>
-                    <p class="mini-metric">Storefront development with Knox</p>
-                    <details class="mini-details">
-                      <summary>Store highlights</summary>
-                      <ul>
-                        <li>Homepage with tabbed product range, shoppable lookbook and testimonial slider</li>
-                        <li>Product pages with sizes, nutrition table, FAQs and a comparison section</li>
-                        <li>Made-to-order gift hampers handled over WhatsApp, plus a membership interest page</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                    <a class="mini-visit" href="https://nourya.in" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a aria-label="View 3 Nourya pages" href="/project_images/nourya_design_1.webp" class="mini-gallery glightbox" data-gallery="nourya-modal"><i class="fas fa-expand" aria-hidden="true"></i><span class="mini-gallery-label">View 3 pages</span></a>
-                  </div>
-                  <a href="/project_images/nourya_design_2.webp" class="glightbox is-gallery-item" data-gallery="nourya-modal" aria-hidden="true" tabindex="-1"></a>
-                  <a href="/project_images/nourya_design_3.webp" class="glightbox is-gallery-item" data-gallery="nourya-modal" aria-hidden="true" tabindex="-1"></a>
-                </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/thevarsity.webp" alt="Tailgate Packs page built for The Varsity on Shopify" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">United States</span></p>
-                    <h4>The Varsity</h4>
-                    <p class="mini-metric">Tailgate Packs, food truck page and navigation</p>
-                    <details class="mini-details">
-                      <summary>What we built</summary>
-                      <ul>
-                        <li>Tailgate Packs page: a printed-menu layout with packs, add-ons, ordering steps, FAQs and a PDF download</li>
-                        <li>Food truck catering page: section-by-section build with jump links, comparison, logistics and FAQs</li>
-                        <li>Menu restructured, with a CSS-only star animation on a seasonal link</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                    <a class="mini-visit" href="https://thevarsity.com/pages/tailgate-packs" target="_blank" rel="noopener noreferrer">Visit page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a aria-label="View the work for The Varsity" href="/project_images/thevarsity_design_1.webp" class="mini-gallery glightbox" data-gallery="thevarsity-modal"><i class="fas fa-expand" aria-hidden="true"></i><span class="mini-gallery-label">View the work</span></a>
-                  </div>
-                  <a href="/project_images/thevarsity_food_truck_page.webp" class="glightbox is-gallery-item" data-gallery="thevarsity-modal" aria-hidden="true" tabindex="-1"></a>
-                  <a href="/project_images/thevarsity_design_3.webp" class="glightbox is-gallery-item" data-gallery="thevarsity-modal" aria-hidden="true" tabindex="-1"></a>
-                </article>
-                <article class="mini-card" data-industry="Health &amp; Wellness">
-                  <div class="mini-media"><img src="/project_images/aarshaveda_project_image.webp" alt="Aarshaveda" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Health &amp; Wellness</span><span class="mini-region">India</span></p>
-                    <h4>Aarshaveda</h4>
-                    <p class="mini-metric">Built from scratch on Dawn</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Developed scratch custom theme using Shopify Dawn foundation</li>
-                      <li>Customized design to meticulously match Figma mockups</li>
-                      <li>Utilized Metafields &amp; Metaobjects for dynamic product data</li>
-                      </ul>
-                    </details>
-                    
-                  </div>
-                  <div class="mini-actions">
-                      <a href="/project_images/aarshaveda_design_1.webp" class="mini-gallery glightbox" data-gallery="aarshaveda-modal"><i class="fas fa-expand" aria-hidden="true"></i><span class="mini-gallery-label">View 4 page designs</span></a>
-                    </div>
-                    <a href="/project_images/aarshaveda_design_2.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda-modal" aria-hidden="true" tabindex="-1"></a>
-                    <a href="/project_images/aarshaveda_design_3.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda-modal" aria-hidden="true" tabindex="-1"></a>
-                    <a href="/project_images/aarshaveda_design_4.webp" class="glightbox is-gallery-item" data-gallery="aarshaveda-modal" aria-hidden="true" tabindex="-1"></a>
-                  </article>
-                <article class="mini-card" data-industry="Health &amp; Wellness">
-                  <div class="mini-media"><img src="/project_images/eatingforlife.webp" alt="Eating for Life Cookbook" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Health &amp; Wellness</span><span class="mini-region">International</span></p>
-                    <h4>Eating for Life Cookbook</h4>
-                    <p class="mini-metric">Figma-matched custom pages</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Built custom Shopify store using Savor theme foundation</li>
-                      <li>Developed highly customized pages matching Figma designs</li>
-                      <li>Optimized theme performance and custom layouts</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://shop.eatingforlifecookbook.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <a href="/project_images/eatingforlife_full.webp" class="mini-gallery glightbox" data-gallery="eating-for-life-cookbook-modal"><i class="fas fa-expand" aria-hidden="true"></i><span class="mini-gallery-label">View 1 page design</span></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/spicezen.webp" alt="SpiceZen - BigCommerce to Shopify Migration" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">Australia</span></p>
-                    <h4>SpiceZen</h4>
-                    <p class="mini-metric">10,000+ customer records migrated</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Complete Platform Migration from BigCommerce to Shopify</li>
-                      <li>Custom Designed Website with Heavy Customizations as per Client Specifications</li>
-                      <li>300+ Products Migrated with Full Data Integrity</li>
-                      <li>10,000+ Customer Records, Order History &amp; Data Migrated</li>
-                      <li>Custom Shipping Rates Configured by Pincodes</li>
-                      <li>Multiple Custom Integrations &amp; Solutions Implemented</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Kids &amp; Baby">
-                  <div class="mini-media"><img src="/project_images/littlefox.webp" alt="Little Fox - Custom Shopify Theme for Kids Brand" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Kids &amp; Baby</span><span class="mini-region">India</span></p>
-                    <h4>Little Fox</h4>
-                    <p class="mini-metric">200+ products, ongoing support</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced the Ella theme and set up the store structure.</li>
-                      <li>Listed 200+ products with accurate details and categorization.</li>
-                      <li>Providing continuous maintenance and ongoing development support.</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <span class="mini-visit is-offline">Store no longer online</span>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Health &amp; Wellness">
-                  <div class="mini-media"><img src="/project_images/aasayurveda.webp" alt="Aas Ayurveda - High Converting Shopify Store" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Health &amp; Wellness</span><span class="mini-region">India</span></p>
-                    <h4>Aas Ayurveda</h4>
-                    <p class="mini-metric">Custom sections, premium feel</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced the Ella theme for a premium look and feel.</li>
-                      <li>Developed several custom sections tailored to specific client requirements.</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://aasayurveda.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/themultipro.webp" alt="Multipro - Enterprise Shopify Optimization" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">India</span></p>
-                    <h4>Multipro</h4>
-                    <p class="mini-metric">Custom sections + performance</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Created new product pages and custom sections as per requirements.</li>
-                      <li>Optimized the theme for better performance and user experience.</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://themultipro.in/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Home &amp; Lifestyle">
-                  <div class="mini-media"><img src="/project_images/honax.webp" alt="honax" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Home &amp; Lifestyle</span><span class="mini-region">Germany</span></p>
-                    <h4>Honax</h4>
-                    <p class="mini-metric">Built from scratch, mobile-first</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced Ella Theme and Developed the Whole Store from Scratch</li>
-                      <li>Listed Products with Proper Variants</li>
-                      <li>Optimized for Mobile Responsiveness</li>
-                      <li>Enhanced User Experience and Conversion Rates</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://honax.de" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/rulopfoods.webp" alt="rulopfoods" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">United Kingdom</span></p>
-                    <h4>Rulop Foods</h4>
-                    <p class="mini-metric">Wix → Shopify, all customer data</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced Ella Theme and Developed the Whole Store from Scratch</li>
-                      <li>Complete Migration from Wix to Shopify Including All Customer Data</li>
-                      <li>Did Professional Product Listing with Proper Categorization</li>
-                      <li>Designed the Whole Store According to the Client&#x27;s Requirements</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://rulopfoods.co.uk/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/ratnayaorganics.webp" alt="Ratnaya Organics - Shopify Speed Optimization" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">India</span></p>
-                    <h4>Ratnaya Organics</h4>
-                    <p class="mini-metric">Built from zero</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced Custom Theme, Build Whole Brand Website from Zero</li>
-                      <li>Excellent Product Listing with Proper Categorization</li>
-                      <li>Integrated multiple third-party apps to enhance site functionality like Combined Listing, Custom Cart Slider, Live Google Reviews, etc and many more</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner with Custom Payment Gateway Discounts</li>
-                      <li>Created All Pages and Policies according to the Client&#x27;s Requirements</li>
-                      <li>Enhanced User Experience and Conversion rates with Custom Shipping Rates</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://ratnayaorganics.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="B2B &amp; Wholesale">
-                  <div class="mini-media"><img src="/project_images/totalingredients.webp" alt="total-ingredients" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">B2B &amp; Wholesale</span><span class="mini-region">United States</span></p>
-                    <h4>Total Ingredients</h4>
-                    <p class="mini-metric">600+ product catalogue, B2C → B2B</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Independently Managed and Maintained the Entire Shopify store, overseeing 600+ products and solely adding 500+ (Till now) New products to Streamline Updates and Overall Management.</li>
-                      <li>Converted the B2C Website to B2B Website</li>
-                      <li>Time to Time Updates and Custom Solutions According to the Requirements</li>
-                      <li>Excellent Product Categorization</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://total-ingredients.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Fashion &amp; Footwear">
-                  <div class="mini-media"><img src="/project_images/floaterz.webp" alt="floaterz" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Fashion &amp; Footwear</span><span class="mini-region">India</span></p>
-                    <h4>Floaterz</h4>
-                    <p class="mini-metric">Size chart, combos, delivery estimator</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Sourced Custom Theme with Various Features, Implemented Fully Responsive Layout.</li>
-                      <li>Listed 16 SKUs with Proper SEO Descriptions and Proper Categorization</li>
-                      <li>Integrated 3rd Party Apps for Size Chart, Delivery Estimator, Combo Discount, etc and many more according to requirements</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner</li>
-                      <li>Created All Pages and Policies according to the Client&#x27;s Requirements</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://floaterz.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Food &amp; Beverage">
-                  <div class="mini-media"><img src="/project_images/lovebomb.webp" alt="lovebomb" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Food &amp; Beverage</span><span class="mini-region">India</span></p>
-                    <h4>Lovebomb Chocolates</h4>
-                    <p class="mini-metric">Bundles, reviews, delivery estimator</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Designed and developed chocolate e-commerce site</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner</li>
-                      <li>Integrated lot of 3rd Party Apps for Reels Video Section, SEO, Judge.Me for Reviews, Bundle Discount, Delivery Estimator, etc</li>
-                      <li>Created All Pages and Policies according to the Client&#x27;s Requirements</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://www.lovebomb.co.in/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Beauty &amp; Fragrance">
-                  <div class="mini-media"><img src="/project_images/veloaraluxury.webp" alt="veloaraluxury" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Beauty &amp; Fragrance</span><span class="mini-region">India</span></p>
-                    <h4>Veloara Luxury</h4>
-                    <p class="mini-metric">Fragrance-note product pages</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Designed and developed luxury perfume e-commerce site</li>
-                      <li>Implemented custom product pages with fragrance notes</li>
-                      <li>Simple Product Listing</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <span class="mini-visit is-offline">Store no longer online</span>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Fashion &amp; Footwear">
-                  <div class="mini-media"><img src="/project_images/silaye.webp" alt="silaye" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Fashion &amp; Footwear</span><span class="mini-region">India</span></p>
-                    <h4>Silaye</h4>
-                    <p class="mini-metric">GST-aware tax setup</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Completed Whole Website Design with Custom Requirements</li>
-                      <li>Did Detailed Product Listing with Proper Categorization</li>
-                      <li>Configured GST for easy Tax Calculations using Collections</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <span class="mini-visit is-offline">Store no longer online</span>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="Fashion &amp; Footwear">
-                  <div class="mini-media"><img src="/project_images/dangshoes.webp" alt="dangshoes" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">Fashion &amp; Footwear</span><span class="mini-region">India</span></p>
-                    <h4>Dang Shoes</h4>
-                    <p class="mini-metric">Full UI redesign + catalogue</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Performed Complete Product Listing with Accurate Categorization and Tagging</li>
-                      <li>Changed whole Website Design for Better UI</li>
-                      <li>Created All Policies and Pages on Shopify Store</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <a class="mini-visit" href="https://www.dangshoes.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </article>
-                <article class="mini-card" data-industry="B2B &amp; Wholesale">
-                  <div class="mini-media"><img src="/project_images/trianglemart.webp" alt="Triangle Mart — Shopify store with 2,650+ products, Shiprocket and Razorpay integrations" width="1000" height="500" loading="lazy" decoding="async" class="img-cover"></div>
-                  <div class="mini-body">
-                    <p class="mini-tags"><span class="mini-tag">B2B &amp; Wholesale</span><span class="mini-region">India</span></p>
-                    <h4>Triangle Mart</h4>
-                    <p class="mini-metric">2,650+ products bulk-imported</p>
-                    <details class="mini-details">
-                      <summary>What I did</summary>
-                      <ul>
-                      <li>Built a premium company portfolio website</li>
-                      <li>Listed 2650+ Products using Bulk Import</li>
-                      <li>Integrated Shiprocket as Shipping Partner and Razorpay as Payment Partner</li>
-                      <li>Gave Custom Solutions and Built Multiple Forms for Smooth Contact application</li>
-                      </ul>
-                    </details>
-                  </div>
-                  <div class="mini-actions">
-                      <span class="mini-visit is-offline">Store no longer online</span>
-                    </div>
-                  </article>
-              </div>
-
-              <p class="projects-modal-empty" hidden>No projects in that industry yet.</p>
-            </div>
-          </div>
-
-          <section id="services" class="content-section">
-            <div class="section-title">
-              <h2>What You Can Hire Me For</h2>
-              <p class="section-copy">
-                Three kinds of project, each with work you can look at before we
-                speak.
-              </p>
-            </div>
-            <div class="service-grid">
-              <a class="service-card is-lead" href="/figma-to-shopify">
-                <span class="service-kicker">Have a design ready?</span>
-                <h3>Figma to Shopify</h3>
-                <p>Your approved design, rebuilt as a theme your team can edit. Includes phone layouts, real product data and a side-by-side check against the file.</p>
-                <span class="service-more">See how it works <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </a>
-              <a class="service-card" href="/shopify-theme-developer">
-                <span class="service-kicker">Have a store already?</span>
-                <h3>Custom sections and pages</h3>
-                <p>New landing pages, navigation and features for a live store, written in your theme rather than added with another app.</p>
-                <span class="service-more">See theme development <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </a>
-              <a class="service-card" href="/bigcommerce-to-shopify-migration">
-                <span class="service-kicker">On another platform?</span>
-                <h3>BigCommerce to Shopify migration</h3>
-                <p>Products, customers, order history and redirects, planned together and checked before your new store opens.</p>
-                <span class="service-more">See the migration plan <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </a>
-            </div>
-            <p class="service-foot">Run a design agency? I also build <a href="/white-label-shopify-developer">white label Shopify themes</a> under your name.</p>
-          </section>
-
-          <section id="testimonials" class="content-section">
-            <div class="section-title">
-              <h2>What Clients Say</h2>
-              <p class="section-copy">
-                Each note sits next to the store it is about. Pick a client to
-                read theirs.
-              </p>
-            </div>
-            <div class="voices">
-              <div class="voices-stage">
-                <div class="voice is-active" id="voice-spicezen" role="tabpanel" aria-labelledby="voice-tab-spicezen">
-                  <div class="voice-copy">
-                    <blockquote><p>Tejas handled our massive platform migration from BigCommerce to Shopify flawlessly. Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.</p></blockquote>
-                    <p class="voice-name">SpiceZen</p>
-                    <p class="voice-kind">BigCommerce to Shopify Migration</p>
-                    <a class="voice-link" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit SpiceZen <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/spicezen.webp" alt="SpiceZen Shopify store" width="1000" height="573" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-littlefox" role="tabpanel" aria-labelledby="voice-tab-littlefox">
-                  <div class="voice-copy">
-                    <blockquote><p>Working with Tejas to launch our kids' brand was a fantastic experience. He set up our store structure beautifully using the Ella theme and categorized over 200 products with perfect accuracy. We continue to rely on his ongoing development support because he consistently delivers.</p></blockquote>
-                    <p class="voice-name">Little Fox</p>
-                    <p class="voice-kind">Kids Brand</p>
-                    <p class="voice-link is-offline">Store no longer online</p>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/littlefox.webp" alt="Little Fox Shopify store" width="1000" height="573" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-aasayurveda" role="tabpanel" aria-labelledby="voice-tab-aasayurveda">
-                  <div class="voice-copy">
-                    <blockquote><p>We wanted a premium, highly-converting look for our Ayurvedic store, and Tejas delivered beyond expectations. He took the time to build out custom sections tailored strictly to our unique requirements, resulting in a storefront that truly reflects our brand.</p></blockquote>
-                    <p class="voice-name">Aas Ayurveda</p>
-                    <p class="voice-kind">Premium Storefront</p>
-                    <a class="voice-link" href="https://aasayurveda.com/" target="_blank" rel="noopener noreferrer">Visit Aas Ayurveda <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/aasayurveda.webp" alt="Aas Ayurveda Shopify store" width="1000" height="573" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-themultipro" role="tabpanel" aria-labelledby="voice-tab-themultipro">
-                  <div class="voice-copy">
-                    <blockquote><p>Tejas completely optimized our enterprise store for better performance and user experience. The new custom product pages he created look incredible, and the theme optimizations have made our site noticeably faster and more intuitive for our customers.</p></blockquote>
-                    <p class="voice-name">Multipro</p>
-                    <p class="voice-kind">Enterprise Optimization</p>
-                    <a class="voice-link" href="https://themultipro.in/" target="_blank" rel="noopener noreferrer">Visit Multipro <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/themultipro.webp" alt="Multipro Shopify store" width="1000" height="573" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-rulopfoods" role="tabpanel" aria-labelledby="voice-tab-rulopfoods">
-                  <div class="voice-copy">
-                    <blockquote><p>Migrating from Wix to Shopify couldn't have been smoother. Tejas brought over all our customer data without a hitch, designed the whole store from scratch to fit our exact needs, and made sure every product was professionally listed and categorized.</p></blockquote>
-                    <p class="voice-name">Rulop Foods</p>
-                    <p class="voice-kind">Wix to Shopify Migration</p>
-                    <a class="voice-link" href="https://rulopfoods.co.uk/" target="_blank" rel="noopener noreferrer">Visit Rulop Foods <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/rulopfoods.webp" alt="Rulop Foods Shopify store" width="756" height="432" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-ratnayaorganics" role="tabpanel" aria-labelledby="voice-tab-ratnayaorganics">
-                  <div class="voice-copy">
-                    <blockquote><p>Tejas built our brand's website from absolute zero and knocked it out of the park. The integrations he added—combined listings, custom cart sliders, and custom payment gateway discounts—have totally transformed our checkout process. His attention to detail is brilliant.</p></blockquote>
-                    <p class="voice-name">Ratnaya Organics</p>
-                    <p class="voice-kind">Custom Build &amp; Integrations</p>
-                    <a class="voice-link" href="https://ratnayaorganics.com/" target="_blank" rel="noopener noreferrer">Visit Ratnaya Organics <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/ratnayaorganics.webp" alt="Ratnaya Organics Shopify store" width="756" height="432" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-totalingredients" role="tabpanel" aria-labelledby="voice-tab-totalingredients">
-                  <div class="voice-copy">
-                    <blockquote><p>Tejas successfully converted our B2C website into a fully functional B2B platform. He seamlessly managed our catalog of over 600 products and continuously provided custom technical solutions as our business requirements evolved. A true Shopify professional.</p></blockquote>
-                    <p class="voice-name">Total Ingredients</p>
-                    <p class="voice-kind">B2C to B2B Conversion</p>
-                    <a class="voice-link" href="https://total-ingredients.com/" target="_blank" rel="noopener noreferrer">Visit Total Ingredients <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/totalingredients.webp" alt="Total Ingredients Shopify store" width="756" height="432" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-floaterz" role="tabpanel" aria-labelledby="voice-tab-floaterz">
-                  <div class="voice-copy">
-                    <blockquote><p>Tejas brought our vision to life with a fully responsive custom layout. The SEO-optimized descriptions he wrote and the smart integration of third-party apps—like delivery estimators and combo discounts—really elevated our store's functionality.</p></blockquote>
-                    <p class="voice-name">Floaterz</p>
-                    <p class="voice-kind">Custom Theme &amp; App Setup</p>
-                    <a class="voice-link" href="https://floaterz.com/" target="_blank" rel="noopener noreferrer">Visit Floaterz <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/floaterz.webp" alt="Floaterz Shopify store" width="756" height="432" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <div class="voice" id="voice-lovebomb" role="tabpanel" aria-labelledby="voice-tab-lovebomb">
-                  <div class="voice-copy">
-                    <blockquote><p>Our new e-commerce site looks amazing! Tejas integrated a Reels Video section and Judge.me reviews which have been game-changers for our brand trust. The setup of our bundle discounts and shipping partners was completely seamless.</p></blockquote>
-                    <p class="voice-name">Lovebomb Chocolates</p>
-                    <p class="voice-kind">E-commerce Design</p>
-                    <a class="voice-link" href="https://www.lovebomb.co.in/" target="_blank" rel="noopener noreferrer">Visit Lovebomb Chocolates <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  </div>
-                  <div class="voice-shot">
-                    <img src="/project_images/lovebomb.webp" alt="Lovebomb Chocolates Shopify store" width="756" height="432" loading="lazy" decoding="async">
-                  </div>
-                </div>
-              </div>
-              <div class="voices-tabs" role="tablist" aria-label="Choose a client">
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-spicezen" aria-controls="voice-spicezen" aria-selected="true">
-                  <img src="/project_images/thumbs/spicezen.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>SpiceZen</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-littlefox" aria-controls="voice-littlefox" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/littlefox.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Little Fox</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-aasayurveda" aria-controls="voice-aasayurveda" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/aasayurveda.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Aas Ayurveda</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-themultipro" aria-controls="voice-themultipro" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/themultipro.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Multipro</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-rulopfoods" aria-controls="voice-rulopfoods" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/rulopfoods.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Rulop Foods</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-ratnayaorganics" aria-controls="voice-ratnayaorganics" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/ratnayaorganics.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Ratnaya Organics</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-totalingredients" aria-controls="voice-totalingredients" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/totalingredients.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Total Ingredients</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-floaterz" aria-controls="voice-floaterz" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/floaterz.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Floaterz</span>
-                </button>
-                <button type="button" class="voice-tab" role="tab" id="voice-tab-lovebomb" aria-controls="voice-lovebomb" aria-selected="false" tabindex="-1">
-                  <img src="/project_images/thumbs/lovebomb.webp" alt="" width="280" height="140" loading="lazy" decoding="async">
-                  <span>Lovebomb Chocolates</span>
-                </button>
-              </div>
-            </div>
-          </section>
-
-        <div class="content-wrapper">
-          <!-- Reopen content-wrapper -->
-
-          <section id="process" class="content-section">
-            <div class="section-title">
-              <h2>How We Work Together</h2>
-              <p class="section-copy">
-                No long proposals or agency overhead. Three steps from first
-                message to a store you can actually run.
-              </p>
-            </div>
-
-            <ol class="process-steps">
-              <li class="process-step">
-                <span class="process-num" aria-hidden="true">01</span>
-                <div class="process-body">
-                  <h3>A 30-minute call</h3>
-                  <p>
-                    You walk me through the store and what is not working. I ask
-                    the awkward questions early &mdash; traffic, conversion rate,
-                    which apps you are paying for, what has already been tried.
-                    No charge, and no pitch deck.
-                  </p>
-                  <p class="process-out">
-                    <strong>You leave with:</strong> a straight answer on whether
-                    this is a build, a fix, or something you do not need to pay
-                    anyone for.
-                  </p>
-                </div>
-              </li>
-
-              <li class="process-step">
-                <span class="process-num" aria-hidden="true">02</span>
-                <div class="process-body">
-                  <h3>A written scope</h3>
-                  <p>
-                    Within a couple of days you get the work broken into clear
-                    deliverables, a fixed timeline, and what I need from you to
-                    hit it. If a piece of it is better handled by an existing app
-                    than by custom code, I will say so rather than bill for it.
-                  </p>
-                  <p class="process-out">
-                    <strong>You leave with:</strong> a scope and a price you can
-                    compare against any other quote.
-                  </p>
-                </div>
-              </li>
-
-              <li class="process-step">
-                <span class="process-num" aria-hidden="true">03</span>
-                <div class="process-body">
-                  <h3>Build, review, hand over</h3>
-                  <p>
-                    Work happens on a duplicate theme so your live store is never
-                    at risk. You see progress as it lands, not at the end. On
-                    launch you get the theme, the documentation, and support
-                    through the first weeks of real traffic.
-                  </p>
-                  <p class="process-out">
-                    <strong>You leave with:</strong> a store you own outright, no
-                    lock-in to me or to an agency retainer.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </section>
-
-          <section id="schedule" class="content-section">
-            <div class="section-title">
-              <h2>Book a Discovery Call</h2>
-              <p class="section-copy">
-                Thirty minutes, free, and no pitch. Pick a time that suits you.
-              </p>
-            </div>
-            <div class="card schedule-card">
-              <div class="card-content">
-                <div class="schedule-shell">
-                  <div class="schedule-copy-block">
-                    <span class="schedule-badge">30 minute Google Meet</span>
-                    <h3>
-                      Let’s talk through your Shopify build, redesign,
-                      migration, or store issue.
-                    </h3>
-                    <p>
-                      Bring your goals, your technical blockers or a half-formed idea. You will leave knowing what the next step should be.
-                    </p>
-                    <ul class="schedule-points">
-                      <li>
-                        Best for project scoping, performance audits, and
-                        migration planning
-                      </li>
-                      <li>
-                        Useful if you need theme help, app debugging, or Shopify
-                        build support
-                      </li>
-                      <li>
-                        Quickest path if you already know what you want built
-                      </li>
-                    </ul>
-                    <div class="schedule-actions">
-                      <button
-                        class="btn-primary"
-                        id="loadCalendarBtn"
-                        type="button"
-                      >
-                        <i class="fas fa-calendar-check"></i>
-                        Load Booking Calendar
-                      </button>
-                      <a
-                        href="https://cal.com/zectox/30min"
-                        target="_blank"
-                        rel="noopener"
-                        class="btn-secondary"
-                      >
-                        <i class="fas fa-arrow-up-right-from-square"></i>
-                        Open in New Tab
-                      </a>
-                    </div>
-                  </div>
-                  <div class="schedule-embed-shell">
-                    <div class="schedule-placeholder" id="calendarPlaceholder">
-                      <div class="schedule-placeholder-card">
-                        <div class="schedule-placeholder-icon">
-                          <i class="fas fa-calendar-alt"></i>
-                        </div>
-                        <h4>See open times here</h4>
-                        <p>
-                          Load the calendar to choose a slot without leaving this page.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="schedule-embed" id="calendarEmbed" hidden></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="faq" class="content-section">
-            <div class="section-title">
-              <h2>Frequently Asked Questions</h2>
-              <p class="section-copy">
-                The questions merchants usually ask before bringing in a Shopify
-                developer.
-              </p>
-            </div>
-            <div class="faq-container">
-              <div class="faq-item">
-                <div class="faq-question">
-                  <h3>
-                    <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-1">
-                      Why hire a specialized Shopify Developer like Tejas Kedare?
-                    </button>
-                  </h3>
-                  <span class="faq-toggle" aria-hidden="true"
-                    ><i class="fas fa-chevron-down"></i
-                  ></span>
-                </div>
-                <div class="faq-answer" id="faq-answer-1">
-                  <p>
-                    Specialized developers ensure your store is optimized for
-                    speed, conversions, and scalability. Unlike generalists, I
-                    bring deep expertise in custom themes, Liquid programming,
-                    and e-commerce strategy to deliver enterprise-grade results.
-                  </p>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <div class="faq-question">
-                  <h3>
-                    <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-2">
-                      Do you offer custom Shopify theme development?
-                    </button>
-                  </h3>
-                  <span class="faq-toggle" aria-hidden="true"
-                    ><i class="fas fa-chevron-down"></i
-                  ></span>
-                </div>
-                <div class="faq-answer" id="faq-answer-2">
-                  <p>
-                    Yes, I specialize in building pixel-perfect, high-converting
-                    custom themes tailored to your brand's unique identity.
-                    Whether you need a fresh design or a complete overhaul, I
-                    create stores that stand out and sell more.
-                  </p>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <div class="faq-question">
-                  <h3>
-                    <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-3">
-                      Can you help with Shopify speed optimization?
-                    </button>
-                  </h3>
-                  <span class="faq-toggle" aria-hidden="true"
-                    ><i class="fas fa-chevron-down"></i
-                  ></span>
-                </div>
-                <div class="faq-answer" id="faq-answer-3">
-                  <p>
-                    Absolutely. I optimize code, images, and app integrations to
-                    ensure lightning-fast load times. A faster store improves
-                    SEO rankings, reduces bounce rates, and significantly boosts
-                    conversion rates.
-                  </p>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <div class="faq-question">
-                  <h3>
-                    <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-4">
-                      What is your experience with E-commerce migration?
-                    </button>
-                  </h3>
-                  <span class="faq-toggle" aria-hidden="true"
-                    ><i class="fas fa-chevron-down"></i
-                  ></span>
-                </div>
-                <div class="faq-answer" id="faq-answer-4">
-                  <p>
-                    I have extensive experience migrating stores from platforms
-                    like Wix, WordPress, and WooCommerce to Shopify. I ensure a
-                    seamless transition with zero data loss, preserving your SEO
-                    rankings and customer history.
-                  </p>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <div class="faq-question">
-                  <h3>
-                    <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-5">
-                      Do you provide ongoing support after the store launch?
-                    </button>
-                  </h3>
-                  <span class="faq-toggle" aria-hidden="true"
-                    ><i class="fas fa-chevron-down"></i
-                  ></span>
-                </div>
-                <div class="faq-answer" id="faq-answer-5">
-                  <p>
-                    Yes, I offer post-launch support and maintenance packages.
-                    From regular updates and bug fixes to adding new features, I
-                    ensure your store continues to run smoothly and grows with
-                    your business.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="experience" class="content-section">
-            <div class="section-title">
-              <h2>Professional Experience</h2>
-              <p class="section-copy">
-                Four Shopify roles since 2024, across consulting, in-house
-                delivery and full-time work: themes, migrations, SEO, app
-                integrations, launches and store support.
-              </p>
-            </div>
-            <div class="roles">
-              <details class="role" open>
-                <summary>
-                  <span class="role-period">Sept 2025 to Present</span>
-                  <span class="role-head">
-                    <h3>Shopify Developer</h3>
-                    <span class="role-org"><strong>Knox</strong>, Remote, India</span>
-                  </span>
-                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <div class="role-body">
-                  <p>Supporting multiple D2C Shopify brands with ongoing development and implementation work.</p>
-                  <ul>
-                    <li>Providing my Shopify development expertise, I have worked with multiple major D2C brands, including Rasayanam, Miduty, Atovio, Kisah, InVogue Shop, Nourya, and many more.</li>
-                  </ul>
-                  <p class="role-skills"><span>Shopify Plus</span><span>Custom Themes</span><span>App Integration</span></p>
-                </div>
-              </details>
-              <details class="role">
-                <summary>
-                  <span class="role-period">July 2025 to Feb 2026</span>
-                  <span class="role-head">
-                    <h3>Web Developer - Shopify</h3>
-                    <span class="role-org"><strong>TechSurvi</strong>, Pune, Maharashtra, Full-time</span>
-                  </span>
-                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <div class="role-body">
-                  <p>Building and maintaining Shopify stores for national and international clients.</p>
-                  <ul>
-                    <li>Developed and maintained high-performing, user-friendly Shopify eCommerce websites with custom themes and app integrations.</li>
-                    <li>Managing Multiple Shopify Stores of National & International Clients.</li>
-                    <li>Integrating Organizations Shopify Listed Loyalty & Rewards App - Retenzy in multiple Shopify Stores.</li>
-                  </ul>
-                  <p class="role-skills"><span>Theme Development</span><span>Liquid</span><span>Store Management</span><span>Retenzy</span></p>
-                </div>
-              </details>
-              <details class="role">
-                <summary>
-                  <span class="role-period">Dec 2024 to June 2025</span>
-                  <span class="role-head">
-                    <h3>Web Developer</h3>
-                    <span class="role-org"><strong>The Dhindora Club</strong>, Hyderabad, Telangana, Full-time</span>
-                  </span>
-                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <div class="role-body">
-                  <p>Owned delivery across onboarding, integrations, performance support, and store operations.</p>
-                  <ul>
-                    <li>Developed and maintained high-performing, user-friendly Shopify eCommerce websites with custom themes and app integrations.</li>
-                    <li>Led client onboarding, gathered requirements, and maintained ongoing communication to ensure alignment with business goals.</li>
-                    <li>Integrated third-party services and shipping partners to optimize order fulfillment and enhance customer experience.</li>
-                    <li>Provided SEO/mobile optimization, payment gateway setup, and post-launch technical support.</li>
-                    <li>Trained clients on managing their Shopify stores for efficient day-to-day operations.</li>
-                  </ul>
-                  <p class="role-skills"><span>Client Onboarding</span><span>API Integrations</span><span>SEO Optimization</span></p>
-                </div>
-              </details>
-              <details class="role">
-                <summary>
-                  <span class="role-period">Sept 2024 to Dec 2024</span>
-                  <span class="role-head">
-                    <h3>Junior Shopify Developer &amp; Category Executive</h3>
-                    <span class="role-org"><strong>Pure Tru Herb</strong>, Bangalore, Karnataka, Full-time</span>
-                  </span>
-                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <div class="role-body">
-                  <p>Managed store operations, catalog growth, and internal tooling for a fast-moving Shopify setup.</p>
-                  <ul>
-                    <li>Managed and maintained the company's Shopify Store (www.total-ingredients.com), conducting regular tests to ensure functionality.</li>
-                    <li>Oversaw 450+ products on the website, solely adding 200+ products to streamline updates and management.</li>
-                    <li>Developed a Certificate of Analysis (COA) Creator application to automate document generation.</li>
-                    <li>Built a sales data visualization app to enhance team decision-making with key metrics.</li>
-                  </ul>
-                  <p class="role-skills"><span>Product Management</span><span>App Development</span><span>Data Visualization</span></p>
-                </div>
-              </details>
-            </div>
-            <div class="resume-strip" id="resume">
-              <a class="resume-preview" href="/Tejas_Kedare_Resume_Shopify_Updated.pdf" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
-                <img src="/project_images/resume-preview.webp" alt="" width="360" height="300" loading="lazy" decoding="async">
-              </a>
-              <div class="resume-copy">
-                <h3>Hiring for a role?</h3>
-                <p>
-                  My full work history, skills and education fit on one page.
-                  Planning a store project instead? My
-                  <a href="#projects">store builds</a> will tell you more.
-                </p>
-                <div class="resume-actions">
-                  <a class="btn-primary" href="/Tejas_Kedare_Resume_Shopify_Updated.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Resume, PDF, opens in a new tab">
-                    View Resume
-                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                  <a class="btn-secondary" href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">
-                    LinkedIn Profile
-                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="blog-cta" class="content-section">
-            <div class="section-title">
-              <h2>Guides for Store Owners</h2>
-              <p class="section-copy">
-                Straight answers on costs, themes, migrations and what Shopify
-                is changing next.
-              </p>
-            </div>
-            <div class="insights">
-              <a class="insight insight-lead" href="/blog/figma-to-shopify-cost">
-                <img src="/blog/images/figma_to_shopify_cost_banner.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-                <span class="insight-body">
-                  <span class="insight-tag">Figma to Shopify</span>
-                  <strong class="insight-title">What Does Figma to Shopify Cost?</strong>
-                  <span class="insight-text">Published prices from $500 to $25,000, why the gap is so wide, and a checklist for comparing two quotes that look nothing alike.</span>
-                </span>
-              </a>
-              <a class="insight" href="/blog/figma-to-shopify-guide">
-                <img src="/blog/images/figma_to_shopify_guide_banner.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-                <span class="insight-body">
-                  <span class="insight-tag">Figma to Shopify</span>
-                  <strong class="insight-title">How to Convert Figma to Shopify, Step by Step</strong>
-                  <span class="insight-text">A file checklist, how frames become sections, and a complete section you can copy.</span>
-                </span>
-              </a>
-              <a class="insight" href="/blog/shopify-deadlines-2027-checklist">
-                <img src="/blog/images/shopify_deadlines_2027_checklist_banner.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-                <span class="insight-body">
-                  <span class="insight-tag">Platform updates</span>
-                  <strong class="insight-title">Shopify Deadlines 2027: What to Fix Before March</strong>
-                  <span class="insight-text">Apps can be removed on January 15 and script tags stop on March 1.</span>
-                </span>
-              </a>
-              <a class="insight" href="/blog/shopify-horizon-vs-dawn-2027">
-                <img src="/blog/images/shopify_horizon_vs_dawn_2027_banner.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-                <span class="insight-body">
-                  <span class="insight-tag">Themes</span>
-                  <strong class="insight-title">Horizon vs Dawn: Should You Migrate in 2027?</strong>
-                  <span class="insight-text">What is really different, and when staying put is the better choice.</span>
-                </span>
-              </a>
-            </div>
-            <div class="guide-panel">
-              <div class="guide-panel-head">
-                <h3>Every Guide, by Topic</h3>
-                <a href="/blog" class="btn-primary">Open the Blog <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-              </div>
-              <div class="guide-index">
-              <div>
-                <h4>Figma and themes</h4>
-                <ul>
-                  <li><a href="/blog/figma-to-shopify-guide">How to Convert Figma to Shopify: A Step-by-Step Guide</a></li>
-                  <li><a href="/blog/figma-to-shopify-cost">Figma to Shopify Cost: Real Prices and What Drives Them</a></li>
-                  <li><a href="/blog/shopify-horizon-vs-dawn-2027">Shopify Horizon vs Dawn: Should You Migrate in 2027?</a></li>
-                  <li><a href="/blog/shopify-theme-vs-custom-development">Shopify Theme vs Custom Theme: Which Should You Pay For?</a></li>
-                  <li><a href="/blog/how-to-hire-shopify-developer-guide">How to Hire a Shopify Developer: Questions, Rates, Red Flags</a></li>
-                  <li><a href="/blog/shopify-menu-sparkle-animation">Add a Sparkle Animation to a Shopify Menu Link (No App)</a></li>
-                  <li><a href="/blog/shopify-ultimate-ecommerce-development-guide-2026">The Shopify Development Handbook for 2026</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>Migrations and platforms</h4>
-                <ul>
-                  <li><a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce to Shopify Migration: Complete 2026 Guide</a></li>
-                  <li><a href="/blog/woocommerce-to-shopify-migration-guide">WooCommerce to Shopify Migration: The SEO-Safe Guide</a></li>
-                  <li><a href="/blog/shopify-plus-migration-guide">Shopify Plus Migration: ROI and Technical Checklist</a></li>
-                  <li><a href="/blog/shopify-vs-bigcommerce-vs-wix-2026">Shopify vs BigCommerce vs Wix: Which Fits Your Stage</a></li>
-                  <li><a href="/blog/shopify-vs-woocommerce-tco-2026">Shopify vs WooCommerce: Real Cost of Ownership 2026</a></li>
-                  <li><a href="/blog/shopify-vs-magento-ops-reality-2026">Shopify vs Magento: The Operational Cost Reality</a></li>
-                  <li><a href="/blog/shopify-markets-vs-multistore-architecture-2026">Shopify Markets vs Expansion Stores: Which to Choose</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>Speed, SEO and conversion</h4>
-                <ul>
-                  <li><a href="/blog/shopify-speed-optimization-guide">Why Is My Shopify Store Slow? Find the Cause and Fix It</a></li>
-                  <li><a href="/blog/shopify-technical-seo-checklist-2026">Shopify Technical SEO Checklist: 17 Checks With Fixes</a></li>
-                  <li><a href="/blog/shopify-cro-playbook">Shopify CRO Playbook: Double Your Conversion Rate</a></li>
-                  <li><a href="/blog/shopify-technical-audit-guide">The Shopify Technical Audit Checklist</a></li>
-                  <li><a href="/blog/common-shopify-issues-and-fixes">5 Shopify Issues That Quietly Kill Your Sales</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>Deadlines and checkout</h4>
-                <ul>
-                  <li><a href="/blog/shopify-deadlines-2027-checklist">Shopify Deadlines 2027: What to Fix Before March</a></li>
-                  <li><a href="/blog/shopify-scripttag-deprecation-migration-guide-2026">Shopify Script Tags Stop March 1, 2027: Migration Guide</a></li>
-                  <li><a href="/blog/shopify-customer-accounts-migration-guide">Shopify Customer Accounts: Legacy Upgrade Guide</a></li>
-                  <li><a href="/blog/shopify-functions-vs-scripts-migration-guide">Shopify Scripts Stopped Working? Move to Functions</a></li>
-                  <li><a href="/blog/shopify-checkout-extensibility-guide">Shopify Checkout Customisation: What Each Plan Allows</a></li>
-                  <li><a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026">Shopify Pre-Checked Checkboxes: The 2026 Deadline</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>AI and new channels</h4>
-                <ul>
-                  <li><a href="/blog/shopify-agentic-storefronts-guide-2026">How to Sell in ChatGPT, Gemini and Copilot With Shopify</a></li>
-                  <li><a href="/blog/shopify-sidekick-ai-guide-2026">Shopify Sidekick and Magic: Which AI Tools Are Worth Using</a></li>
-                  <li><a href="/blog/shopify-headless-hydrogen-guide-2026">Is Headless Right for You? Hydrogen and Oxygen in 2026</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>Products, apps and operations</h4>
-                <ul>
-                  <li><a href="/blog/shopify-metaobjects-complete-guide-2026">Shopify Metaobjects: The Complete 2026 Guide</a></li>
-                  <li><a href="/blog/shopify-combined-listings-guide-2026">Shopify Combined Listings: The Complete 2026 Guide</a></li>
-                  <li><a href="/blog/shopify-subscription-apps-comparison-2026">Recharge vs Bold vs Skio vs Loop: Shopify Subscriptions</a></li>
-                  <li><a href="/blog/shopify-b2b-wholesale-guide-2025">Shopify B2B for Wholesale in 2026: The Real Picture</a></li>
-                  <li><a href="/blog/shopify-enquiry-pages-group-orders-gifting">Shopify Enquiry Pages for Group Orders and Gifting</a></li>
-                  <li><a href="/blog/shopify-custom-shipping-rates-guide">Custom Shopify Shipping Rates by Pincode, Weight and Zone</a></li>
-                  <li><a href="/blog/shopify-app-conflicts-guide">Shopify App Audit: Find Conflicts, Cut Costs, Remove Safely</a></li>
-                  <li><a href="/blog/shopify-store-launch-checklist-2026">The Shopify Store Launch Checklist for 2026</a></li>
-                </ul>
-              </div>
-            </div>
-            </div>
-          </section>
-
-          <section id="skills" class="content-section">
-            <div class="section-title">
-              <h2>What I Actually Work With</h2>
-              <p class="section-copy">
-                Day-to-day tools for building, migrating and maintaining Shopify
-                storefronts &mdash; grouped by what you would hire me to do.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-content">
-                <div class="skills-grid">
-                  <div class="skill-category">
-                    <h3>Shopify platform</h3>
-                    <div class="skill-items">
-                      <span class="skill-tag">Liquid</span>
-                      <span class="skill-tag">Online Store 2.0</span>
-                      <span class="skill-tag">Metafields</span>
-                      <span class="skill-tag">Metaobjects</span>
-                      <span class="skill-tag">Shopify B2B</span>
-                      <span class="skill-tag">Markets</span>
-                      <span class="skill-tag">Checkout Extensibility</span>
-                      <span class="skill-tag">Theme architecture</span>
-                    </div>
-                  </div>
-                  <div class="skill-category">
-                    <h3>Build &amp; front end</h3>
-                    <div class="skill-items">
-                      <span class="skill-tag">HTML</span>
-                      <span class="skill-tag">CSS</span>
-                      <span class="skill-tag">JavaScript</span>
-                      <span class="skill-tag">Git</span>
-                      <span class="skill-tag">Figma to theme</span>
-                      <span class="skill-tag">Responsive &amp; mobile-first</span>
-                      <span class="skill-tag">Core Web Vitals</span>
-                    </div>
-                  </div>
-                  <div class="skill-category">
-                    <h3>Growth &amp; operations</h3>
-                    <div class="skill-items">
-                      <span class="skill-tag">Platform migration</span>
-                      <span class="skill-tag">Technical SEO</span>
-                      <span class="skill-tag">Speed optimization</span>
-                      <span class="skill-tag">CRO &amp; A/B testing</span>
-                      <span class="skill-tag">Analytics &amp; GTM</span>
-                      <span class="skill-tag">Payment &amp; shipping setup</span>
-                      <span class="skill-tag">App integration &amp; cleanup</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="contact" class="content-section">
-            <div class="closing">
-              <div class="closing-copy">
-                <h2>Tell Me About Your Store</h2>
-                <p>
-                  Not ready to book a call? Email works just as well. Send a
-                  link and a sentence or two about what you need.
-                </p>
-                <div class="hero-buttons">
-                  <a href="mailto:tejaskedare.22@gmail.com" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Email Me</a>
-                  <a href="#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-                </div>
-              </div>
-              <ul class="closing-links">
-                <li>
-                  <a class="closing-link" href="mailto:tejaskedare.22@gmail.com">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                    <span><strong>Email</strong>tejaskedare.22@gmail.com</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="closing-link" href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin" aria-hidden="true"></i>
-                    <span><strong>LinkedIn</strong>@zectox</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="closing-link" href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <span><strong>GitHub</strong>@ZecTox</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="closing-link" href="https://zectox.is-a.dev/">
-                    <i class="fas fa-globe" aria-hidden="true"></i>
-                    <span><strong>Website</strong>zectox.is-a.dev</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Premium Footer -->
-          <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </div>
-      </main>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+  <section class="wrap home-hero" id="overview">
+    <h1>You bring the design. <span>I build the Shopify store.</span></h1>
+    <div class="home-hero-lead">
+      <p class="lead">I’m Tejas, a freelance Shopify developer in India. I turn finished designs into stores your team can edit without me.</p>
+      <div class="button-row">
+        <a class="button" href="/contact">Send Your Project</a>
+        <a class="button button-quiet" href="#projects">See the Work</a>
+      </div>
+    </div>
+    <div class="build-legend" aria-hidden="true"><span>Wireframe</span><span>Finished store</span></div>
+    <div class="build" data-build>
+      <img class="build-store" src="/project_images/hero_store.webp" srcset="/project_images/hero_store_960.webp 960w, /project_images/hero_store.webp 1472w" sizes="(max-width: 700px) 490px, (max-width: 1280px) 97vw, 1240px" alt="Aarshaveda homepage on Shopify, built from a Figma design" width="1472" height="846" fetchpriority="high" decoding="async">
+      <div class="build-draft">
+        <svg class="build-wire" viewBox="0 40 1472 846" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+          <rect class="w-page" x="0" y="40" width="1472" height="846"/>
+          <g class="w-line">
+          <rect x="165" y="60" width="201" height="34" rx="4"/>
+          <rect x="504" y="57" width="688" height="39" rx="5"/>
+          <circle cx="529" cy="77" r="8"/>
+          <circle cx="1341" cy="77" r="11"/><circle cx="1381" cy="77" r="11"/><circle cx="1422" cy="77" r="11"/>
+          <path d="M0 113H1472M0 161H1472"/>
+          </g>
+          <g class="w-bar"><rect x="549" y="72" width="250" height="10" rx="5"/><rect x="449" y="133" width="84" height="10" rx="5"/><rect x="594" y="133" width="123" height="10" rx="5"/><rect x="779" y="133" width="119" height="10" rx="5"/><rect x="959" y="133" width="60" height="10" rx="5"/><rect x="1063" y="133" width="88" height="10" rx="5"/></g>
+          <rect class="w-image" x="0" y="161" width="1472" height="725"/>
+          <path class="w-cross" d="M0 161 1472 886M1472 161 0 886"/>
+          <g class="w-shape">
+          <circle cx="558" cy="825" r="42"/><circle cx="629" cy="833" r="46"/><circle cx="1366" cy="818" r="52"/>
+          <rect x="682" y="363" width="180" height="54" rx="12"/>
+          <path d="M704 417H840Q881 436 881 482V832Q881 874 840 874H704Q662 874 662 832V482Q662 436 704 417Z"/>
+          <path d="M680 832V562Q680 542 706 540 718 490 771 490 824 490 836 540 862 542 862 562V832Z"/>
+          <path d="M960 196H1030Q1070 190 1101 206L1092 215Q1060 206 1030 212V262H972V212H960Z"/>
+          <rect x="949" y="262" width="95" height="64" rx="7"/>
+          <path d="M957 336H1036Q1081 354 1081 410V800Q1081 840 1040 840H952Q910 840 910 800V410Q910 354 957 336Z"/>
+          <path d="M923 798V446Q923 428 946 426 954 388 994 388 1034 388 1042 426 1066 428 1066 446V798Z"/>
+          <path d="M1168 504 1174 428Q1176 403 1198 403 1220 403 1222 428L1228 504Z"/>
+          <rect x="1145" y="506" width="107" height="86" rx="6"/>
+          <rect x="1122" y="592" width="152" height="272" rx="20"/>
+          <path d="M1145 836V656Q1145 650 1164 648 1170 620 1200 620 1230 620 1236 648 1255 650 1255 656V836Z"/>
+          </g>
+          <g class="w-bar"><rect x="93" y="410" width="231" height="10" rx="5"/><rect x="93" y="584" width="418" height="10" rx="5"/><rect x="93" y="608" width="366" height="10" rx="5"/></g>
+          <text class="w-text" x="93" y="492" textLength="465">Rooted in Ayurveda,</text>
+          <text class="w-text" x="93" y="551" textLength="359">Refined for Life</text>
+          <rect class="w-button" x="93" y="655" width="177" height="57" rx="5"/>
+          <text class="w-label" x="181" y="691" text-anchor="middle">Button</text>
+          <rect class="w-select" x="79" y="440" width="494" height="126"/>
+          <g class="w-handle"><rect x="73" y="434" width="12" height="12"/><rect x="73" y="560" width="12" height="12"/><rect x="567" y="434" width="12" height="12"/><rect x="567" y="560" width="12" height="12"/></g>
+          </svg>
+      </div>
+      <input class="build-range" type="range" min="0" max="100" step="2" value="44" aria-label="Compare the wireframe with the finished Aarshaveda store">
+      <span class="build-handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+    <p class="home-hero-note soft">Drag to compare. This is <a href="/aarshaveda-figma-to-shopify">Aarshaveda</a>, built from a Figma file.</p>
+  </section>
 
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head"><h2>Selected work</h2></div>
+      <ul class="home-work">
+        <li class="home-work-aarshaveda">
+          <a href="/aarshaveda-figma-to-shopify">
+            <span class="frame"><img class="shot" src="/work/aarshaveda-detail-5.webp" alt="Brand story section on the Aarshaveda store, with illustrated panels and text" width="1400" height="900" loading="lazy" decoding="async"></span>
+            <div class="home-work-text"><h3>Aarshaveda</h3><span class="soft">A custom theme built from Figma: homepage, brand story, collection and product pages.</span></div>
+          </a>
+        </li>
+        <li class="home-work-eating">
+          <a href="/eating-for-life-figma-to-shopify">
+            <span class="frame"><img class="shot" src="/work/eatingforlife-detail-1.webp" alt="Eating for Life cookbook cover with a buy button on the store page" width="900" height="850" loading="lazy" decoding="async"></span>
+            <div class="home-work-text"><h3>Eating for Life Cookbook</h3><span class="soft">Custom pages matched to the Figma design, on the Savor theme.</span></div>
+          </a>
+        </li>
+        <li class="home-work-varsity">
+          <a href="/the-varsity-shopify-pages">
+            <span class="frame"><picture><source media="(max-width: 699px)" srcset="/work/varsity-detail-1-phone.webp"><img class="shot" src="/work/varsity-detail-1.webp" alt="Tailgate Packs page for The Varsity, laid out like a printed menu" width="1400" height="1050" loading="lazy" decoding="async"></picture></span>
+            <div class="home-work-text"><h3>The Varsity</h3><span class="soft">Two custom pages for an Atlanta restaurant that opened in 1928, and a clearer menu.</span></div>
+          </a>
+        </li>
+        <li class="home-work-spicezen">
+          <a href="/spicezen-bigcommerce-to-shopify">
+            <span class="frame"><img class="shot" src="/work/spicezen-detail-1.webp" alt="Shop by collection section on the SpiceZen store" width="1400" height="694" loading="lazy" decoding="async"></span>
+            <div class="home-work-text"><h3>SpiceZen</h3><span class="soft">Moved from BigCommerce with 300+ products, 10,000+ customer records and a new design.</span></div>
+          </a>
+        </li>
+        <li class="home-work-nourya">
+          <a href="/nourya-shopify-storefront">
+            <span class="frame"><img class="shot" src="/work/nourya-detail-2.webp" alt="Nourya ghee and jaggery products in the shoppable lookbook" width="1400" height="888" loading="lazy" decoding="async"></span>
+            <div class="home-work-text"><h3>Nourya</h3><span class="soft">A homepage with a tabbed range, quick add and a shoppable lookbook, built with Knox.</span></div>
+          </a>
+        </li>
+        <li class="home-work-all"><p class="lead">More themes, migrations and B2B work, for clients in India, Australia, the UK, Germany and the US.</p><a class="text-link" href="/work">See all 18 projects <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+  </section>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
-  
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head"><h2>What I can do for you</h2></div>
+      <ul class="home-needs">
+        <li><a href="/figma-to-shopify"><h3>I have a finished design</h3><span>I build your Figma file as a Shopify theme, checked against the design page by page.</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/shopify-theme-developer"><h3>I need a page or a section</h3><span>I add new layouts to the store you already run, written in your theme.</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/bigcommerce-to-shopify-migration"><h3>I want to leave BigCommerce</h3><span>I move products, customers, orders and web addresses while your old store keeps selling.</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/white-label-shopify-developer"><h3>We are an agency</h3><span>You design the store and I build it under your name, from a written scope.</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="section" id="cost">
+    <div class="home-cost">
+      <div class="wrap">
+        <h2>What it costs</h2>
+        <div>
+          <p class="home-cost-main">Freelancers commonly charge <strong>$500 to $2,000</strong> for one custom section.</p>
+          <p class="soft">That is a market guide from my <a href="/blog/figma-to-shopify-cost">Figma to Shopify cost guide</a>, not my quote. The number of unique sections matters more than the number of pages. Your price comes in a written scope you can compare with other quotes.</p>
+          <a class="button" href="/figma-to-shopify-estimator">Estimate Your Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="wrap">
+      <div class="section-head"><h2>What clients say</h2></div>
+      <div class="home-words" data-words>
+        <ul class="home-words-list">
+          <li id="word-spicezen" class="is-on">
+            <div class="home-word-shot"><img class="shot" src="/work/spicezen-cover.webp" alt="SpiceZen store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.”</p></blockquote>
+              <figcaption><strong>SpiceZen</strong><span class="soft">BigCommerce to Shopify migration</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-aasayurveda">
+            <div class="home-word-shot"><img class="shot" src="/work/aasayurveda-cover.webp" alt="Aas Ayurveda store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“He took the time to build out custom sections tailored strictly to our unique requirements, resulting in a storefront that truly reflects our brand.”</p></blockquote>
+              <figcaption><strong>Aas Ayurveda</strong><span class="soft">Custom sections</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-rulopfoods">
+            <div class="home-word-shot"><img class="shot" src="/work/rulopfoods-cover.webp" alt="Rulop Foods store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Migrating from Wix to Shopify couldn’t have been smoother. Tejas brought over all our customer data without a hitch, designed the whole store from scratch to fit our exact needs…”</p></blockquote>
+              <figcaption><strong>Rulop Foods</strong><span class="soft">Wix to Shopify migration</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-totalingredients">
+            <div class="home-word-shot"><img class="shot" src="/work/totalingredients-cover.webp" alt="Total Ingredients store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Tejas successfully converted our B2C website into a fully functional B2B platform. He seamlessly managed our catalog of over 600 products and continuously provided custom technical solutions as our business requirements evolved.”</p></blockquote>
+              <figcaption><strong>Total Ingredients</strong><span class="soft">Retail to B2B conversion</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-ratnayaorganics">
+            <div class="home-word-shot"><img class="shot" src="/work/ratnayaorganics-cover.webp" alt="Ratnaya Organics store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Tejas built our brand’s website from absolute zero and knocked it out of the park. … His attention to detail is brilliant.”</p></blockquote>
+              <figcaption><strong>Ratnaya Organics</strong><span class="soft">Custom build and integrations</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-multipro">
+            <div class="home-word-shot"><img class="shot" src="/work/multipro-cover.webp" alt="Multipro store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“The new custom product pages he created look incredible, and the theme optimizations have made our site noticeably faster and more intuitive for our customers.”</p></blockquote>
+              <figcaption><strong>Multipro</strong><span class="soft">Product pages and theme work</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-littlefox">
+            <div class="home-word-shot"><img class="shot" src="/work/littlefox-cover.webp" alt="Little Fox store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“He set up our store structure beautifully using the Ella theme and categorized over 200 products with perfect accuracy. We continue to rely on his ongoing development support because he consistently delivers.”</p></blockquote>
+              <figcaption><strong>Little Fox</strong><span class="soft">Store setup and support</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-floaterz">
+            <div class="home-word-shot"><img class="shot" src="/work/floaterz-cover.webp" alt="Floaterz store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Tejas brought our vision to life with a fully responsive custom layout. The SEO-optimized descriptions he wrote and the smart integration of third-party apps … really elevated our store’s functionality.”</p></blockquote>
+              <figcaption><strong>Floaterz</strong><span class="soft">Custom layout and app setup</span></figcaption>
+            </figure>
+          </li>
+          <li id="word-lovebomb">
+            <div class="home-word-shot"><img class="shot" src="/work/lovebomb-cover.webp" alt="Lovebomb Chocolates store" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figure>
+              <blockquote><p>“Our new e-commerce site looks amazing! Tejas integrated a Reels Video section and Judge.me reviews which have been game-changers for our brand trust.”</p></blockquote>
+              <figcaption><strong>Lovebomb Chocolates</strong><span class="soft">Store features and app setup</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="home-words-names" aria-label="Choose a client">
+          <button type="button" data-word="spicezen" class="is-on">SpiceZen</button>
+          <button type="button" data-word="aasayurveda">Aas Ayurveda</button>
+          <button type="button" data-word="rulopfoods">Rulop Foods</button>
+          <button type="button" data-word="totalingredients">Total Ingredients</button>
+          <button type="button" data-word="ratnayaorganics">Ratnaya Organics</button>
+          <button type="button" data-word="multipro">Multipro</button>
+          <button type="button" data-word="littlefox">Little Fox</button>
+          <button type="button" data-word="floaterz">Floaterz</button>
+          <button type="button" data-word="lovebomb">Lovebomb Chocolates</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head"><h2>How it works</h2></div>
+      <ol class="home-steps" role="list">
+        <li><h3>Send the design</h3><p>A Figma link or your store address and a sentence is enough. I read it and come back with questions.</p></li>
+        <li><h3>Agree the scope</h3><p>It lists the pages, sections, timeline and price. If a setting or an app would do the job better than custom code, I say so.</p></li>
+        <li><h3>Review and launch</h3><p>I build on a duplicate theme, so your live store stays untouched. You comment on a preview link, and we publish when you are happy.</p></li>
+      </ol>
+      <div class="home-receive">
+        <h3>What you receive</h3>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>A theme in your own Shopify account</li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Sections your team can edit</li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Phone, tablet and desktop layouts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Documentation, and support through the first weeks</li>
+        </ul>
+      </div>
+      <p class="home-call" id="schedule">Prefer to talk first? The first 30-minute call is free. <a href="/contact#call">Book a Call</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap home-me">
+      <img src="/project_images/tejas_480.webp" alt="Tejas Kedare sitting on a rock in front of misty green hills" width="480" height="480" loading="lazy" decoding="async">
+      <div>
+        <h2>You work with me directly</h2>
+        <p class="lead">I’m Tejas Kedare. I have worked on 18 store projects for clients in five countries, and I also work part-time with Knox. I studied computer science at IIIT Dharwad.</p>
+        <a class="text-link" href="/about">More about me <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap home-faq">
+      <h2>Common questions</h2>
+      <div class="faq">
+          <details>
+            <summary><h3>What will my project cost?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>It depends mostly on how many unique sections the design has. Missing phone layouts, unusual product options and app integrations add to it. You get a written scope with a price before any work starts.</p>
+          </details>
+          <details>
+            <summary><h3>What does the Figma file need?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>A link with view access is enough to begin. Phone layouts for the main pages, and the fonts and images, save time. If you only have desktop layouts, I can work out the phone versions and show you them early for approval.</p>
+          </details>
+          <details>
+            <summary><h3>Who owns the code?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>You do. The theme lives in your own Shopify account, nothing depends on a subscription to me, and another developer can take over from the documentation.</p>
+          </details>
+          <details>
+            <summary><h3>Do I have to share my Shopify password?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>No, and please do not. Shopify has collaborator access: I send a request, you choose what I can see, and you can remove it at any time.</p>
+          </details>
+          <details>
+            <summary><h3>What happens after launch?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>You get documentation, and support through the first weeks after launch. Your team can change text, images and section order in the theme editor. You only need a developer for new layouts or behaviour.</p>
+          </details>
+          <details>
+            <summary><h3>How do we work across time zones?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+            <p>Mostly in writing and on preview links, so you can review when it suits you, with calls when they help. I work from India with clients in Australia, the UK, the US and elsewhere.</p>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="home-guides-head"><h2>Read before you hire</h2><a class="text-link" href="/blog">See all guides <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+      <ul class="home-guides">
+        <li><a href="/blog/figma-to-shopify-cost"><h3>What does Figma to Shopify cost?</h3><span class="soft">Published prices, what drives a quote and how to spend less.</span></a></li>
+        <li><a href="/blog/figma-to-shopify-guide"><h3>How to convert Figma to Shopify</h3><span class="soft">The full process, with a file checklist and a section you can copy.</span></a></li>
+        <li><a href="/blog/how-to-hire-shopify-developer-guide"><h3>How to hire a Shopify developer</h3><span class="soft">Questions to ask anyone, including me.</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <div id="contact"></div>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

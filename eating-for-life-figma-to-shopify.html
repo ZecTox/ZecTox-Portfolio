@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Eating for Life: Figma to Shopify Case Study</title>
+<meta name="description" content="How a cookbook store was built on Shopify’s Savor theme, with custom pages matched to a Figma design and its hand-drawn details kept in place.">
+<link rel="canonical" href="https://zectox.is-a.dev/eating-for-life-figma-to-shopify">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Eating for Life: Figma to Shopify Case Study">
+<meta property="og:description" content="How a cookbook store was built on Shopify’s Savor theme, with custom pages matched to a Figma design and its hand-drawn details kept in place.">
+<meta property="og:url" content="https://zectox.is-a.dev/eating-for-life-figma-to-shopify">
+<meta property="og:image" content="https://zectox.is-a.dev/work/eatingforlife-cover.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eating for Life: Figma to Shopify Case Study">
+<meta name="twitter:description" content="How a cookbook store was built on Shopify’s Savor theme, with custom pages matched to a Figma design and its hand-drawn details kept in place.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/work/eatingforlife-cover.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://zectox.is-a.dev/eating-for-life-figma-to-shopify#article",
+      "headline": "Eating for Life: Figma to Shopify Case Study",
+      "description": "How a cookbook store was built on Shopify’s Savor theme, with custom pages matched to a Figma design and its hand-drawn details kept in place.",
+      "image": "https://zectox.is-a.dev/work/eatingforlife-cover.webp",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Person",
+        "@id": "https://zectox.is-a.dev/#person",
+        "name": "Tejas Kedare",
+        "url": "https://zectox.is-a.dev/"
+      },
+      "mainEntityOfPage": "https://zectox.is-a.dev/eating-for-life-figma-to-shopify"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://zectox.is-a.dev/eating-for-life-figma-to-shopify#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://zectox.is-a.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://zectox.is-a.dev/work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Eating for Life",
+          "item": "https://zectox.is-a.dev/eating-for-life-figma-to-shopify"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work" aria-current="true">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work" aria-current="true">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="work-case" data-work>
+  <header class="wrap work-top">
+    <div class="work-top-text">
+      <nav class="work-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Eating for Life</span></nav>
+      <h1>A cookbook store, matched to its Figma design</h1>
+      <p class="lead">Eating for Life is a cookbook for pregnancy and family meals. I built its store on the Savor theme, with custom pages that follow the Figma design.</p>
+      <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="https://shop.eatingforlifecookbook.com/" target="_blank" rel="noopener noreferrer">Visit the Store <svg class="icon" aria-hidden="true"><use href="/icons.svg#out"></use></svg></a></div>
+    </div>
+    <img class="shot work-cover" src="/work/eatingforlife-cover.webp" alt="Eating for Life store with the hardcover cookbook" width="1200" height="800" fetchpriority="high" decoding="async">
+  </header>
+
+  <div class="wrap section work-brief">
+    <dl class="work-facts">
+        <div><dt>Sells in</dt><dd>US dollars, with free US shipping</dd></div>
+        <div><dt>What I did</dt><dd>Store build and custom pages</dd></div>
+        <div><dt>Starting theme</dt><dd>Savor</dd></div>
+        <div><dt>Design</dt><dd>Supplied in Figma</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+    </dl>
+    <div class="work-story">
+      <div><h2>The brief</h2><p>Most stores sell a range. This one sells one book first, so the design gives the cover, the food photography and the drawings plenty of room. The pages had to look like the Figma file, not like a theme with new colours.</p></div>
+      <div><h2>The approach</h2><p>I kept Savor for what it already does well, such as the cart and product data, and built custom pages for the layouts it does not have. I also worked on how quickly the theme loads.</p></div>
+    </div>
+  </div>
+
+  <section class="section work-viewer" data-viewer aria-labelledby="pages">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pages">See the pages</h2><p>Scroll inside the frame to read down each page.</p></div>
+      <div class="work-bar">
+        <div class="work-tabs" data-tabs><a href="#page-home">Home</a><a href="#page-product">Product</a></div>
+        <div class="work-switch" role="group" aria-label="Screen size" data-switch>
+          <button type="button" data-show="desktop" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#desktop"></use></svg> Desktop</button>
+          <button type="button" data-show="phone" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#phone"></use></svg> Phone</button>
+        </div>
+      </div>
+      <section class="work-panel" id="page-home" aria-labelledby="page-home-title">
+        <div class="work-panel-head"><h3 id="page-home-title">Homepage</h3><p class="soft">The homepage as it was built for the book launch. Today the live store opens on its shop page instead.</p></div>
+        <div class="work-screens">
+          <figure class="work-screen" data-device="desktop" data-only>
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Homepage on a desktop, scrolls"><img src="/work/eatingforlife-launch-desktop.webp" alt="Full Eating for Life homepage from the book launch." width="1400" height="6200" loading="lazy" decoding="async"></div>
+            <figcaption><a class="text-link" href="/work/eatingforlife-launch-desktop.webp" target="_blank" rel="noopener" data-enlarge data-title="Homepage, desktop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="work-panel" id="page-product" aria-labelledby="page-product-title">
+        <div class="work-panel-head"><h3 id="page-product-title">Product page</h3><p class="soft">The cookbook page on the live store, captured in January 2027.</p></div>
+        <div class="work-screens">
+          <figure class="work-screen" data-device="desktop">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Product page on a desktop, scrolls"><img src="/work/eatingforlife-product-desktop.webp" alt="Eating for Life cookbook product page." width="1400" height="8064" loading="lazy" decoding="async"></div>
+            <figcaption><a class="text-link" href="/work/eatingforlife-product-desktop.webp" target="_blank" rel="noopener" data-enlarge data-title="Product page, desktop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+          <figure class="work-screen" data-device="phone">
+            <div class="work-scroll" tabindex="0" role="region" aria-label="Product page on a phone, scrolls"><img src="/work/eatingforlife-product-phone.webp" alt="Eating for Life cookbook product page. Phone layout." width="780" height="12000" loading="lazy" decoding="async"></div>
+            <figcaption><span class="soft">The page continues on the live store.</span><a class="text-link" href="/work/eatingforlife-product-phone.webp" target="_blank" rel="noopener" data-enlarge data-title="Product page, phone"><svg class="icon" aria-hidden="true"><use href="/icons.svg#expand"></use></svg> Enlarge this page</a></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="details">
+    <div class="section-head"><h2 id="details">Details from the design file</h2></div>
+    <div class="work-details">
+      <article class="work-detail work-detail-left">
+        <img class="shot" src="/work/eatingforlife-detail-1.webp" alt="The cookbook cover with a Buy Cookbook button and a Read Inside preview" width="900" height="850" loading="lazy" decoding="async">
+        <div><h3>One book, one button</h3><p class="soft">The cover is the largest thing on the page, with the price and a single button below it. A small drawn arrow points to a look inside.</p></div>
+      </article>
+      <article class="work-detail work-detail-right">
+        <img class="shot" src="/work/eatingforlife-detail-2.webp" alt="A stack of cookbooks rising above a pale pink panel" width="760" height="810" loading="lazy" decoding="async">
+        <div><h3>A picture that breaks its frame</h3><p class="soft">The stack of books stands taller than the panel behind it. It is a small touch in the design that a standard image section does not offer.</p></div>
+      </article>
+      <article class="work-detail work-detail-wide">
+        <picture><source media="(max-width: 680px)" srcset="/work/eatingforlife-detail-3-phone.webp" width="480" height="645"><img class="shot" src="/work/eatingforlife-detail-3.webp" alt="Two photo cards with short captions about nutrients and family meals" width="970" height="645" loading="lazy" decoding="async"></picture>
+        <div><h3>Text that sits on the photographs</h3><p class="soft">Each card carries one reason to buy the book, set over the food photography. The bottom of each photo is darkened so that white text stays readable.</p></div>
+      </article>
+      <article class="work-detail work-detail-phone">
+        <img class="shot" src="/work/eatingforlife-detail-4.webp" alt="Phone view of the product page with headline, book, price and Buy Now button" width="780" height="1800" loading="lazy" decoding="async">
+        <div><h3>The offer on a phone</h3><p class="soft">On a phone the headline, book, price and button follow each other in one column, so a visitor can buy without hunting for the button.</p></div>
+      </article>
+    </div>
+  </section>
+</article>
+
+<section class="wrap section work-prompt">
+  <h2>Have a design that no theme matches?</h2>
+  <div><p class="lead">Send the Figma link. I will tell you which parts a theme can handle and which need to be built.</p>
+  <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/figma-to-shopify-estimator">Estimate Your Project</a></div></div>
+</section>
+
+<section class="wrap section" aria-labelledby="more">
+  <div class="work-more-head"><h2 id="more">Two more projects</h2><a class="text-link" href="/work">All work <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+  <div class="work-next">
+      <a class="work-next-item" href="/aarshaveda-figma-to-shopify">
+        <span class="frame"><img class="shot" src="/work/aarshaveda-cover.webp" alt="Aarshaveda homepage with three product bottles and the line Rooted in Ayurveda, Refined for Life" width="1200" height="800" loading="lazy" decoding="async"></span>
+        <strong>Aarshaveda</strong>
+        <span class="soft">Four Figma page designs, built as one custom theme.</span>
+      </a>
+      <a class="work-next-item" href="/nourya-shopify-storefront">
+        <span class="frame"><img class="shot" src="/work/nourya-cover.webp" alt="Nourya homepage with jaggery and ghee products" width="1200" height="800" loading="lazy" decoding="async"></span>
+        <strong>Nourya</strong>
+        <span class="soft">A homepage with a tabbed range, a shoppable photo and quick add.</span>
+      </a>
+  </div>
+</section>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
+</body>
+</html>

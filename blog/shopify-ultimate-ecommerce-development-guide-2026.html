@@ -1,608 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>The Shopify Development Handbook for 2026</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="A deep dive into scaling on Shopify: headless architecture, performance budgets, AI tooling, technical SEO and enterprise B2B strategy in one handbook.">
-    <meta name="keywords"
-        content="Shopify Development Guide 2026, Ultimate Ecommerce Guide, Scaling Shopify, Shopify Performance Optimization, Shopify SEO Checklist, Headless Commerce vs Liquid, Shopify B2B Strategy, Shopify AI Integration">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="The Shopify Development Handbook for 2026">
-                                    <meta property="og:description" content="A deep dive into scaling on Shopify: headless architecture, performance budgets, AI tooling, technical SEO and enterprise B2B strategy in one handbook.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "The Connective Tissue of E-commerce: The Ultimate Shopify Development Handbook 2026",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp",
-      "datePublished": "2025-12-25",
-      "dateModified": "2025-12-25",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1662,
-      "description": "A deep dive into scaling on Shopify: headless architecture, performance budgets, AI tooling, technical SEO and enterprise B2B strategy in one handbook.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>How a Shopify Store Is Built: A Plain Guide for Owners</title>
+<meta name="description" content="The parts of a well-built Shopify store in plain English: theme, content, apps, checkout, speed and search, with what to ask your developer about each.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a Shopify Store Is Built: A Plain Guide for Owners">
+<meta property="og:description" content="The parts of a well-built Shopify store in plain English: theme, content, apps, checkout, speed and search, with what to ask your developer about each.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a Shopify Store Is Built: A Plain Guide for Owners">
+<meta name="twitter:description" content="The parts of a well-built Shopify store in plain English: theme, content, apps, checkout, speed and search, with what to ask your developer about each.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp">
+<meta property="article:published_time" content="2025-12-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How a Shopify Store Is Built: A Plain Guide for Owners",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp",
+  "datePublished": "2025-12-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 1240,
+  "description": "The parts of a well-built Shopify store in plain English: theme, content, apps, checkout, speed and search, with what to ask your developer about each.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Ultimate Shopify Guide 2026",
-        "item": "https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How a Shopify Store Is Built",
+      "item": "https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026"
     }
-    </script>
-
-    <style>
-        .toc-box {
-            background: rgba(0, 128, 96, 0.05);
-            border: 1px solid rgba(0, 128, 96, 0.2);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 40px;
-        }
-
-        .toc-box h3 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .toc-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc-list li {
-            margin-bottom: 12px;
-            font-size: 1.1em;
-        }
-
-        .toc-list ul {
-            list-style: none;
-            padding-left: 20px;
-            margin-top: 8px;
-        }
-
-        .toc-list ul li {
-            font-size: 0.95em;
-            margin-bottom: 8px;
-        }
-
-        .toc-list a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .toc-list a:hover {
-            color: var(--tone-green);
-        }
-
-        .chapter-header {
-            margin-top: 80px;
-            padding-top: 40px;
-            border-top: 2px solid rgba(0, 128, 96, 0.1);
-            color: var(--tone-green);
-            font-size: 2.2em;
-            margin-bottom: 30px;
-        }
-
-        .alert-box {
-            background: #fff4e5;
-            border-left: 4px solid #ff5c00;
-            padding: 20px;
-            margin: 30px 0;
-            border-radius: 0 4px 4px 0;
-            color: var(--tone-grey);
-        }
-        
-        .code-block {
-            background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 20px;
-            border-radius: 8px;
-            overflow-x: auto;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.9em;
-            margin: 24px 0;
-            border: 1px solid #333;
-        }
-
-        strong {
-            color: var(--tone-green);
-        }
-    </style>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-ultimate-ecommerce-development-guide-2026">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="The Shopify Development Handbook for 2026">
-                                <meta name="twitter:description" content="A deep dive into scaling on Shopify: headless architecture, performance budgets, AI tooling, technical SEO and enterprise B2B strategy in one handbook.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_ultimate_guide_2026_banner.webp">
-                                <meta property="article:published_time" content="2025-12-25">
-                                <meta property="article:modified_time" content="2025-12-25">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_ultimate_guide_2026_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                         <img class="img-fluid" src="/blog/images/shopify_ultimate_guide_2026_banner.webp" alt="Ultimate Shopify Development Handbook 2026" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <span class="tag" style="background: #008060; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; text-transform: uppercase; margin-bottom: 12px; display: inline-block;">Master Class</span>
-                        <h1>The Connective Tissue of E-commerce: The Ultimate Shopify Development Handbook 2026</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: Dec 25, 2025</span> • <span>35 min read (5200 words)</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">E-commerce in 2026 is unforgiving. The "build it and they will come" era is over. Today, you are competing with Amazon on speed, TikTok on engagement, and AI bots on price discovery. This guide is your blueprint for survival and dominance.</p>
-                    <p>Whether you are a developer looking to upskill or a merchant hitting the "glass ceiling" of $1M GMV, this document connects every dot: from the raw code of Liquid and Hydrogen to the strategic implementation of Unified Commerce.</p>
-
-                    <div class="toc-box">
-                        <h3>Interactive Table of Contents</h3>
-                        <ul class="toc-list">
-                            <li><a href="#part-1">Part 1: The Foundation - Architecture & Stack</a>
-                                <ul>
-                                    <li><a href="#liquid-vs-headless">Liquid 2.0 vs. Headless (Hydrogen)</a></li>
-                                    <li><a href="#metaobjects">Metaobjects: The New Database</a></li>
-                                    <li><a href="#functions">Shopify Functions vs. Scripts</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="#part-2">Part 2: The Engine - Performance & Speed</a>
-                                <ul>
-                                    <li><a href="#cwv">Core Web Vitals Mastery</a></li>
-                                    <li><a href="#image-optimization">Next-Gen Image Formats (AVIF/WebP)</a></li>
-                                    <li><a href="#code-splitting">Strategic Code Splitting</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="#part-3">Part 3: The Experience - UX & AI</a>
-                                <ul>
-                                    <li><a href="#ai-personalization">AI-Driven Personalization</a></li>
-                                    <li><a href="#immersive">Immersive Commerce (3D/AR)</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="#part-4">Part 4: The Growth Machine - SEO & Marketing</a>
-                                <ul>
-                                    <li><a href="#technical-seo">Technical SEO Checklist</a></li>
-                                    <li><a href="#marketing-automation">Marketing Automation (Flow)</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="#part-5">Part 5: The Expansion - B2B & Global</a></li>
-                        </ul>
-                    </div>
-
-                    <h2 id="part-1" class="chapter-header">Part 1: The Foundation - Architecture & Stack</h2>
-                    <p>Before you write a single line of code or upload a product, you must decide on your architecture. In 2026, the choice isn't just "which theme?"—it's "which stack?".</p>
-
-                    <h3 id="liquid-vs-headless">Liquid 2.0 vs. Headless (Hydrogen)</h3>
-                    <p>The debate is settled. Headless is not "better"—it is different. It is a trade-off between <strong>Control</strong> and <strong>Simplicity</strong>.</p>
-                    <p><strong>Shopify Liquid (Online Store 2.0)</strong> has evolved. With "Sections Everywhere" and JSON templates, the native theme engine is powerful enough for 95% of merchants. It allows for drag-and-drop editing, massive app compatibility, and lower maintenance costs.</p>
-                    <p><strong>Hydrogen (Headless React)</strong> is for the 5%. It unlocks sub-second routing, complex state management (like a custom 3D manufacturing configurator), and total URL control. If you are building a "Site" that happens to sell things, go Headless. If you are building a "Store," stick to Liquid.</p>
-
-                    <h3 id="metaobjects">Metaobjects: The New Database</h3>
-                    <p>Stop hardcoding data. Stop using hacked-together metafields for complex relationships. <strong>Metaobjects</strong> are the single most important architectural update in the last 5 years.</p>
-                    <p>Use Metaobjects to creates structured content types: "Artist Profiles", "Ingredient Lists", "Lookbooks". Connect these objects to your products dynamically. This turns Shopify from a simple product catalog into a relational CMS.</p>
-
-                    <h3 id="functions">Shopify Functions vs. Scripts</h3>
-                    <p><strong>Shopify Scripts (Ruby)</strong> are deprecated. If you are still running them, you are sitting on a time bomb. <strong>Shopify Functions (Wasm/Rust/JS)</strong> are the future.</p>
-                    <p>Functions allow you to inject custom logic into the backend of Shopify. You can write a Function to say: <em>"If the customer is a VIP and buys a red shirt, give them a free hat, but only if it's Tuesday."</em> Because Functions run on Shopify's infrastructure, they don't slow down the checkout like old Script Tags did.</p>
-
-                    <h2 id="part-2" class="chapter-header">Part 2: The Engine - Performance & Speed</h2>
-                    <p>Milliseconds equal millions. In 2026, users expect instant interactions. A 100ms delay in load time correlates to a 1% drop in conversion.</p>
-
-                    <h3 id="cwv">Core Web Vitals Mastery</h3>
-                    <p>Google judges you on three metrics: <strong>LCP</strong> (Loading), <strong>INP</strong> (Interactivity), and <strong>CLS</strong> (Stability).</p>
-                    <div class="alert-box">
-                        <strong>Critical INP Fix:</strong> Interaction to Next Paint (INP) is the silent killer. It measures how unresponsive your page feels. The #1 culprit? Heavy Third-Party Apps injecting massive JavaScript bundles on the main thread.
-                    </div>
-                    <p><strong>The Fix:</strong> Use `requestIdleCallback` to defer non-critical scripts (chat widgets, analytics) until the browser is idle. Don't let a heatmap tool block your "Add to Cart" button.</p>
-
-                    <h3 id="image-optimization">Next-Gen Image Formats</h3>
-                    <p>JPEG is dead. PNG is for transparency only. You should be serving <strong>AVIF</strong> and <strong>WebP</strong>. Shopify does this automatically via its CDN, but you must code your theme to request the correct sizes.</p>
-                    <p>Always use the `image_tag` filter in Liquid with explicit `widths` and `sizes` attributes. This tells the browser: <em>"I am on a mobile phone, send me the 400px image, not the 4000px desktop banner."</em></p>
-
-                    <h3 id="code-splitting">Strategic Code Splitting</h3>
-                    <p>Do not ship your entire storefront JavaScript bundle on first paint. Split heavy features such as search overlays, product configurators, quiz funnels, and account dashboards into on-demand chunks so the first interaction stays fast.</p>
-                    <p>On Shopify themes, the practical version of code splitting is conditional loading. Only load section scripts on templates that actually use them, and defer non-critical app code until after the core buying journey is interactive.</p>
-
-                    <!-- Continuing with Parts 3, 4, 5... -->
-
-                    <h2 id="part-3" class="chapter-header">Part 3: The Experience - UX & AI</h2>
-                    <h3 id="ai-personalization">AI-Driven Personalization</h3>
-                    <p>Personalization used to mean "Hello, [Name]". In 2026, it means "I see you are browsing winter coats in Chicago, here is the warmest parka we have."</p>
-                    <p>Leverage Shopify's native AI and vector search to re-rank collection pages dynamically based on user intent. If a user clicks on three black items, your collection grid should instantly shuffle to prioritize black products.</p>
-
-                    <h3 id="immersive">Immersive Commerce (3D/AR)</h3>
-                    <p>Immersive commerce is no longer a gimmick for premium brands. For categories like furniture, beauty, jewelry, and made-to-order goods, 3D previews and AR reduce hesitation by helping customers visualize the product before purchase.</p>
-                    <p>The key is restraint. Use immersive experiences where they increase confidence or lower return rates, but keep the baseline storefront lightweight so performance and accessibility do not suffer for every shopper.</p>
-
-                    <h2 id="part-4" class="chapter-header">Part 4: The Growth Machine - SEO & Marketing</h2>
-                    <h3 id="technical-seo">Technical SEO Checklist</h3>
-                    <p>Content is King, but Technical SEO is the Castle. If the drawbridge is broken, the King can't get in.</p>
-                    <ul>
-                        <li><strong>Canonical Tags:</strong> Ensure every page points to a single source of truth. Destroy duplicate content issues caused by collection-aware URLs (`/collections/winter/products/coat` -> `/products/coat`).</li>
-                        <li><strong>Structured Data (JSON-LD):</strong> Feed Google's Knowledge Graph directly. Mark up your Products, Articles, FAQs, and Breadcrumbs.</li>
-                        <li><strong>Hreflang:</strong> If you sell globally, you must tell Google which version of the site to show to a French user vs. a Canadian user.</li>
-                    </ul>
-
-                    <h3 id="marketing-automation">Marketing Automation (Flow)</h3>
-                    <p>Don't be a robot—build one. <strong>Shopify Flow</strong> is the nervous system of your business.</p>
-                    <p><strong>Top 3 Automated Workflows to Build Today:</strong></p>
-                    <ol>
-                        <li><strong>High-Value Customer Alert:</strong> Order Value &gt; $200 -> Tag Customer "VIP" -> Slack Message to Support Team -> Email Founder "Personal Thank You".</li>
-                        <li><strong>Inventory Low Stock:</strong> Stock &lt; 10 -> Hide Product on Facebook Ads -> Email Supplier.</li>
-                        <li><strong>Risk Analysis:</strong> High Risk Order -> Hold Payment -> Email Fraud Team.</li>
-                    </ol>
-
-                    <aside class="post-service">
-                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
-                    </aside>
-
-                    <h2 id="part-5" class="chapter-header">Part 5: The Expansion - B2B & Global</h2>
-                    <p>Consumer growth is finite. The next frontier is B2B and International. Shopify Markets Pro makes selling to Germany as easy as selling to Georgia.</p>
-                    <p>With <strong>B2B on Shopify</strong>, you can use the same store URL to serve wholesale clients. They log in, see their custom pricing catalogs, pay via Net-30 terms, and check out. It is Unified Commerce in its purest form.</p>
-
-                    <hr style="margin: 60px 0; border: 0; border-top: 1px solid #e1e3e5;">
-
-                    <div style="background: #008060; color: white; padding: 40px; border-radius: 12px; text-align: center;">
-                        <h2 style="color: white; margin-top: 0;">Overwhelmed by the scale of 2026?</h2>
-                        <p class="band-copy">Building a scalable, high-performance Shopify store is engineering, not just design. You need a partner who understands the code behind the curtain.</p>
-                        <a href="/#contact" class="btn-primary" style="background: white; color: #008060; margin-top: 20px; border: none;">Hire Tejas for Your Next Build</a>
-                    </div>
-                    <h2>Shopify Development Best Practices for 2026</h2>
-                    <p>The Shopify ecosystem evolves rapidly. Here are the practices that separate professional developers from amateurs in 2026:</p>
-
-                    <h3>Theme Architecture</h3>
-                    <ul>
-                        <li><strong>Use JSON templates exclusively.</strong> Liquid-only templates are legacy. JSON templates with sections everywhere provide the best merchant editing experience.</li>
-                        <li><strong>Component-based sections.</strong> Build reusable section components (hero, feature grid, testimonials, FAQ accordion) that can be mixed and matched across any page template.</li>
-                        <li><strong>Minimal JavaScript.</strong> Use native Web Components and Intersection Observer instead of jQuery plugins. The less JS your theme ships, the better your Core Web Vitals.</li>
-                        <li><strong>CSS custom properties for theming.</strong> Use CSS variables for colors, fonts, and spacing. This allows Theme Editor settings to cascade properly without inline style overrides.</li>
-                    </ul>
-
-                    <h3>Performance Standards</h3>
-                    <p>In 2026, the baseline performance expectations for professional Shopify stores are:</p>
-                    <ul>
-                        <li>Mobile Lighthouse score: 85+ (not 50, not 70—85+)</li>
-                        <li>LCP under 2.0 seconds on 4G connections</li>
-                        <li>TBT under 200ms</li>
-                        <li>Total JavaScript payload under 150KB (theme code only, excluding apps)</li>
-                        <li>Image formats: WebP with AVIF fallback via Shopify's CDN filters</li>
-                    </ul>
-
-                    <h3>Development Workflow</h3>
-                    <ol>
-                        <li><strong>Local development:</strong> Use Shopify CLI 3.x with the <code>shopify theme dev</code> command for hot-reload local development.</li>
-                        <li><strong>Version control:</strong> All theme code lives in Git. Every change is a commit with a descriptive message.</li>
-                        <li><strong>Staging:</strong> Push to an unpublished theme on the development store. Test thoroughly before publishing.</li>
-                        <li><strong>Automated testing:</strong> Use Lighthouse CI to run performance tests on every push. Fail the build if the mobile score drops below 80.</li>
-                    </ol>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>Is Liquid still relevant in 2026?</h3>
-                    <p>Absolutely. Liquid is Shopify's templating language and will remain central to theme development for the foreseeable future. Even with headless/Hydrogen approaches, most stores still run on Liquid themes. Many of Shopify's highest-GMV brands still rely on Liquid themes for speed, merchandising flexibility, and operational simplicity.</p>
-
-                    <h3>Should I learn Hydrogen for Shopify development?</h3>
-                    <p>Hydrogen (Shopify's React-based headless framework) is powerful but overkill for 95% of stores. Learn it if you're building for brands that need fully custom experiences beyond what themes can provide. For most projects, Liquid + Shopify 2.0 sections give you 99% of the flexibility headless offers, with significantly lower complexity.</p>
-
-                    <h3>What's the most important skill for a Shopify developer in 2026?</h3>
-                    <p>Performance optimization. With Google's continued emphasis on Core Web Vitals and mobile-first indexing, the ability to build fast, accessible themes is the most valuable skill. Following closely: Shopify Functions development for Plus stores, and Checkout Extensibility for custom checkout experiences.</p>
-
-
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-theme-vs-custom-development">Why Your Brand Needs a Custom Shopify Theme</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify Technical SEO Checklist for 2026</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-functions-vs-scripts-migration-guide">Shopify Functions vs. Scripts: The Complete Migration Guide</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-technical-audit-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Comprehensive Shopify Technical Audit Checklist (2025 Edition)</strong>
-                            </a>
-                            <a href="/blog/how-to-hire-shopify-developer-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>How to Hire a Shopify Developer: Questions, Rates and Red Flags</strong>
-                            </a>
-                            <a href="/blog/shopify-horizon-vs-dawn-2027" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Horizon vs Dawn: Should You Migrate in 2027?</strong>
-                            </a>
-                            <a href="/blog/shopify-theme-vs-custom-development" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Theme vs Custom Theme: Which Should You Pay For?</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    <!-- Reusing the main project script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=figma">Figma and themes</a></p>
+    <h1>How a Shopify Store Is Built: A Plain Guide for Owners</h1>
+    <p class="lead">A good Shopify store is a theme your team can edit, content stored in the right place, few apps and a fast phone experience. This guide explains each part, and what to ask for when you hire someone to build it.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+        <li><a href="#parts">The parts of a store</a></li>
+        <li><a href="#theme">The theme</a></li>
+        <li><a href="#content">Content that is stored once</a></li>
+        <li><a href="#apps">Apps, and when not to use one</a></li>
+        <li><a href="#checkout">Checkout and custom rules</a></li>
+        <li><a href="#speed">Speed on a phone</a></li>
+        <li><a href="#search">Search basics</a></li>
+        <li><a href="#automation">Less admin work</a></li>
+        <li><a href="#process">How the work should run</a></li>
+        <li><a href="#questions">Common questions</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Have a finished design?</strong> I build Figma designs as Shopify themes your team can edit.</p><a class="text-link" href="/figma-to-shopify">Figma to Shopify <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+<h2 id="parts">The parts of a store</h2>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Who changes it after launch</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td data-label="What it does">Controls how every page looks and works</td><td data-label="Who changes it after launch">Your team in the theme editor, a developer for new features</td></tr>
+<tr><td>Products and content</td><td data-label="What it does">Holds products, collections, pages and structured details</td><td data-label="Who changes it after launch">Your team</td></tr>
+<tr><td>Apps</td><td data-label="What it does">Add features Shopify does not include</td><td data-label="Who changes it after launch">Your team, with care</td></tr>
+<tr><td>Checkout</td><td data-label="What it does">Takes the payment</td><td data-label="Who changes it after launch">Shopify, within the limits of your plan</td></tr>
+<tr><td>Automations</td><td data-label="What it does">Handle repeated admin tasks</td><td data-label="Who changes it after launch">Your team</td></tr>
+</tbody>
+</table></div>
+<p>Most problems come from putting something in the wrong part. Typical examples are product facts typed into the theme, or an app installed for something the theme could do.</p>
+<h2 id="theme">The theme</h2>
+<p>A Shopify theme is made of <strong>templates</strong> and <strong>sections</strong>. A template is a type of page, such as a product page. A section is one block on that page, such as a banner or a list of questions.</p>
+<p>In a modern theme, the templates are <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates">JSON files</a>. Your team can add, remove and reorder sections in the theme editor without touching code.</p>
+<p>Ask your developer for:</p>
+<ul>
+  <li>Sections that work on any page, not just the one they were designed for.</li>
+  <li>Settings for the things you will really change, such as text, images and links.</li>
+  <li>Sensible names in the editor, so a new team member can find their way around.</li>
+  <li>Styles that come from shared colour and type settings.</li>
+  <li>A theme that still looks right when a title is twice as long as in the design.</li>
+</ul>
+<p>That last point is where designs and real stores drift apart. A Figma file shows one perfect product. The theme has to cope with all of them. The <a href="/blog/figma-to-shopify-guide">Figma to Shopify guide</a> shows how to prepare a design for that.</p>
+<p>You also have a choice of starting point. Some projects start from Shopify's own Dawn or Horizon theme, and others use a paid theme. The <a href="/blog/shopify-horizon-vs-dawn-2027">Horizon and Dawn comparison</a> may help.</p>
+<h2 id="content">Content that is stored once</h2>
+<p>Shopify has two tools for information that does not fit in the standard product fields.</p>
+<ul>
+  <li><strong>Metafields</strong> add one extra detail to a product, such as washing instructions or an ingredient list.</li>
+  <li><strong><a href="https://help.shopify.com/en/manual/custom-data/metaobjects">Metaobjects</a></strong> group several details into something you can reuse, such as a designer profile, a question and answer, or a size guide.</li>
+</ul>
+<p>Say one ingredient appears on 40 products. With a metaobject, you write its description once and link it to each product. When the wording changes, you edit it in one place.</p>
+<p>I used both on Aarshaveda, a custom theme built from Figma and started from Dawn. The <a href="/aarshaveda-figma-to-shopify">Aarshaveda project page</a> shows the four page designs.</p>
+<h2 id="apps">Apps, and when not to use one</h2>
+<p>Apps are the right answer for things that need constant upkeep, such as reviews, subscriptions or email. They are a poor answer for a tabbed section or an announcement bar, which the theme can handle.</p>
+<p>Before you install one, ask:</p>
+<ol>
+  <li>Can Shopify or the theme already do this?</li>
+  <li>What does it cost each month, now and when orders grow?</li>
+  <li>Does it load code on every page, or only where it is used?</li>
+  <li>What is left behind when it is removed?</li>
+</ol>
+<p>If you already have a long list, the <a href="/blog/shopify-app-conflicts-guide">app audit guide</a> explains how to trim it safely.</p>
+<h2 id="checkout">Checkout and custom rules</h2>
+<p>Shopify runs the checkout, which keeps it secure and reliable. In return, what you can change is limited and depends on your plan. The <a href="/blog/shopify-checkout-extensibility-guide">checkout guide</a> sets out what each plan allows.</p>
+<p>Custom rules, such as an unusual discount or hiding a payment method, now run through <strong>Shopify Functions</strong>. The older Shopify Scripts <a href="https://shopify.dev/docs/apps/build/functions/migrating-from-shopify-scripts">stopped working on 30 June 2026</a>. Stores on any plan can use App Store apps that contain Functions, but <a href="https://shopify.dev/docs/apps/build/functions">only Plus stores</a> can use a custom app with its own.</p>
+<h2 id="speed">Speed on a phone</h2>
+<p>Google publishes three measures of page experience, called <a href="https://web.dev/articles/vitals">Core Web Vitals</a>.</p>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Measure</th><th scope="col">What it means</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td>LCP</td><td data-label="What it means">How soon the main content appears</td><td data-label="Target">2.5 seconds or less</td></tr>
+<tr><td>INP</td><td data-label="What it means">How quickly the page responds to a tap</td><td data-label="Target">200 milliseconds or less</td></tr>
+<tr><td>CLS</td><td data-label="What it means">How much the page jumps while loading</td><td data-label="Target">0.1 or less</td></tr>
+</tbody>
+</table></div>
+<p>Good habits in the theme make the biggest difference you can control:</p>
+<ul>
+  <li>Images are requested at the size they are shown, using Shopify's own image tools.</li>
+  <li>The first large image loads straight away, and images further down wait.</li>
+  <li>Scripts load only on pages that use them.</li>
+  <li>Simple effects use CSS, not a large library.</li>
+  <li>Videos and chat boxes load when someone wants them.</li>
+</ul>
+<p>Ask to see test results for a product page as well as the homepage. <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance">Shopify's performance advice</a> is a useful reference if you want to check the details.</p>
+<h2 id="search">Search basics</h2>
+<p>Shopify looks after the sitemap, secure addresses and many canonical tags for you. Your theme and your team are responsible for the rest:</p>
+<ul>
+  <li>One clear main heading on each page.</li>
+  <li>Useful titles and descriptions on your main collections and products.</li>
+  <li>Product links that point to the main product address.</li>
+  <li>Structured data that matches what is shown on the page.</li>
+  <li>Redirects whenever an address changes.</li>
+  <li>Collection pages with a little helpful text, not just a grid.</li>
+</ul>
+<p>The <a href="/blog/shopify-technical-seo-checklist-2026">technical SEO checklist</a> goes through these one by one.</p>
+<h2 id="automation">Less admin work</h2>
+<p><a href="https://help.shopify.com/en/manual/shopify-flow">Shopify Flow</a> is a free app for the Basic, Grow, Advanced and Plus plans. It follows a simple pattern: when this happens, check that, then do this.</p>
+<p>Three useful ones to start with:</p>
+<ul>
+  <li>Tell the team when stock of a product runs low.</li>
+  <li>Tag customers who spend over an amount you choose.</li>
+  <li>Alert someone when an order is marked as high risk, before it ships.</li>
+</ul>
+<p>Start with one, watch it for a week, and keep a list of what you have switched on.</p>
+<h2 id="process">How the work should run</h2>
+<p>A careful build follows roughly the same steps, whatever its size.</p>
+<ol>
+  <li><strong>Agree the scope.</strong> List the pages, sections, apps and content, and who supplies each.</li>
+  <li><strong>Set up the content.</strong> Define the metafields and metaobjects before building the pages that use them.</li>
+  <li><strong>Build on an unpublished theme.</strong> Your live store stays untouched.</li>
+  <li><strong>Keep a history.</strong> The theme code is stored in Git, so every change can be traced and undone.</li>
+  <li><strong>Review with real products.</strong> Include the longest title, the product with no reviews and the sold-out item.</li>
+  <li><strong>Test on phones, browsers and with a keyboard.</strong></li>
+  <li><strong>Hand over.</strong> You get a short guide to the theme editor, and everything is in your own account.</li>
+</ol>
+<p>The <a href="/blog/shopify-store-launch-checklist-2026">launch checklist</a> covers the final week. If you are still choosing a person, read <a href="/blog/how-to-hire-shopify-developer-guide">how to hire a Shopify developer</a>.</p>
+<h2 id="questions">Common questions</h2>
+<div class="faq">
+  <details><summary><h3>Do I need a headless store?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Probably not. A Liquid theme covers most designs and is simpler to look after. The <a href="/blog/shopify-headless-hydrogen-guide-2026">Hydrogen guide</a> lists the cases where headless makes sense.</p></details>
+  <details><summary><h3>Can one store sell to both shoppers and trade buyers?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes. Shopify's B2B features are on the Basic, Grow, Advanced and Plus plans, with limits. See the <a href="/blog/shopify-b2b-wholesale-guide-2025">wholesale guide</a>.</p></details>
+  <details><summary><h3>How much does a build cost?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>It depends on the number of unique sections, the content and the apps. The <a href="/figma-to-shopify-estimator">estimator</a> gives you a starting point for your own design.</p></details>
+</div>
+<div class="article-end"><h2>Ready to build your design?</h2><p>Send the Figma link, or your current store address, with a sentence about what you need. I will reply with questions and a clear next step.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-metaobjects-complete-guide-2026"><span><strong>Shopify metaobjects: when to use them, with Liquid code</strong><span>Figma and themes, 7 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/figma-to-shopify-guide"><span><strong>How to convert Figma to Shopify, step by step</strong><span>Figma and themes, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-theme-vs-custom-development"><span><strong>Shopify theme vs custom theme: which should you pay for?</strong><span>Hiring and costs, 8 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/aarshaveda-figma-to-shopify"><span class="frame"><img class="shot" src="/work/aarshaveda-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Aarshaveda: four page designs, one custom theme</strong><span>A Figma design built as a Shopify theme, with pages the team can edit.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

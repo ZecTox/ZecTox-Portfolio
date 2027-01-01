@@ -1,517 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify Theme vs Custom Theme: Which Should You Pay For?</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
-    <meta name="keywords"
-        content="shopify theme vs custom, custom shopify development, shopify theme limitations, hire shopify developer, custom shopify theme cost, shopify development cost, shopify theme or custom">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify Theme vs Custom Theme: Which Should You Pay For?">
-                                    <meta property="og:description" content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp">
-                            <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify Theme vs Custom Theme: Which Should You Pay For?",
-      "image": "https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp",
-      "datePublished": "2026-01-02",
-      "dateModified": "2027-01-01",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development",
-      "wordCount": 2158,
-      "description": "Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave."
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify theme vs custom theme: which should you pay for?</title>
+<meta name="description" content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify theme vs custom theme: which should you pay for?">
+<meta property="og:description" content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify theme vs custom theme: which should you pay for?">
+<meta name="twitter:description" content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp">
+<meta property="article:published_time" content="2026-01-02">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify theme vs custom theme: which should you pay for?",
+  "image": "https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp",
+  "datePublished": "2026-01-02",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development",
+  "wordCount": 1965,
+  "description": "Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://zectox.is-a.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://zectox.is-a.dev/blog"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Shopify Theme vs Custom Development",
-          "item": "https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify theme vs custom theme: which should you pay for?",
+      "item": "https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development"
     }
-    </script>
-
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-theme-vs-custom-development">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify Theme vs Custom Theme: Which Should You Pay For?">
-                                <meta name="twitter:description" content="Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/theme_vs_custom_banner.webp">
-                                <meta property="article:published_time" content="2026-01-02">
-                                <meta property="article:modified_time" content="2027-01-01">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-
-    <link rel="preload" as="image" href="/blog/images/theme_vs_custom_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/theme_vs_custom_banner.webp" alt="Shopify Theme vs Custom Development" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <span class="post-tag">Buyer's guide</span>
-                        <h1>Shopify Theme vs Custom Theme: Which Should You Pay For?</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: January 1, 2027</span> • <span>8 min read</span>
-                        </div>
-                    </div>
-
-                    <div class="post-prose">
-                        <p class="lead">Most new stores should start with a free theme, or a paid one at around $400, and spend nothing on a developer. Pay for custom work when you can name the exact thing your theme cannot do, and start with one or two custom sections before you consider a full custom theme.</p>
-                        <p>I build custom Shopify themes, so I have a reason to recommend them. That is why this guide also says when you should not hire me or anyone else.</p>
-
-                        <nav class="post-toc" aria-label="Table of contents">
-                        <h2>In this article</h2>
-                        <ol>
-                        <li><a href="#compare">The five options compared</a></li>
-                        <li><a href="#free">Free theme</a></li>
-                        <li><a href="#paid">Paid theme</a></li>
-                        <li><a href="#builder">Page builder app</a></li>
-                        <li><a href="#sections">Custom sections on your existing theme</a></li>
-                        <li><a href="#custom">Full custom theme</a></li>
-                        <li><a href="#three-years">What each option costs over three years</a></li>
-                        <li><a href="#need">When does a Shopify store need a custom theme?</a></li>
-                        <li><a href="#no-developer">When you should not hire a developer</a></li>
-                        <li><a href="#quote">What to ask before you pay for custom work</a></li>
-                        <li><a href="#faq">Common questions</a></li>
-                        </ol>
-                        </nav>
-
-                        <h2 id="compare">The five options compared</h2>
-                        <p>A theme is the set of files that controls how your store looks. A section is one horizontal band of a page, such as a banner or a row of products. Theme and app prices were checked on January 1, 2027.</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Option</th><th>Upfront cost</th><th>Ongoing fee</th><th>Best for</th><th>If you leave</th></tr></thead>
-                        <tbody>
-                        <tr><td><strong>Free theme</strong></td><td>$0</td><td>None</td><td>New stores and simple ranges</td><td>Nothing to lose but your layout settings</td></tr>
-                        <tr><td><strong>Paid theme</strong></td><td>Often $280 to $500</td><td>None</td><td>Stores that want more layouts ready-made</td><td>The licence stays with that one store</td></tr>
-                        <tr><td><strong>Page builder app</strong></td><td>$0</td><td>About $24 to $99 a month for common plans</td><td>Teams that publish landing pages often</td><td>Pages may break, or stay live but locked</td></tr>
-                        <tr><td><strong>Custom sections</strong></td><td>$500 to $2,000 each, freelancer</td><td>None for the code</td><td>A good theme with one or two gaps</td><td>The code stays in your theme</td></tr>
-                        <tr><td><strong>Full custom theme</strong></td><td>$5,000 to $15,000 freelancer, $15,000 to $50,000 and up agency</td><td>None for the code, but budget for upkeep</td><td>A finished design that no theme comes close to</td><td>You keep the theme, if your contract says so</td></tr>
-                        </tbody></table></div>
-                        <p>The developer prices come from my guide to <a href="/blog/figma-to-shopify-cost">what Figma to Shopify work costs</a>, which lists the sources. They are published examples, not a market average. Your Shopify plan and any other apps are extra in every row.</p>
-
-                        <h2 id="free">Free theme</h2>
-                        <p><strong>Cost:</strong> nothing. The <a href="https://themes.shopify.com/themes" target="_blank" rel="noopener noreferrer">Shopify Theme Store</a> listed 24 free themes when I checked.</p>
-                        <p><strong>What you can edit:</strong> text, images, colours, fonts and the order of sections, all in Shopify's theme editor. You are limited to the sections and settings the theme comes with.</p>
-                        <p><strong>If you leave:</strong> your products, pages, customers and orders belong to the store, so they stay when you change theme. The layouts you arranged in the old theme do not move across. You set those up again.</p>
-                        <p><strong>The honest view:</strong> a free theme is not a beginner's compromise. Dawn, Shopify's free theme, had <a href="https://themes.shopify.com/themes/dawn" target="_blank" rel="noopener noreferrer">an update in November 2026</a>. Good photos and clear product descriptions will usually do more for a young store than a different theme. If you are choosing between Shopify's two best-known free themes, read <a href="/blog/shopify-horizon-vs-dawn-2027">Horizon vs Dawn</a>.</p>
-
-                        <h2 id="paid">Paid theme</h2>
-                        <p><strong>Cost:</strong> most of the themes on the first page of the Theme Store were between $280 and $500. Prestige was <a href="https://themes.shopify.com/themes/prestige" target="_blank" rel="noopener noreferrer">$400</a> and Impulse was <a href="https://themes.shopify.com/themes/impulse" target="_blank" rel="noopener noreferrer">$500</a>. A few themes cost $100 to $220.</p>
-                        <p><strong>Ongoing fee:</strong> none. Shopify describes it as a <a href="https://themes.shopify.com/themes/dawn" target="_blank" rel="noopener noreferrer">one-time payment with a lifetime licence for your store</a>.</p>
-                        <p><strong>What you can edit:</strong> the same kinds of things as a free theme, usually with more sections and settings to choose from. That can save you an app or a small custom job.</p>
-                        <p><strong>If you leave:</strong> the licence covers <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/unlicensed-themes" target="_blank" rel="noopener noreferrer">only the store that bought it</a>. A second store needs a second licence.</p>
-                        <p><strong>The honest view:</strong> do not buy from the demo. Demos use professional photos and carefully chosen products. Press "Try theme" and load your own products, including the one with the longest name and the one with the most options. If it only looks right with the demo's photos, it is the wrong theme.</p>
-                        <p>Buy from the Theme Store if you can. Shopify provides <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes" target="_blank" rel="noopener noreferrer">theme updates only for themes installed from there</a>.</p>
-
-                        <h2 id="builder">Page builder app</h2>
-                        <p>A page builder is an app with its own drag-and-drop editor. It sits on top of your theme, so you still need one.</p>
-                        <p><strong>Cost:</strong> the App Store showed me prices in rupees. I converted them at the rate on the page, so expect small differences.</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>App</th><th>Free plan</th><th>First paid plan, per month</th><th>Next plan, per month</th></tr></thead>
-                        <tbody>
-                        <tr><td><a href="https://apps.shopify.com/pagefly" target="_blank" rel="noopener noreferrer">PageFly</a></td><td>1 published page or section</td><td>About $24, from 5 pages or sections</td><td>About $99, unlimited</td></tr>
-                        <tr><td><a href="https://apps.shopify.com/gempages" target="_blank" rel="noopener noreferrer">GemPages</a></td><td>1 published page</td><td>About $29, unlimited pages</td><td>About $59, more elements and sections</td></tr>
-                        <tr><td><a href="https://apps.shopify.com/shogun" target="_blank" rel="noopener noreferrer">Shogun</a></td><td>Drafts only</td><td>About $39, 25 pages</td><td>About $199, unlimited</td></tr>
-                        </tbody></table></div>
-                        <p><strong>What you can edit:</strong> almost any part of the layout, without code. The work happens in the app's editor, so your team has two places to learn and check.</p>
-                        <p><strong>If you leave:</strong> this is the weak point, so read the app's own answer before you build 30 pages in it.</p>
-                        <ul>
-                        <li>GemPages says uninstalling <a href="https://help.gempages.net/articles/what-happens-uninstall-gempages" target="_blank" rel="noopener noreferrer">can remove files and scripts and affect your live pages</a>. It suggests moving to its free plan instead, which keeps them live.</li>
-                        <li>A PageFly team member wrote in 2023 that published pages <a href="https://community.shopify.com/t/removed-default-product-template/277716" target="_blank" rel="noopener noreferrer">stay visible but can no longer be edited in the app</a>. Ask support whether that is still the case.</li>
-                        </ul>
-                        <p><strong>What about speed and SEO?</strong> A page builder does not ruin your Google ranking by itself. Google does use <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener noreferrer">Core Web Vitals</a>, its measures of loading, response and layout movement, in ranking. It also says it aims to show the most relevant content even when the page experience is poor. Any app can add code to a page, so test one builder page against a normal page on your own store. My <a href="/blog/shopify-speed-optimization-guide">speed guide</a> shows how.</p>
-                        <p><strong>The honest view:</strong> a builder makes sense if you launch campaign pages every month and have nobody to write code. It makes less sense as a permanent fee for a homepage that changes twice a year.</p>
-
-                        <h2 id="sections">Custom sections on your existing theme</h2>
-                        <p>This is the option many store owners miss. You keep your theme, and a developer adds only the parts it lacks.</p>
-                        <p><strong>Cost:</strong> $500 to $2,000 for one section from a freelancer. There is no monthly fee for the code.</p>
-                        <p><strong>What you can edit:</strong> whatever the developer makes editable. Sections are <a href="https://shopify.dev/docs/storefronts/themes/architecture/sections" target="_blank" rel="noopener noreferrer">designed to be customised by merchants in the theme editor</a>, but each setting has to be built. Ask for a list of them in the quote.</p>
-                        <p><strong>If you leave:</strong> the section stays in your theme when the developer moves on. If you change theme later, it has to be moved across and adjusted.</p>
-                        <p><strong>Theme updates:</strong> changes made in the theme editor carry over to an updated theme. Code edits carry over <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes" target="_blank" rel="noopener noreferrer">only if they do not conflict with the update</a>. Ask your developer to put new work in its own files and keep a note of any original file they change.</p>
-                        <p>Two examples from my own work:</p>
-                        <ul>
-                        <li><strong>The Varsity</strong>, a US restaurant, already had a store. I worked on two pages, the menu structure and a small star animation. The rest of the site did not need me.</li>
-                        <li><strong>Eating for Life Cookbook</strong> uses the Savor theme, with custom pages matched to a Figma design.</li>
-                        </ul>
-                        <p>If this sounds like your situation, my <a href="/shopify-theme-developer">theme development page</a> explains how I decide between a setting, an app and custom code.</p>
-
-                        <h2 id="custom">Full custom theme</h2>
-                        <p>Here the whole storefront is built to your design: home, collection, product, cart and content pages.</p>
-                        <p><strong>Cost:</strong> $5,000 to $15,000 from a freelancer, or $15,000 to $50,000 and up from an agency. Check whether design is included, because it often is not.</p>
-                        <p><strong>Ongoing fee:</strong> no licence fee. You do carry the upkeep, though. Theme Store updates will not arrive for a theme built only for you, so set money aside for fixes and new Shopify features.</p>
-                        <p><strong>What you can edit:</strong> as much or as little as you agree at the start. A well-planned custom theme is edited in the same Shopify editor as any other. A badly planned one needs a developer to change a headline.</p>
-                        <p><strong>If you leave:</strong> the theme is in your store, and another developer can take over. Get it in writing that you own the code.</p>
-                        <p><strong>The honest view:</strong> "custom" rarely needs to mean "from nothing". For Aarshaveda, an Indian brand, I built a custom theme on the foundation of Dawn and matched it to the client's Figma file. Starting from a proven base means parts such as cart and search do not have to be invented again.</p>
-                        <p>A custom theme is not faster or better at selling just because it is custom. That depends on how it is built, your photos, your apps and your offer. Be careful with anyone who promises a percentage.</p>
-
-                    <aside class="post-service">
-                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
-                    </aside>
-
-                        <h2 id="three-years">What each option costs over three years</h2>
-                        <p>A monthly fee looks small next to a developer's quote. Over 36 months the gap narrows. These sums use the prices above and leave out your own time.</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Choice</th><th>Sum</th><th>Three-year cost</th></tr></thead>
-                        <tbody>
-                        <tr><td>Free theme</td><td>$0</td><td>$0</td></tr>
-                        <tr><td>Paid theme</td><td>One payment of $400</td><td>$400</td></tr>
-                        <tr><td>Free theme and a $24 page builder plan</td><td>$24 × 36</td><td>$864</td></tr>
-                        <tr><td>Free theme and a $99 page builder plan</td><td>$99 × 36</td><td>$3,564</td></tr>
-                        <tr><td>Paid theme and two custom sections</td><td>$400 + $1,000 to $4,000</td><td>$1,400 to $4,400</td></tr>
-                        <tr><td>Full custom theme, freelancer</td><td>$5,000 to $15,000</td><td>$5,000 to $15,000, plus upkeep</td></tr>
-                        </tbody></table></div>
-                        <p>So a cheap builder plan can cost less than custom sections, even after three years. Custom sections win when you need only a few layouts, want to keep them for years and would rather not depend on a subscription.</p>
-
-                        <h2 id="need">When does a Shopify store need a custom theme?</h2>
-                        <p>There is no magic revenue figure. A full custom theme is worth pricing when most of these are true:</p>
-                        <ul>
-                        <li>You have a finished design, and no theme gets close to it.</li>
-                        <li>You have tried a good theme with your real products and can list what fails.</li>
-                        <li>The gaps are on most of your main pages, not one or two.</li>
-                        <li>Your products need an unusual layout, such as made-to-order options or detailed comparisons.</li>
-                        <li>The store already sells, so you know what customers ask for.</li>
-                        <li>You can pay for the build and still afford stock, photos and marketing.</li>
-                        </ul>
-                        <p>If only one or two are true, price custom sections first. You can still move to a full theme later.</p>
-
-                        <h2 id="no-developer">When you should not hire a developer</h2>
-                        <p>Keep your money if any of these describe you:</p>
-                        <ul>
-                        <li><strong>You have not made your first sales.</strong> Use a free theme and find out whether people want the product.</li>
-                        <li><strong>You want to change colours, fonts or the order of a page.</strong> The theme editor does this.</li>
-                        <li><strong>You have few visitors.</strong> A new theme does not bring traffic.</li>
-                        <li><strong>You cannot say what is wrong, only that the store feels dated.</strong> Try new photos and a simpler homepage first.</li>
-                        <li><strong>A $400 theme already has the feature.</strong> Buy the theme.</li>
-                        <li><strong>The build would use your whole budget.</strong> You will need money for what comes after launch.</li>
-                        </ul>
-
-                        <h2 id="quote">What to ask before you pay for custom work</h2>
-                        <ol>
-                        <li>Which sections and pages are included, by name?</li>
-                        <li>Which theme will you start from, and will you use a page builder?</li>
-                        <li>What will my team be able to edit without you?</li>
-                        <li>Will you work on a copy of my theme, so the live store is safe?</li>
-                        <li>Who pays for the theme licence and any apps?</li>
-                        <li>What happens when the theme needs an update?</li>
-                        <li>How long do you fix faults after launch, and do I own the code?</li>
-                        </ol>
-                        <p>A good developer will sometimes answer that you do not need them. For more questions, see my guide to <a href="/blog/how-to-hire-shopify-developer-guide">hiring a Shopify developer</a>.</p>
-
-                        <h2 id="faq">Common questions</h2>
-                        <h3>Can I start with a theme and go custom later?</h3>
-                        <p>Yes, and it is often the sensible order. Your products, customers and orders stay in Shopify. You will rebuild the layouts, but you will know much more about what you need.</p>
-                        <h3>Will changing theme hurt my Google ranking?</h3>
-                        <p>Changing theme does not change your product and page addresses, which removes the biggest risk. Check that headings, page text and product information are still there on the new theme before you publish it.</p>
-                        <h3>Can I replace page builder pages with custom sections?</h3>
-                        <p>Yes. Rebuild the pages on a copy of your theme, compare them with the originals, publish, and only then remove the app. Start with the pages that get the most visitors, and leave out any that nobody visits.</p>
-                    </div>
-
-                    <div class="post-cta">
-                        <h2>Not sure which one fits your store?</h2>
-                        <p>Book a free 30-minute call. We will look at your store together, and if a theme or a setting is enough, I will say so.</p>
-                        <a href="/#schedule" class="btn-primary">Book a Call</a>
-                    </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-menu-sparkle-animation" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>How to Add a Sparkle Animation to a Shopify Menu Link</strong>
-                            </a>
-                            <a href="/blog/shopify-technical-audit-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Comprehensive Shopify Technical Audit Checklist (2025 Edition)</strong>
-                            </a>
-                            <a href="/blog/shopify-ultimate-ecommerce-development-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Connective Tissue of E-commerce: The Ultimate Shopify Development Handbook 2026</strong>
-                            </a>
-                            <a href="/blog/figma-to-shopify-cost" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>What Does Figma to Shopify Cost? Real Prices and What Drives Them</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=hiring">Hiring and costs</a></p>
+    <h1>Shopify theme vs custom theme: which should you pay for?</h1>
+    <p class="lead">Most new stores should start with a free theme, or a paid one at around $400, and spend nothing on a developer. Pay for custom work when you can name the exact thing your theme cannot do, and start with one or two custom sections before you consider a full custom theme.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 8 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side" aria-label="Contents and services">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+          <li><a href="#compare">The five options compared</a></li>
+          <li><a href="#free">Free theme</a></li>
+          <li><a href="#paid">Paid theme</a></li>
+          <li><a href="#builder">Page builder app</a></li>
+          <li><a href="#sections">Custom sections on your existing theme</a></li>
+          <li><a href="#custom">Full custom theme</a></li>
+          <li><a href="#three-years">What each option costs over three years</a></li>
+          <li><a href="#need">When does a Shopify store need a custom theme?</a></li>
+          <li><a href="#no-developer">When you should not hire a developer</a></li>
+          <li><a href="#quote">What to ask before you pay for custom work</a></li>
+          <li><a href="#faq">Common questions</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Want a figure for your own design?</strong> Count the sections, answer a few questions and get a market price range.</p><a class="text-link" href="/figma-to-shopify-estimator">Estimate Your Project <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+      <p>I build custom Shopify themes, so I have a reason to recommend them. That is why this guide also says when you should not hire me or anyone else.</p>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+      <h2 id="compare">The five options compared</h2>
+      <p>A theme is the set of files that controls how your store looks. A section is one horizontal band of a page, such as a banner or a row of products. Theme and app prices were checked on January 1, 2027.</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Option</th><th scope="col">Upfront cost</th><th scope="col">Ongoing fee</th><th scope="col">Best for</th><th scope="col">If you leave</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Free theme</strong></td><td data-label="Upfront cost">$0</td><td data-label="Ongoing fee">None</td><td data-label="Best for">New stores and simple ranges</td><td data-label="If you leave">Nothing to lose but your layout settings</td></tr>
+      <tr><td><strong>Paid theme</strong></td><td data-label="Upfront cost">Often $280 to $500</td><td data-label="Ongoing fee">None</td><td data-label="Best for">Stores that want more layouts ready-made</td><td data-label="If you leave">The licence stays with that one store</td></tr>
+      <tr><td><strong>Page builder app</strong></td><td data-label="Upfront cost">$0</td><td data-label="Ongoing fee">About $24 to $99 a month for common plans</td><td data-label="Best for">Teams that publish landing pages often</td><td data-label="If you leave">Pages may break, or stay live but locked</td></tr>
+      <tr><td><strong>Custom sections</strong></td><td data-label="Upfront cost">$500 to $2,000 each, freelancer</td><td data-label="Ongoing fee">None for the code</td><td data-label="Best for">A good theme with one or two gaps</td><td data-label="If you leave">The code stays in your theme</td></tr>
+      <tr><td><strong>Full custom theme</strong></td><td data-label="Upfront cost">$5,000 to $15,000 freelancer, $15,000 to $50,000 and up agency</td><td data-label="Ongoing fee">None for the code, but budget for upkeep</td><td data-label="Best for">A finished design that no theme comes close to</td><td data-label="If you leave">You keep the theme, if your contract says so</td></tr>
+      </tbody></table></div>
+      <p>The developer prices come from my guide to <a href="/blog/figma-to-shopify-cost">what Figma to Shopify work costs</a>, which lists the sources. They are published examples, not a market average. Your Shopify plan and any other apps are extra in every row.</p>
 
+      <h2 id="free">Free theme</h2>
+      <p><strong>Cost:</strong> nothing. The <a href="https://themes.shopify.com/themes" target="_blank" rel="noopener noreferrer">Shopify Theme Store</a> listed 24 free themes when I checked.</p>
+      <p><strong>What you can edit:</strong> text, images, colours, fonts and the order of sections, all in Shopify's theme editor. You are limited to the sections and settings the theme comes with.</p>
+      <p><strong>If you leave:</strong> your products, pages, customers and orders belong to the store, so they stay when you change theme. The layouts you arranged in the old theme do not move across. You set those up again.</p>
+      <p><strong>The honest view:</strong> a free theme is not a beginner's compromise. Dawn, Shopify's free theme, had <a href="https://themes.shopify.com/themes/dawn" target="_blank" rel="noopener noreferrer">an update in November 2026</a>. Good photos and clear product descriptions will usually do more for a young store than a different theme. If you are choosing between Shopify's two best-known free themes, read <a href="/blog/shopify-horizon-vs-dawn-2027">Horizon vs Dawn</a>.</p>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+      <h2 id="paid">Paid theme</h2>
+      <p><strong>Cost:</strong> most of the themes on the first page of the Theme Store were between $280 and $500. Prestige was <a href="https://themes.shopify.com/themes/prestige" target="_blank" rel="noopener noreferrer">$400</a> and Impulse was <a href="https://themes.shopify.com/themes/impulse" target="_blank" rel="noopener noreferrer">$500</a>. A few themes cost $100 to $220.</p>
+      <p><strong>Ongoing fee:</strong> none. Shopify describes it as a <a href="https://themes.shopify.com/themes/dawn" target="_blank" rel="noopener noreferrer">one-time payment with a lifetime licence for your store</a>.</p>
+      <p><strong>What you can edit:</strong> the same kinds of things as a free theme, usually with more sections and settings to choose from. That can save you an app or a small custom job.</p>
+      <p><strong>If you leave:</strong> the licence covers <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/unlicensed-themes" target="_blank" rel="noopener noreferrer">only the store that bought it</a>. A second store needs a second licence.</p>
+      <p><strong>The honest view:</strong> do not buy from the demo. Demos use professional photos and carefully chosen products. Press "Try theme" and load your own products, including the one with the longest name and the one with the most options. If it only looks right with the demo's photos, it is the wrong theme.</p>
+      <p>Buy from the Theme Store if you can. Shopify provides <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes" target="_blank" rel="noopener noreferrer">theme updates only for themes installed from there</a>.</p>
+
+      <h2 id="builder">Page builder app</h2>
+      <p>A page builder is an app with its own drag-and-drop editor. It sits on top of your theme, so you still need one.</p>
+      <p><strong>Cost:</strong> the App Store showed me prices in rupees. I converted them at the rate on the page, so expect small differences.</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">App</th><th scope="col">Free plan</th><th scope="col">First paid plan, per month</th><th scope="col">Next plan, per month</th></tr></thead>
+      <tbody>
+      <tr><td><a href="https://apps.shopify.com/pagefly" target="_blank" rel="noopener noreferrer">PageFly</a></td><td data-label="Free plan">1 published page or section</td><td data-label="First paid plan, per month">About $24, from 5 pages or sections</td><td data-label="Next plan, per month">About $99, unlimited</td></tr>
+      <tr><td><a href="https://apps.shopify.com/gempages" target="_blank" rel="noopener noreferrer">GemPages</a></td><td data-label="Free plan">1 published page</td><td data-label="First paid plan, per month">About $29, unlimited pages</td><td data-label="Next plan, per month">About $59, more elements and sections</td></tr>
+      <tr><td><a href="https://apps.shopify.com/shogun" target="_blank" rel="noopener noreferrer">Shogun</a></td><td data-label="Free plan">Drafts only</td><td data-label="First paid plan, per month">About $39, 25 pages</td><td data-label="Next plan, per month">About $199, unlimited</td></tr>
+      </tbody></table></div>
+      <p><strong>What you can edit:</strong> almost any part of the layout, without code. The work happens in the app's editor, so your team has two places to learn and check.</p>
+      <p><strong>If you leave:</strong> this is the weak point, so read the app's own answer before you build 30 pages in it.</p>
+      <ul>
+      <li>GemPages says uninstalling <a href="https://help.gempages.net/articles/what-happens-uninstall-gempages" target="_blank" rel="noopener noreferrer">can remove files and scripts and affect your live pages</a>. It suggests moving to its free plan instead, which keeps them live.</li>
+      <li>A PageFly team member wrote in 2023 that published pages <a href="https://community.shopify.com/t/removed-default-product-template/277716" target="_blank" rel="noopener noreferrer">stay visible but can no longer be edited in the app</a>. Ask support whether that is still the case.</li>
+      </ul>
+      <p><strong>What about speed and SEO?</strong> A page builder does not ruin your Google ranking by itself. Google does use <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener noreferrer">Core Web Vitals</a>, its measures of loading, response and layout movement, in ranking. It also says it aims to show the most relevant content even when the page experience is poor. Any app can add code to a page, so test one builder page against a normal page on your own store. My <a href="/blog/shopify-speed-optimization-guide">speed guide</a> shows how.</p>
+      <p><strong>The honest view:</strong> a builder makes sense if you launch campaign pages every month and have nobody to write code. It makes less sense as a permanent fee for a homepage that changes twice a year.</p>
+
+      <h2 id="sections">Custom sections on your existing theme</h2>
+      <p>This is the option many store owners miss. You keep your theme, and a developer adds only the parts it lacks.</p>
+      <p><strong>Cost:</strong> $500 to $2,000 for one section from a freelancer. There is no monthly fee for the code.</p>
+      <p><strong>What you can edit:</strong> whatever the developer makes editable. Sections are <a href="https://shopify.dev/docs/storefronts/themes/architecture/sections" target="_blank" rel="noopener noreferrer">designed to be customised by merchants in the theme editor</a>, but each setting has to be built. Ask for a list of them in the quote.</p>
+      <p><strong>If you leave:</strong> the section stays in your theme when the developer moves on. If you change theme later, it has to be moved across and adjusted.</p>
+      <p><strong>Theme updates:</strong> changes made in the theme editor carry over to an updated theme. Code edits carry over <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes" target="_blank" rel="noopener noreferrer">only if they do not conflict with the update</a>. Ask your developer to put new work in its own files and keep a note of any original file they change.</p>
+      <p>Two examples from my own work:</p>
+      <ul>
+      <li><strong>The Varsity</strong>, a US restaurant, already had a store. I worked on two pages, the menu structure and a small star animation. The rest of the site did not need me.</li>
+      <li><strong>Eating for Life Cookbook</strong> uses the Savor theme, with custom pages matched to a Figma design.</li>
+      </ul>
+      <p>If this sounds like your situation, my <a href="/shopify-theme-developer">theme development page</a> explains how I decide between a setting, an app and custom code.</p>
+
+      <h2 id="custom">Full custom theme</h2>
+      <p>Here the whole storefront is built to your design: home, collection, product, cart and content pages.</p>
+      <p><strong>Cost:</strong> $5,000 to $15,000 from a freelancer, or $15,000 to $50,000 and up from an agency. Check whether design is included, because it often is not.</p>
+      <p><strong>Ongoing fee:</strong> no licence fee. You do carry the upkeep, though. Theme Store updates will not arrive for a theme built only for you, so set money aside for fixes and new Shopify features.</p>
+      <p><strong>What you can edit:</strong> as much or as little as you agree at the start. A well-planned custom theme is edited in the same Shopify editor as any other. A badly planned one needs a developer to change a headline.</p>
+      <p><strong>If you leave:</strong> the theme is in your store, and another developer can take over. Get it in writing that you own the code.</p>
+      <p><strong>The honest view:</strong> "custom" rarely needs to mean "from nothing". For Aarshaveda, an Indian brand, I built a custom theme on the foundation of Dawn and matched it to the client's Figma file. Starting from a proven base means parts such as cart and search do not have to be invented again.</p>
+      <p>A custom theme is not faster or better at selling just because it is custom. That depends on how it is built, your photos, your apps and your offer. Be careful with anyone who promises a percentage.</p>
+
+      <h2 id="three-years">What each option costs over three years</h2>
+      <p>A monthly fee looks small next to a developer's quote. Over 36 months the gap narrows. These sums use the prices above and leave out your own time.</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Choice</th><th scope="col">Sum</th><th scope="col">Three-year cost</th></tr></thead>
+      <tbody>
+      <tr><td>Free theme</td><td data-label="Sum">$0</td><td data-label="Three-year cost">$0</td></tr>
+      <tr><td>Paid theme</td><td data-label="Sum">One payment of $400</td><td data-label="Three-year cost">$400</td></tr>
+      <tr><td>Free theme and a $24 page builder plan</td><td data-label="Sum">$24 × 36</td><td data-label="Three-year cost">$864</td></tr>
+      <tr><td>Free theme and a $99 page builder plan</td><td data-label="Sum">$99 × 36</td><td data-label="Three-year cost">$3,564</td></tr>
+      <tr><td>Paid theme and two custom sections</td><td data-label="Sum">$400 + $1,000 to $4,000</td><td data-label="Three-year cost">$1,400 to $4,400</td></tr>
+      <tr><td>Full custom theme, freelancer</td><td data-label="Sum">$5,000 to $15,000</td><td data-label="Three-year cost">$5,000 to $15,000, plus upkeep</td></tr>
+      </tbody></table></div>
+      <p>So a cheap builder plan can cost less than custom sections, even after three years. Custom sections win when you need only a few layouts, want to keep them for years and would rather not depend on a subscription.</p>
+
+      <h2 id="need">When does a Shopify store need a custom theme?</h2>
+      <p>There is no magic revenue figure. A full custom theme is worth pricing when most of these are true:</p>
+      <ul>
+      <li>You have a finished design, and no theme gets close to it.</li>
+      <li>You have tried a good theme with your real products and can list what fails.</li>
+      <li>The gaps are on most of your main pages, not one or two.</li>
+      <li>Your products need an unusual layout, such as made-to-order options or detailed comparisons.</li>
+      <li>The store already sells, so you know what customers ask for.</li>
+      <li>You can pay for the build and still afford stock, photos and marketing.</li>
+      </ul>
+      <p>If only one or two are true, price custom sections first. You can still move to a full theme later.</p>
+
+      <h2 id="no-developer">When you should not hire a developer</h2>
+      <p>Keep your money if any of these describe you:</p>
+      <ul>
+      <li><strong>You have not made your first sales.</strong> Use a free theme and find out whether people want the product.</li>
+      <li><strong>You want to change colours, fonts or the order of a page.</strong> The theme editor does this.</li>
+      <li><strong>You have few visitors.</strong> A new theme does not bring traffic.</li>
+      <li><strong>You cannot say what is wrong, only that the store feels dated.</strong> Try new photos and a simpler homepage first.</li>
+      <li><strong>A $400 theme already has the feature.</strong> Buy the theme.</li>
+      <li><strong>The build would use your whole budget.</strong> You will need money for what comes after launch.</li>
+      </ul>
+
+      <h2 id="quote">What to ask before you pay for custom work</h2>
+      <ol>
+      <li>Which sections and pages are included, by name?</li>
+      <li>Which theme will you start from, and will you use a page builder?</li>
+      <li>What will my team be able to edit without you?</li>
+      <li>Will you work on a copy of my theme, so the live store is safe?</li>
+      <li>Who pays for the theme licence and any apps?</li>
+      <li>What happens when the theme needs an update?</li>
+      <li>How long do you fix faults after launch, and do I own the code?</li>
+      </ol>
+      <p>A good developer will sometimes answer that you do not need them. For more questions, see my guide to <a href="/blog/how-to-hire-shopify-developer-guide">hiring a Shopify developer</a>.</p>
+
+      <h2 id="faq">Common questions</h2>
+      <div class="faq">
+      <details><summary><h3>Can I start with a theme and go custom later?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes, and it is often the sensible order. Your products, customers and orders stay in Shopify. You will rebuild the layouts, but you will know much more about what you need.</p></details>
+      <details><summary><h3>Will changing theme hurt my Google ranking?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Changing theme does not change your product and page addresses, which removes the biggest risk. Check that headings, page text and product information are still there on the new theme before you publish it.</p></details>
+      <details><summary><h3>Can I replace page builder pages with custom sections?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes. Rebuild the pages on a copy of your theme, compare them with the originals, publish, and only then remove the app. Start with the pages that get the most visitors, and leave out any that nobody visits.</p></details>
+      </div>
+
+      <div class="article-end"><h2>Find out which one fits your store</h2><p>Book a free 30-minute call. We will look at your store together, and if a theme or a setting is enough, I will say so.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/figma-to-shopify-cost"><span><strong>Figma to Shopify cost: real prices and what drives them</strong><span>Hiring and costs, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/how-to-hire-shopify-developer-guide"><span><strong>How to hire a Shopify developer: questions, rates, red flags</strong><span>Hiring and costs, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-menu-sparkle-animation"><span><strong>Add a sparkle animation to a Shopify menu link (no app)</strong><span>Figma and themes, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/eating-for-life-figma-to-shopify"><span class="frame"><img class="shot" src="/work/eatingforlife-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Eating for Life Cookbook: pages matched to Figma</strong><span>Custom pages built on the Savor theme from a finished design.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

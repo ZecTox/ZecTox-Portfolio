@@ -1,544 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>WooCommerce to Shopify Migration: The SEO-Safe Guide</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Move from WooCommerce to Shopify without losing search traffic. The full SEO checklist, data transfer steps, and why brands are replatforming to Plus.">
-    <meta name="keywords"
-        content="WooCommerce to Shopify migration, hire Shopify migration expert, Shopify Plus migration service, replatforming to Shopify, SEO migration checklist, move store to Shopify">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide">
-                                    <meta property="og:title" content="WooCommerce to Shopify Migration: The SEO-Safe Guide">
-                                    <meta property="og:description" content="Move from WooCommerce to Shopify without losing search traffic. The full SEO checklist, data transfer steps, and why brands are replatforming to Plus.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/woocommerce_to_shopify_migration_banner.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:url" content="https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "The Ultimate Guide to Migrating from WooCommerce to Shopify",
-      "image": "/blog/images/woocommerce_to_shopify_migration_banner.webp",
-      "datePublished": "2025-11-15",
-      "dateModified": "2026-04-10",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1215,
-      "description": "Move from WooCommerce to Shopify without losing search traffic. The full SEO checklist, data transfer steps, and why brands are replatforming to Plus.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>WooCommerce to Shopify migration: steps, data and URLs</title>
+<meta name="description" content="How to move from WooCommerce to Shopify: which data transfers, how addresses change, what happens to your blog and subscriptions, and how to launch safely.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WooCommerce to Shopify migration: steps, data and URLs">
+<meta property="og:description" content="How to move from WooCommerce to Shopify: which data transfers, how addresses change, what happens to your blog and subscriptions, and how to launch safely.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/woocommerce_to_shopify_migration_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WooCommerce to Shopify migration: steps, data and URLs">
+<meta name="twitter:description" content="How to move from WooCommerce to Shopify: which data transfers, how addresses change, what happens to your blog and subscriptions, and how to launch safely.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/woocommerce_to_shopify_migration_banner.webp">
+<meta property="article:published_time" content="2025-11-15">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WooCommerce to Shopify migration: steps, data and URLs",
+  "image": "/blog/images/woocommerce_to_shopify_migration_banner.webp",
+  "datePublished": "2025-11-15",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 1257,
+  "description": "How to move from WooCommerce to Shopify: which data transfers, how addresses change, what happens to your blog and subscriptions, and how to launch safely.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Migration Guide",
-        "item": "https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "WooCommerce to Shopify migration: steps, data and URLs",
+      "item": "https://zectox.is-a.dev/blog/woocommerce-to-shopify-migration-guide"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="WooCommerce to Shopify Migration: The SEO-Safe Guide">
-                                <meta name="twitter:description" content="Move from WooCommerce to Shopify without losing search traffic. The full SEO checklist, data transfer steps, and why brands are replatforming to Plus.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/woocommerce_to_shopify_migration_banner.webp">
-                                <meta property="article:published_time" content="2025-11-15">
-                                <meta property="article:modified_time" content="2026-04-10">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <!-- Placeholder Banner -->
-                        <img class="img-fluid" src="/blog/images/woocommerce_to_shopify_migration_banner.webp"
-                            alt="WooCommerce to Shopify Migration Expert Services" width="1200" height="630" decoding="async" fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>The Ultimate Guide to Migrating from WooCommerce to Shopify</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>10 min read</span> • <span>Updated Nov 2025</span>
-                        </div>
-                    </div>
-
-                    <p>Is your WooCommerce store struggling to keep up with your growth? You're not alone. While
-                        WordPress is fantastic for content, many high-volume brands find themselves bogged down by
-                        plugin conflicts, security vulnerabilities, and constant maintenance headaches.
-                        <strong>Migrating to Shopify</strong> is the strategic move for brands ready to scale without
-                        the technical debt.
-                    </p>
-
-                    <p>Moving a store means moving its products, customers, orders and web addresses, and checking each one. This guide covers the order to do it in and what usually goes wrong.</p>
-
-                    <h2>Why Enterprise Brands are Replatforming to Shopify Plus</h2>
-                    <p>Before we dive into the "how," let's look at why industry leaders are leaving WooCommerce for
-                        Shopify Plus:</p>
-                    <ul>
-                        <li><strong>Scalability:</strong> Shopify handles massive traffic spikes (like Black Friday)
-                            without crashing. No more server upgrades or caching plugin nightmares.</li>
-                        <li><strong>Total Cost of Ownership (TCO):</strong> While Shopify has a monthly fee, you save
-                            thousands on hosting, security patches, and developer maintenance hours.</li>
-                        <li><strong>Security & Compliance:</strong> Shopify is Level 1 PCI DSS compliant by default. You
-                            don't need to worry about credit card security or hacking vulnerabilities common in
-                            open-source platforms.</li>
-                        <li><strong>Automation:</strong> With tools like <em>Shopify Flow</em>, you can automate
-                            high-value tasks like fraud detection, inventory management, and customer segmentation.</li>
-                    </ul>
-
-                    <h2>The 5-Phase Migration Strategy</h2>
-                    <p>A successful migration isn't just moving data; it's about upgrading your entire business
-                        infrastructure.</p>
-
-                    <h3>Phase 1: The Comprehensive Audit & Backup</h3>
-                    <p>Never start a migration blindly. We begin by auditing your current WooCommerce store to identify:
-                    </p>
-                    <ul>
-                        <li>All product data (SKUs, variants, images, metafields).</li>
-                        <li>Customer data (order history, tags, accounts).</li>
-                        <li>SEO structure (URL patterns, meta titles, descriptions).</li>
-                        <li>Integrations (ERP, CRM, Email Marketing).</li>
-                    </ul>
-                    <p><strong>Expert Tip:</strong> We create a full backup of your WordPress database before touching a
-                        single line of code.</p>
-
-                    <h3>Phase 2: The SEO Preservation Plan (Crucial)</h3>
-                    <p>This is where most DIY migrations fail. WooCommerce URLs (e.g.,
-                        <code>/product-category/t-shirts/</code>) look different from Shopify URLs (e.g.,
-                        <code>/collections/t-shirts/</code>). If you don't map these correctly, Google will see 404
-                        errors, and your rankings will tank.
-                    </p>
-                    <p><strong>My Process:</strong></p>
-                    <ol>
-                        <li>Crawl your existing site to get a list of EVERY URL.</li>
-                        <li>Create a <strong>301 Redirect Map</strong> matching old URLs to new Shopify equivalents.
-                        </li>
-                        <li>Migrate all Meta Titles, Descriptions, and Alt Text exactly as they are.</li>
-                    </ol>
-
-                    <h3>Phase 3: Secure Data Migration</h3>
-                    <p>We use enterprise-grade tools to transfer your data securely. This includes:</p>
-                    <ul>
-                        <li><strong>Products:</strong> Titles, descriptions, prices, inventory, and images.</li>
-                        <li><strong>Customers:</strong> Names, emails, addresses, and phone numbers.</li>
-                        <li><strong>Orders:</strong> Historical order data so your customers can still see what they
-                            bought last year.</li>
-                        <li><strong>Reviews:</strong> Migrating social proof is essential for maintaining conversion
-                            rates.</li>
-                    </ul>
-
-                    <h3>Phase 4: Design & Theme Rebuilding</h3>
-                    <p>You can't just "copy-paste" a WordPress theme to Shopify. This is an opportunity to upgrade. We
-                        build a <strong>custom Shopify theme</strong> (or customize a premium one) that reflects your
-                        brand identity but leverages Shopify's superior speed and checkout experience.</p>
-
-                    <h3>Phase 5: Testing & Launch</h3>
-                    <p>Before flipping the switch, we conduct rigorous testing:</p>
-                    <ul>
-                        <li><strong>Transaction Testing:</strong> Placing real orders to ensure payment gateways work.
-                        </li>
-                        <li><strong>Mobile Responsiveness:</strong> Ensuring the site looks perfect on all devices.</li>
-                        <li><strong>Speed Optimization:</strong> achieving 90+ scores on Google PageSpeed Insights.</li>
-                    </ul>
-
-                    <h2>Why Hire a Shopify Migration Expert?</h2>
-                    <p>Technically, you <em>could</em> try to migrate yourself using an app. But automated apps often
-                        fail to transfer complex data like variant images or customer passwords. They definitely won't
-                        handle your 301 redirects or SEO strategy.</p>
-                    <p>When you hire a specialist, you're paying for <strong>risk mitigation</strong>. You're ensuring
-                        that your revenue stream continues uninterrupted and your search rankings stay intact.</p>
-
-                    <h2>Ready to Replatform?</h2>
-                    <p>Don't let technical limitations hold your brand back. If you're ready to move to a platform that
-                        scales with you, let's talk.</p>
-
-                    <div class="article-end-cta"
-                       >
-                        <h3>Plan Your Migration Today</h3>
-                        <p style="margin-bottom: 24px;">Get a free consultation and a custom migration roadmap for your
-                            store.</p>
-                        <a href="/#contact" class="btn-primary">Book Your Migration Audit</a>
-                    </div>
-                    <h2>Step-by-Step Migration Process</h2>
-                    <p>Here's the exact process I follow when migrating WooCommerce stores to Shopify:</p>
-
-                    <h3>Phase 1: Pre-Migration Audit (Week 1)</h3>
-                    <ol>
-                        <li>Export complete product catalog from WooCommerce (including variants, images, SEO metadata)</li>
-                        <li>Document all custom functionality (plugins, child theme modifications, custom post types)</li>
-                        <li>Create a comprehensive URL mapping spreadsheet for 301 redirects</li>
-                        <li>Identify WooCommerce plugins that need Shopify app equivalents</li>
-                        <li>Audit current SEO performance (rankings, traffic, indexed pages) as a baseline</li>
-                    </ol>
-
-                    <h3>Phase 2: Data Migration (Week 2)</h3>
-                    <ul>
-                        <li><strong>Products:</strong> WooCommerce uses "attributes" and "variations." Shopify uses "options" and "variants." The mapping isn't always 1:1, especially for products with more than 3 option types (Shopify's limit).</li>
-                        <li><strong>Customers:</strong> Customer data migrates well, but passwords cannot be transferred. All customers will need to reset their passwords on first login to the new store.</li>
-                        <li><strong>Orders:</strong> Historical orders can be imported for record-keeping, but they won't trigger Shopify automation workflows.</li>
-                        <li><strong>Blog posts:</strong> WordPress blog content needs to be reformatted for Shopify's blog engine, which is more limited but sufficient for SEO purposes.</li>
-                    </ul>
-
-                    <h3>Phase 3: Theme & Design (Week 2-3)</h3>
-                    <p>WooCommerce runs on WordPress themes, which don't translate to Shopify Liquid templates. You have two options:</p>
-                    <ul>
-                        <li><strong>Use a pre-made Shopify theme</strong> that matches your current design aesthetic (fastest, cheapest)</li>
-                        <li><strong>Build a custom Shopify theme</strong> that replicates your WordPress design pixel-for-pixel (best for established brands). See my guide on <a class="text-brand-strong" href="/blog/shopify-theme-vs-custom-development">custom theme benefits</a>.</li>
-                    </ul>
-
-                    <h3>Phase 4: SEO Redirect Implementation (Week 3)</h3>
-                    <p>This is the most critical phase. WooCommerce and Shopify use different URL structures:</p>
-                    <div class="scroll-x">
-                        <table class="data-table">
-                            <thead>
-                                <tr class="badge-brand">
-                                    <th class="cell cell-left">Page Type</th>
-                                    <th class="cell cell-left">WooCommerce URL</th>
-                                    <th class="cell cell-left">Shopify URL</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="cell">Product</td>
-                                    <td class="cell">/product/blue-widget/</td>
-                                    <td class="cell">/products/blue-widget</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Category</td>
-                                    <td class="cell">/product-category/shoes/</td>
-                                    <td class="cell">/collections/shoes</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Blog</td>
-                                    <td class="cell">/blog/post-title/</td>
-                                    <td class="cell">/blogs/news/post-title</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p>Every single old URL must 301 redirect to its new equivalent. Miss even one, and you lose ranking for that page.</p>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>How long does a WooCommerce to Shopify migration take?</h3>
-                    <p>Typical timeline is 3-6 weeks for a standard store (under 1,000 products). Complex stores with custom plugins, membership systems, or multi-language setups can take 8-12 weeks.</p>
-
-                    <h3>Will I lose my Google rankings?</h3>
-                    <p>With proper 301 redirects, you should maintain 90-95% of your rankings. There's usually a temporary 2-4 week dip while Google re-crawls and updates its index, then rankings recover and often improve (because Shopify is faster than most WooCommerce setups).</p>
-
-                    <h3>Can I migrate my WordPress blog to Shopify?</h3>
-                    <p>Yes, but with limitations. Shopify's blog engine doesn't support categories, tags, or custom post types like WordPress does. For SEO-heavy blogs, some merchants keep WordPress running on a subdomain (blog.brand.com) while running the store on Shopify.</p>
-
-                    <h3>What about my WooCommerce subscriptions?</h3>
-                    <p>WooCommerce Subscriptions data can be migrated to Shopify subscription apps like ReCharge, Bold Subscriptions, or Skio. The subscription billing history and schedule can be preserved, but customers may need to re-authorize payment methods.</p>
-
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce to Shopify Migration Guide</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-plus-migration-guide">Shopify Plus Migration: ROI Calculator & Technical Checklist</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-seo-checklist-2026">The Complete Shopify Technical SEO Checklist for 2026</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-plus-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Plus Migration: The ROI Calculator & Technical Checklist</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-bigcommerce-vs-wix-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs BigCommerce vs Wix: Which Platform Fits Your Growth Stage?</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-magento-ops-reality-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs Magento (Adobe Commerce): The "Ops Reality" Comparison</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-woocommerce-tco-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs WooCommerce: The Real Total Cost of Ownership for 2026</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+<header class="wrap article-head">
+  <p class="article-topic"><a href="/blog?topic=migration">Migration</a></p>
+  <h1>WooCommerce to Shopify migration: steps, data and URLs</h1>
+  <p class="lead">You can move products, customers, orders, reviews and blog posts. You cannot move your WordPress theme, plugins or customer passwords. Plan the redirects early, because almost every address changes.</p>
+  <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+</header>
+<div class="wrap article-grid">
+<aside class="article-side">
+  <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+    <li><a href="#decide">Decide whether to move</a></li>
+    <li><a href="#what-moves">What moves and what does not</a></li>
+    <li><a href="#audit">Step 1: Audit the store</a></li>
+    <li><a href="#import">Step 2: Import a sample, then the rest</a></li>
+    <li><a href="#design">Step 3: Rebuild the design</a></li>
+    <li><a href="#seo">Step 4: Map the addresses</a></li>
+    <li><a href="#blog">What to do with the blog</a></li>
+    <li><a href="#subscriptions">Subscriptions need a separate plan</a></li>
+    <li><a href="#launch">Step 5: Test and switch</a></li>
+    <li><a href="#questions">Common questions</a></li>
+  </ol></nav></details>
+  <div class="article-offer"><p><strong>I move stores to Shopify.</strong> Data, design and redirects, tested in private before the switch.</p><a class="text-link" href="/bigcommerce-to-shopify-migration">See the migration service <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+</aside>
+<div class="prose">
+<p>My own migrations have been from BigCommerce and Wix. The method is the same for WooCommerce, and the details that are specific to it here come from Shopify's <a href="https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-woocommerce">WooCommerce migration guide</a>.</p>
 
-    <!-- Reusing the main script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+<h2 id="decide">Decide whether to move</h2>
+<p>WooCommerce gives you full control of the code, the checkout and the hosting. The price of that control is upkeep: updates, backups, security and plugins that stop agreeing with each other. Shopify takes over that work and charges a monthly fee, and you accept its limits in return.</p>
+<p>Shopify is a good fit if you want to spend less time on maintenance and your store sells fairly standard products. WooCommerce may still be the better home if you depend on unusual checkout logic, or if the store is a small part of a large WordPress site.</p>
+<p>Compare the full yearly cost before you choose, including hosting, paid plugins, developer time and payment fees. My <a href="/blog/shopify-vs-woocommerce-tco-2026">WooCommerce cost comparison</a> shows how.</p>
 
+<h2 id="what-moves">What moves and what does not</h2>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Your data</th><th scope="col">Does it move?</th><th scope="col">What to watch</th></tr></thead>
+  <tbody>
+    <tr><td>Products and variations</td><td data-label="Does it move?">Yes, by CSV file or app</td><td data-label="What to watch">No more than three options per product</td></tr>
+    <tr><td>Product categories</td><td data-label="Does it move?">As tags, which you turn into collections</td><td data-label="What to watch">Nested categories need new menus</td></tr>
+    <tr><td>Customers</td><td data-label="Does it move?">Yes, by CSV file or app</td><td data-label="What to watch">The standard customer report leaves out street addresses</td></tr>
+    <tr><td>Customer passwords</td><td data-label="Does it move?">No</td><td data-label="What to watch">Customers sign in with an emailed code</td></tr>
+    <tr><td>Order history</td><td data-label="Does it move?">Yes, with an app</td><td data-label="What to watch">Import it after products and customers</td></tr>
+    <tr><td>Reviews</td><td data-label="Does it move?">Yes, with an app</td><td data-label="What to watch">They are not in the product export</td></tr>
+    <tr><td>Coupons</td><td data-label="Does it move?">Recreated by hand or with an app</td><td data-label="What to watch">Check limits and end dates</td></tr>
+    <tr><td>Blog posts and pages</td><td data-label="Does it move?">Recreated or moved with an app</td><td data-label="What to watch">Shortcodes and page builder layouts do not carry over</td></tr>
+    <tr><td>Theme and plugins</td><td data-label="Does it move?">No</td><td data-label="What to watch">Rebuilt or replaced</td></tr>
+  </tbody>
+</table></div>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+<h2 id="audit">Step 1: Audit the store</h2>
+<p>Take a full backup of the WordPress files and database first, and check that it opens. Then write down what you have.</p>
+<ol>
+  <li><strong>Plugins.</strong> Go through the active list and note what each one does for a customer or for your team. Some jobs are built into Shopify. Others need an app or a small piece of theme code.</li>
+  <li><strong>Products.</strong> Find any with more than <a href="https://help.shopify.com/en/manual/products/variants/add-variants">three options</a>, such as size, colour, material and finish. Shopify allows three options and 2,048 variants per product.</li>
+  <li><strong>Custom fields.</strong> Extra product data, often added with a plugin, usually becomes Shopify metafields.</li>
+  <li><strong>Addresses.</strong> Crawl the site and export every page. Mark the pages with search traffic.</li>
+  <li><strong>A baseline.</strong> Save your current search clicks, top pages and conversion rate so you can compare later.</li>
+</ol>
+
+<h2 id="import">Step 2: Import a sample, then the rest</h2>
+<p>Start with about twenty products, chosen because they are awkward. Check prices, sale prices, weights, stock and the picture shown for each variant.</p>
+<p>Then import in this order: products, customers, orders. Shopify has a free Store Migration app that reads WooCommerce exports for products and customers. Order history, reviews and blog posts need other apps, and Shopify's guide names several.</p>
+<aside class="note"><p><strong>Check customer addresses.</strong> The customer report in WooCommerce does not include street addresses. Shopify's guide suggests an export plugin that does. Look at a few exported rows before you import thousands.</p></aside>
+<p>Decide how much history you need. Two years of orders may cover returns and support, with the rest kept as a file. Check your own tax and record-keeping rules before you leave anything behind.</p>
+
+<h2 id="design">Step 3: Rebuild the design</h2>
+<p>WordPress themes do not run on Shopify, so the front of the store is rebuilt. You have three routes:</p>
+<ul>
+  <li><strong>Use an existing theme with your colours and fonts.</strong> This is the quickest and often enough for a small range.</li>
+  <li><strong>Adapt an existing theme with a few custom sections.</strong> This suits stores with one or two pages that matter most.</li>
+  <li><strong>Build a custom theme from a design.</strong> This suits a brand with its own design and a team that will edit it often.</li>
+</ul>
+<p><a href="/blog/shopify-theme-vs-custom-development">Theme or custom development</a> explains the trade-offs. If you already have a finished design, the <a href="/blog/figma-to-shopify-guide">Figma to Shopify guide</a> shows how it becomes a theme.</p>
+
+<h2 id="seo">Step 4: Map the addresses</h2>
+<p>These are the common WooCommerce defaults. Yours may differ if the permalink settings were changed.</p>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Page</th><th scope="col">WooCommerce address</th><th scope="col">Shopify address</th></tr></thead>
+  <tbody>
+    <tr><td>Product</td><td data-label="WooCommerce address">/product/blue-mug/</td><td data-label="Shopify address">/products/blue-mug</td></tr>
+    <tr><td>Category</td><td data-label="WooCommerce address">/product-category/mugs/</td><td data-label="Shopify address">/collections/mugs</td></tr>
+    <tr><td>Blog post</td><td data-label="WooCommerce address">/how-to-clean-a-mug/</td><td data-label="Shopify address">/blogs/news/how-to-clean-a-mug</td></tr>
+    <tr><td>Page</td><td data-label="WooCommerce address">/about/</td><td data-label="Shopify address">/pages/about</td></tr>
+  </tbody>
+</table></div>
+<p>Put the old address in one column and the closest new page in the next. Import the list under Content, Menus, URL redirects in the Shopify admin.</p>
+<ul>
+  <li>Shopify only redirects an address that <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect">no longer shows a page</a>, so remove or rename anything that clashes.</li>
+  <li>Send each page to its real equivalent. Google may treat a mass redirect to the homepage <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">as a soft 404</a>.</li>
+  <li>Copy titles, descriptions and image alt text for the pages that bring visitors.</li>
+  <li>Keep the redirects for at least a year.</li>
+  <li>If your images are linked from other sites, note that their addresses will change too.</li>
+</ul>
+<p>Search traffic can move around for a few weeks while Google reads the new addresses. The risk is lower when redirects are complete and the content on each page stays much the same. Changing the platform, the design and all of the text in one week makes any drop hard to explain.</p>
+
+<h2 id="blog">What to do with the blog</h2>
+<p>Shopify has a simple blog. It supports tags, but it does not have WordPress's nested categories or custom post types.</p>
+<p>Move the blog to Shopify if it is mostly articles with text and pictures. One site is easier to run, and links between articles and products are simple.</p>
+<p>Keep WordPress for content if it is a large publication with its own editors and custom layouts. It would then need its own address, such as a subdomain, and you would still have WordPress to maintain.</p>
+
+<h2 id="subscriptions">Subscriptions need a separate plan</h2>
+<p>If you use WooCommerce Subscriptions, treat this as its own project. The product, the customer and the schedule can usually be recreated in a subscription app. The saved card is the difficult part, because it belongs to your payment provider.</p>
+<p>Ask two questions before you commit to a date: can your payment provider transfer saved cards, and can the new subscription app accept them? If either answer is no, customers will have to enter their card again. My <a href="/blog/shopify-subscription-apps-comparison-2026">comparison of subscription apps</a> is a place to start.</p>
+
+<h2 id="launch">Step 5: Test and switch</h2>
+<ul class="checklist">
+  <li>Place a test order with each payment method, then refund one</li>
+  <li>Check tax and shipping for each region you sell to</li>
+  <li>Try discount codes, including one that should fail</li>
+  <li>Test the menu, product page and checkout on real phones</li>
+  <li>Sign in as an imported customer</li>
+  <li>Test redirects for your most visited pages</li>
+  <li>Confirm that order emails show your own logo and reply address</li>
+  <li>Remove the store password</li>
+</ul>
+<p>On the day, put WooCommerce into maintenance mode so it stops taking orders, bring over the last few, then point the domain at Shopify. Check your email records as well. If your mailboxes run through the same domain or hosting account, a careless change can stop your email.</p>
+<p>Keep the old hosting for a month or two. It is cheap insurance if you find a missing image or a page nobody listed.</p>
+
+<h2 id="questions">Common questions</h2>
+<div class="faq">
+  <details><summary><h3>Can I do the migration myself?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes, for a small store with simple products. Shopify's guide is clear and the free app handles the basics. Consider help if you have subscriptions, many plugins or a lot of search traffic to protect.</p></details>
+  <details><summary><h3>Do customers need new accounts?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>No. Their records are imported and they sign in with their email and a one-time code. If you choose Shopify's older account type, they need an invitation to set a new password.</p></details>
+  <details><summary><h3>How long does it take?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>The data is often the quick part. Design, plugin replacements and content usually decide the date, so ask for a timeline that lists them separately.</p></details>
+</div>
+
+<div class="article-end"><h2>Thinking about leaving WooCommerce?</h2><p>Send your store address and a list of the plugins you rely on. I will tell you what has a Shopify equivalent and what would need building.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+</div>
+</div>
+<!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-vs-magento-ops-reality-2026"><span><strong>Shopify vs Magento: running costs and upkeep</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-vs-woocommerce-tco-2026"><span><strong>Shopify vs WooCommerce: total cost of ownership</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/figma-to-shopify-cost"><span><strong>Figma to Shopify cost: real prices and what drives them</strong><span>Hiring and costs, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/spicezen-bigcommerce-to-shopify"><span class="frame"><img class="shot" src="/work/spicezen-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>SpiceZen: from BigCommerce to Shopify</strong><span>More than 300 products and 10,000 customer records moved, with order history.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

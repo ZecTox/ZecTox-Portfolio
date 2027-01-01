@@ -1,555 +1,327 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify Plus Migration: ROI and Technical Checklist</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Is the Shopify Plus fee worth it for your store? Run the numbers with an ROI breakdown, then work through the full technical migration checklist.">
-    <meta name="keywords"
-        content="shopify plus migration, shopify plus cost, shopify plus roi, hire shopify plus expert, migrate to shopify plus, shopify enterprise development">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-plus-migration-guide">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify Plus Migration: ROI and Technical Checklist">
-                                    <meta property="og:description" content="Is the Shopify Plus fee worth it for your store? Run the numbers with an ROI breakdown, then work through the full technical migration checklist.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:url" content="https://zectox.is-a.dev/blog/shopify-plus-migration-guide">
-
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify Plus Migration: The ROI Calculator & Technical Checklist",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp",
-      "datePublished": "2026-01-02",
-      "dateModified": "2026-01-02",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 971,
-      "description": "Is the Shopify Plus fee worth it for your store? Run the numbers with an ROI breakdown, then work through the full technical migration checklist.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-plus-migration-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify Plus migration: when it pays and what to check</title>
+<meta name="description" content="What Shopify Plus costs, which features still need it, a worked break-even example against Advanced, and a checklist for moving to Plus from another platform.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-plus-migration-guide">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Plus migration: when it pays and what to check">
+<meta property="og:description" content="What Shopify Plus costs, which features still need it, a worked break-even example against Advanced, and a checklist for moving to Plus from another platform.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-plus-migration-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Plus migration: when it pays and what to check">
+<meta name="twitter:description" content="What Shopify Plus costs, which features still need it, a worked break-even example against Advanced, and a checklist for moving to Plus from another platform.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp">
+<meta property="article:published_time" content="2026-01-02">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Plus migration: when it pays and what to check",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp",
+  "datePublished": "2026-01-02",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-
-    <script type="application/ld+json">
+  },
+  "wordCount": 982,
+  "description": "What Shopify Plus costs, which features still need it, a worked break-even example against Advanced, and a checklist for moving to Plus from another platform.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-plus-migration-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Shopify Plus Migration",
-        "item": "https://zectox.is-a.dev/blog/shopify-plus-migration-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify Plus migration: when it pays and what to check",
+      "item": "https://zectox.is-a.dev/blog/shopify-plus-migration-guide"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-plus-migration-guide">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify Plus Migration: ROI and Technical Checklist">
-                                <meta name="twitter:description" content="Is the Shopify Plus fee worth it for your store? Run the numbers with an ROI breakdown, then work through the full technical migration checklist.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_plus_migration_banner.webp">
-                                <meta property="article:published_time" content="2026-01-02">
-                                <meta property="article:modified_time" content="2026-01-02">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-
-    <style>
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin: 32px 0;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            padding: 24px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .feature-card h4 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .roi-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 24px 0;
-            font-size: 0.9em;
-        }
-
-        .roi-table th, .roi-table td {
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            text-align: left;
-        }
-        
-        .roi-table th {
-            background: #008060;
-            color: white;
-        }
-    </style>
-    <link rel="preload" as="image" href="/blog/images/shopify_plus_migration_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_plus_migration_banner.webp" alt="Shopify Plus Migration Guide" width="1200" height="630" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <span class="tag" style="background: #7c3aed; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; text-transform: uppercase; margin-bottom: 12px; display: inline-block;">Enterprise</span>
-                        <h1>Shopify Plus Migration: The ROI Calculator & Technical Checklist</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: Jan 2, 2026</span> • <span>20 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">$2,500 a month. That's the starting price tag for Shopify Plus. For many merchants, it's scary. But for scaling brands, NOT switching might be costing you $10,000+ a month.</p>
-
-                    <p>I've managed migrations for brands doing $1M to $50M a year. This guide breaks down exactly when to switch and how to do it without losing data or ranking.</p>
-
-                    <h2>The Math: When Does "Plus" Pay for Itself?</h2>
-
-                    <p>It's simple math. The key is <strong>transaction fees</strong>.</p>
-                    <ul>
-                        <li><strong>Standard Shopify:</strong> ~2.4% + 30¢ (varies) + 0.5-2% external gateway fees.</li>
-                        <li><strong>Shopify Plus:</strong> ~2.15% (negotiable) + 0% external gateway fees (in some regions/setups).</li>
-                    </ul>
-
-                    <table class="roi-table">
-                        <thead>
-                            <tr>
-                                <th>Monthly GMV (Revenue)</th>
-                                <th>Standard Fees (Est.)</th>
-                                <th>Plus Fees (Est.)</th>
-                                <th>Savings</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>$50,000</td>
-                                <td>$1,450</td>
-                                <td>$3,575 (Min fee + trans)</td>
-                                <td style="color: var(--tone-red);">-$2,125</td>
-                            </tr>
-                            <tr>
-                                <td>$200,000</td>
-                                <td>$5,800</td>
-                                <td>$6,800</td>
-                                <td style="color: var(--tone-red);">-$1,000</td>
-                            </tr>
-                            <tr>
-                                <td>$800,000</td>
-                                <td>$23,200</td>
-                                <td>$19,700</td>
-                                <td style="color: var(--tone-green);">+$3,500</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <p><strong>The Tipping Point:</strong> Usually around <strong>$800k - $1M / month</strong> in sales is where the transaction fee savings alone pay for the platform cost.</p>
-                    <p>BUT, that ignores the other massive value drivers...</p>
-
-                    <h2>The "Hidden" Value Drivers of Plus</h2>
-
-                    <div class="feature-grid">
-                        <div class="feature-card">
-                            <h4>Checkout Extensibility</h4>
-                            <p>Customize the checkout. Add upsells, trust badges, shipping rules. This alone can boost conversion by 10-15%.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h4>B2B Key Features</h4>
-                            <p>Wholesale channel is built-in. Custom price lists, payment terms, easy reordering. Replace expensive 3rd party B2B apps.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h4>Script Editor / Functions</h4>
-                            <p>Complex discount logic (e.g., "Buy 3 socks get 1 hat 50% off if user is VIP"). Standard Shopify can't do this natively.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h4>API Limits</h4>
-                            <p>Double or triple the API rate limits. Crucial if you have heavy ERP or inventory syncs running.</p>
-                        </div>
-                    </div>
-
-                    <aside class="post-service">
-                        <p><strong>Planning a move?</strong> See how I run a <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>, including one with 10,000+ customer records.</p>
-                    </aside>
-
-                    <h2>The Technical Migration Checklist</h2>
-
-                    <p>Moving from Magento, WooCommerce, or Salesforce to Shopify Plus? Here is my battle-tested checklist.</p>
-
-                    <h3>1. Data Migration</h3>
-                    <ul>
-                        <li>[ ] Products & Variants (Metafields are tricky!)</li>
-                        <li>[ ] Customers (Tags, historical data)</li>
-                        <li>[ ] Orders (For history logging)</li>
-                        <li>[ ] Reviews (Need a compatible app like Yotpo/Okendo/Judge.me)</li>
-                        <li>[ ] Gift Cards (Tricky, often manual)</li>
-                    </ul>
-
-                    <h3>2. SEO Preservation (CRITICAL)</h3>
-                    <p><strong>Do not launch without a 301 redirect map.</strong> If you change URL structures (which Shopify forces), you lose all Google ranking unless you map `old-site.com/product-123` to `new-site.com/products/cool-shirt`.</p>
-
-                    <h3>3. Design & Theme</h3>
-                    <ul>
-                        <li>[ ] Rebuild theme on Shopify 2.0 architecture</li>
-                        <li>[ ] Implement Checkout Extensibility (Plus exclusive)</li>
-                        <li>[ ] Setup International Markets (Shopify Markets Pro)</li>
-                    </ul>
-
-                    <h2>How I Handle Plus Migrations</h2>
-
-                    <p>Migration is high-stakes. One mistake can wipe out a week's revenue or existing SEO traffic.</p>
-                    <p>My process involves:</p>
-                    <ol>
-                        <li><strong>Data Audit:</strong> We analyze your messy data before moving it.</li>
-                        <li><strong>Staging Build:</strong> We build the full store on a dev environment.</li>
-                        <li><strong>ERP Integration:</strong> Connect NetSuite, SAP, or Microsoft Dynamics.</li>
-                        <li><strong>SEO Mapping:</strong> Comprehensive 301 redirect map creation.</li>
-                        <li><strong>Soft Launch:</strong> Testing with a small segment or password protection.</li>
-                    </ol>
-
-                    <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 40px 0; border: 2px solid #008060;">
-                        <h3 class="mt-0 text-brand">Planning a Migration?</h3>
-                        <p class="text-lg">I specialize in high-complexity migrations to Shopify Plus.</p>
-                        <p>Let's map out your data, SEO, and integration needs to ensure a seamless switch.</p>
-                        <a href="/#contact" class="btn-primary mt-16">Discuss Your Migration</a>
-                    </div>
-
-                    <p><strong>Conclusion:</strong> Shopify Plus isn't just "expensive Shopify." It's an enterprise operating system. If you're doing over $5M/year, you are likely losing money by NOT being on it due to inefficiencies and lower conversion ceilings.</p>
-
-                    <hr style="margin: 60px 0;">
-
-                    <div style="text-align: center; padding: 40px 20px;">
-                        <h3>Ready to Scale?</h3>
-                        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-                            <a href="/#schedule" class="btn-primary">
-                                <i class="fas fa-calendar"></i> Book Migration Call
-                            </a>
-                        </div>
-                    </div>
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>How long does a Shopify Plus migration typically take?</h3>
-                    <p>A straightforward migration from Shopify Standard to Plus takes 2-4 weeks. Migrations from external platforms like Magento, WooCommerce, or Salesforce Commerce Cloud typically take 6-12 weeks depending on data complexity, number of integrations, and custom functionality requirements.</p>
-
-                    <h3>Will I lose my SEO rankings during migration?</h3>
-                    <p>Not if you implement proper 301 redirects. This is the most critical part of any migration. I create a comprehensive URL mapping document before the migration begins. Every old URL gets a corresponding redirect to the new URL. I also preserve all meta titles, descriptions, and structured data. For a detailed SEO preservation guide, see my <a class="text-brand-strong" href="/blog/shopify-technical-seo-checklist-2026">Technical SEO Checklist</a>.</p>
-
-                    <h3>Can I negotiate the Shopify Plus price?</h3>
-                    <p>Yes. The $2,500/month starting price is negotiable, especially if you commit to multi-year contracts or have high GMV. Many brands negotiate down to $2,000/month or get additional features included. Shopify Plus also offers revenue-based pricing for very high-volume merchants.</p>
-
-                    <h3>What happens to my apps during the migration?</h3>
-                    <p>Most popular Shopify apps work on both Standard and Plus plans. However, some Plus-specific features (like Checkout Extensibility and Shopify Functions) may replace functionality you were getting from apps. This often means you can remove 3-5 apps and save $200-500/month in app fees. See my <a class="text-brand-strong" href="/blog/shopify-app-conflicts-guide">app conflicts guide</a> for how to audit your app stack during migration.</p>
-
-                    <h3>Is Shopify Plus worth it for B2B businesses?</h3>
-                    <p>Absolutely. Shopify Plus includes B2B features that would cost $500+/month in third-party apps on Standard plans: wholesale pricing, payment terms (Net 30/60/90), company accounts, and quantity rules. If you're doing any B2B volume, Plus pays for itself through the built-in B2B channel alone.</p>
-
-                    <h3>What's the biggest risk during a Plus migration?</h3>
-                    <p>Data integrity. Specifically: customer password resets (Shopify doesn't allow importing hashed passwords from other platforms), gift card migration (often requires manual recreation), and order history preservation (you can import historical orders but they won't trigger automations). I address all of these in my pre-migration audit.</p>
-
-
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-functions-vs-scripts-migration-guide">Shopify Functions vs. Legacy Scripts: The Complete Migration Guide</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-markets-vs-multistore-architecture-2026">Shopify Markets Pro: The Complete Global Commerce Guide</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-audit-guide">The Complete Shopify Technical Audit Guide</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce to Shopify Migration Guide</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-vs-bigcommerce-vs-wix-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs BigCommerce vs Wix: Which Platform Fits Your Growth Stage?</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-magento-ops-reality-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs Magento (Adobe Commerce): The "Ops Reality" Comparison</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-woocommerce-tco-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs WooCommerce: The Real Total Cost of Ownership for 2026</strong>
-                            </a>
-                            <a href="/blog/woocommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Ultimate Guide to Migrating from WooCommerce to Shopify</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+<header class="wrap article-head">
+  <p class="article-topic"><a href="/blog?topic=migration">Migration</a></p>
+  <h1>Shopify Plus migration: when it pays and what to check</h1>
+  <p class="lead">Plus starts at $2,300 a month, and several features that used to need it now come with cheaper plans. Most stores should upgrade for one specific need, such as changing the checkout, and not for the name.</p>
+  <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 4 min read</span></p></div>
+</header>
+<div class="wrap article-grid">
+<aside class="article-side">
+  <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+    <li><a href="#cost">What Plus costs</a></li>
+    <li><a href="#break-even">A worked break-even example</a></li>
+    <li><a href="#features">Features that still need Plus</a></li>
+    <li><a href="#decide">When to upgrade</a></li>
+    <li><a href="#from-shopify">Moving from another Shopify plan</a></li>
+    <li><a href="#from-elsewhere">Moving from another platform</a></li>
+    <li><a href="#questions">Common questions</a></li>
+  </ol></nav></details>
+  <div class="article-offer"><p><strong>I move stores to Shopify.</strong> Data, design and redirects, checked before the switch.</p><a class="text-link" href="/bigcommerce-to-shopify-migration">See the migration service <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+</aside>
+<div class="prose">
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+<h2 id="cost">What Plus costs</h2>
+<p>Shopify lists Plus at <a href="https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan">$2,500 a month on a one-year term, or $2,300 on a three-year term</a>, with separate prices for other currencies. In India it is ₹190,000 or ₹175,000, in the UK £1,950 or £1,800, and in Australia A$4,000 or A$3,700.</p>
+<p>Larger businesses may pay a variable fee based on revenue. Shopify does not publish the level where that begins, so ask for it in writing. I checked these prices on 1 January 2027.</p>
 
+<h2 id="break-even">A worked break-even example</h2>
+<p>Fees alone rarely justify Plus. This example shows why.</p>
+<p>It compares Advanced, at <a href="https://www.shopify.com/enterprise/blog/shopify-plus-vs-shopify-advanced">$299 a month paid yearly</a>, with Plus at $2,500. It assumes that every order goes through an outside payment provider, where Shopify charges <a href="https://www.shopify.com/pricing">0.6% on Advanced and 0.2% on Plus</a>. It leaves out what the payment provider charges, because you pay that on both plans.</p>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Monthly sales</th><th scope="col">Advanced</th><th scope="col">Plus</th><th scope="col">Difference</th></tr></thead>
+  <tbody>
+    <tr><td>$100,000</td><td data-label="Advanced">$899</td><td data-label="Plus">$2,700</td><td data-label="Difference">Plus costs $1,801 more</td></tr>
+    <tr><td>$300,000</td><td data-label="Advanced">$2,099</td><td data-label="Plus">$3,100</td><td data-label="Difference">Plus costs $1,001 more</td></tr>
+    <tr><td>$550,000</td><td data-label="Advanced">$3,599</td><td data-label="Plus">$3,600</td><td data-label="Difference">About the same</td></tr>
+    <tr><td>$800,000</td><td data-label="Advanced">$5,099</td><td data-label="Plus">$4,100</td><td data-label="Difference">Plus costs $999 less</td></tr>
+  </tbody>
+</table></div>
+<p>If you use Shopify Payments, the outside provider fee does not apply, so this saving disappears. Your card rates may still differ between plans. Ask Shopify for both quotes and put your own numbers in the table.</p>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+<h2 id="features">Features that still need Plus</h2>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">What you need</th><th scope="col">Without Plus</th><th scope="col">With Plus</th></tr></thead>
+  <tbody>
+    <tr><td>Checkout changes</td><td data-label="Without Plus">Logo, colours and fonts, plus apps on the thank you and order status pages</td><td data-label="With Plus"><a href="https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-extensibility">Apps on the information, shipping and payment pages</a>, and deeper branding</td></tr>
+    <tr><td>Custom discount, delivery or payment rules</td><td data-label="Without Plus">Public apps from the App Store</td><td data-label="With Plus"><a href="https://shopify.dev/docs/api/functions/latest">Custom apps built for your store</a> as well</td></tr>
+    <tr><td>Wholesale</td><td data-label="Without Plus">Companies, net terms, quantity pricing and up to three active catalogue assignments</td><td data-label="With Plus"><a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features">Unlimited catalogues</a>, company-specific catalogues, deposits and part payments</td></tr>
+    <tr><td>Extra stores</td><td data-label="Without Plus">Each store pays for its own plan</td><td data-label="With Plus">Nine expansion stores supported, which may carry their own fee</td></tr>
+    <tr><td>Staff accounts</td><td data-label="Without Plus">Up to 15 on Advanced</td><td data-label="With Plus">Unlimited</td></tr>
+    <tr><td>API speed for connected systems</td><td data-label="Without Plus">200 points a second on Advanced</td><td data-label="With Plus">1,000 points a second</td></tr>
+  </tbody>
+</table></div>
+<p>Staff and API figures come from Shopify's <a href="https://www.shopify.com/enterprise/blog/shopify-plus-vs-shopify-advanced">Plus and Advanced comparison</a>.</p>
+<aside class="note"><p><strong>Wholesale no longer needs Plus.</strong> Since April 2026, Shopify's <a href="https://changelog.shopify.com/posts/key-b2b-features-now-available-on-non-plus-plans">main wholesale features</a> are included with Basic, Grow and Advanced. If an older article told you to upgrade for company accounts or payment terms, check again. My <a href="/blog/shopify-b2b-wholesale-guide-2025">B2B guide</a> has more.</p></aside>
+
+<h2 id="decide">When to upgrade</h2>
+<p>Plus is worth a serious look when at least one of these is true:</p>
+<ul>
+  <li>you need something inside the checkout that no other plan allows</li>
+  <li>you need a discount or delivery rule that no public app can do</li>
+  <li>you sell wholesale with different price lists for many companies</li>
+  <li>an accounting or stock system is hitting the API limit</li>
+  <li>you run several stores for different regions or brands</li>
+</ul>
+<p>Stay on a lower plan if the reason is speed, search ranking or a better-looking store. Those come from the theme, the apps and the content, and they work the same way on any plan.</p>
+
+<h2 id="from-shopify">Moving from another Shopify plan</h2>
+<p>This is an upgrade and not a migration. Your products, customers, orders, theme and web addresses stay where they are. The work is in using what you now pay for:</p>
+<ol>
+  <li>Name the one or two features that justified the upgrade, and build those first.</li>
+  <li>Review your apps. Some may now be covered by built-in features.</li>
+  <li>Set up staff roles and permissions.</li>
+  <li>Test checkout changes before they reach customers.</li>
+</ol>
+<p>If you have old checkout code or Scripts, read the <a href="/blog/shopify-functions-vs-scripts-migration-guide">guide to replacing Scripts with Functions</a> and the <a href="/blog/shopify-checkout-extensibility-guide">checkout guide</a>.</p>
+
+<h2 id="from-elsewhere">Moving from another platform</h2>
+<p>A move from Magento, WooCommerce, BigCommerce or Salesforce is a full migration. The plan matters more than the plan level. Work in this order.</p>
+<h3>Data</h3>
+<ul class="checklist">
+  <li>Products and variants, within Shopify's limit of three options and 2,048 variants each</li>
+  <li>Extra product data, mapped to metafields</li>
+  <li>Customers, addresses, tags and marketing consent</li>
+  <li>Order history, imported after products and customers</li>
+  <li>Reviews, through an app that accepts imports</li>
+  <li>Gift card balances, checked one by one against the old system</li>
+</ul>
+<h3>Connected systems</h3>
+<p>List every system that reads from or writes to the store: stock, accounting, warehouse, email and customer support. For each one, write down which side holds the correct figure. Stock that is edited in two places causes more trouble after launch than any design problem.</p>
+<p>Ask the supplier of each system whether they have a supported Shopify connection, and who fixes it when it fails.</p>
+<h3>Search traffic</h3>
+<p>Shopify has fixed address formats, so most addresses will change. Redirect each old page to its closest new one, and submit the new sitemap after launch. Google advises keeping redirects <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">for at least a year</a>. Plus stores can hold <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect">200 million redirects</a>, and other plans 100,000, so the number is unlikely to be a problem.</p>
+<h3>Design and checkout</h3>
+<p>Themes do not transfer between platforms. Agree which parts of the old checkout are needed by law or by your process, and which are habits. Each custom step in the checkout has to be built, tested and maintained.</p>
+<h3>Launch</h3>
+<ul class="checklist">
+  <li>Place test orders for each payment method, region and customer type</li>
+  <li>Test a wholesale order from start to finish, if you take them</li>
+  <li>Check that each connected system receives a real order correctly</li>
+  <li>Agree who can stop the launch, and what would make them do it</li>
+  <li>Avoid launching within a few weeks of your busiest season</li>
+</ul>
+<p>The <a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce migration guide</a> goes through these stages in more detail, and most of it applies to other platforms.</p>
+
+<h2 id="questions">Common questions</h2>
+<div class="faq">
+  <details><summary><h3>Can I negotiate the price?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>The longer term is cheaper, and that is the discount Shopify publishes. Anything else is between you and its sales team. Ask about the variable fee, the cost of extra stores and what happens at the end of the term.</p></details>
+  <details><summary><h3>Can I start on a lower plan and upgrade later?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Yes, and it is often sensible. Build and launch on the plan that covers what you need, then upgrade when a real limit appears. Your data and theme stay in place.</p></details>
+  <details><summary><h3>Will Plus make my store faster?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Not by itself. Store speed mostly depends on the theme, images and apps. The <a href="/blog/shopify-speed-optimization-guide">speed guide</a> shows where to look.</p></details>
+</div>
+
+<div class="article-end"><h2>Not sure which plan you need?</h2><p>Tell me what the store has to do and what you use today. I will tell you if a cheaper plan covers it.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+</div>
+</div>
+<!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/woocommerce-to-shopify-migration-guide"><span><strong>WooCommerce to Shopify migration: steps, data and URLs</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/bigcommerce-to-shopify-migration-guide"><span><strong>BigCommerce to Shopify migration: a step-by-step guide</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-cro-playbook"><span><strong>Shopify CRO playbook: what to fix, in what order</strong><span>Speed and SEO, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/spicezen-bigcommerce-to-shopify"><span class="frame"><img class="shot" src="/work/spicezen-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>SpiceZen: from BigCommerce to Shopify</strong><span>More than 300 products and 10,000 customer records moved, with order history.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

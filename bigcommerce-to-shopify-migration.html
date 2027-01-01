@@ -1,42 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>BigCommerce to Shopify Migration Service | Tejas Kedare</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
-    <link rel="canonical" href="https://zectox.is-a.dev/bigcommerce-to-shopify-migration">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="website">
-                                    <meta property="og:title" content="BigCommerce to Shopify Migration Service | Tejas Kedare">
-                                    <meta property="og:description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/social/bigcommerce-to-shopify-migration.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>BigCommerce to Shopify Migration Service | Tejas Kedare</title>
+<meta name="description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
+<link rel="canonical" href="https://zectox.is-a.dev/bigcommerce-to-shopify-migration">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BigCommerce to Shopify Migration Service | Tejas Kedare">
+<meta property="og:description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
+<meta property="og:url" content="https://zectox.is-a.dev/bigcommerce-to-shopify-migration">
+<meta property="og:image" content="https://zectox.is-a.dev/social/bigcommerce-to-shopify-migration.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BigCommerce to Shopify Migration Service | Tejas Kedare">
+<meta name="twitter:description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/social/bigcommerce-to-shopify-migration.webp">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -104,405 +108,292 @@
   ]
 }
     </script>
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/bigcommerce-to-shopify-migration">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="BigCommerce to Shopify Migration Service | Tejas Kedare">
-                                <meta name="twitter:description" content="Move from BigCommerce to Shopify with products, customers, order history and redirects planned together. See a 10,000-customer migration and how it works.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/social/bigcommerce-to-shopify-migration.webp">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-<link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper service-page">
-              <nav class="breadcrumbs" aria-label="Breadcrumb">
-                <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">BigCommerce to Shopify migration</span>
-              </nav>
-              <section class="content-section service-hero">
-                <div class="hero">
-                  <div class="hero-content">
-                    <div class="hero-text">
-                      <h1>BigCommerce to Shopify<br><span class="highlight">Migration Service</span></h1>
-                      <p>Your products, customers, order history and web addresses, moved to Shopify in the right order and checked before the switch. Your BigCommerce store keeps selling until the new one is ready.</p>
-                      <div class="hero-buttons">
-                        <a href="mailto:tejaskedare.22@gmail.com?subject=BigCommerce%20to%20Shopify%20migration&amp;body=Hi%20Tejas%2C%0A%0ACurrent%20store%20URL%3A%0ARough%20number%20of%20products%3A%0ARough%20number%20of%20customers%3A%0AApps%20or%20systems%20it%20connects%20to%3A%0AIdeal%20launch%20date%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Plan your migration</a>
-                        <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-                      </div>
-                    </div>
-                    <div class="hero-panel">
-                      <div class="hero-profile-card">
-                        <div class="hero-panel-card">
-                          <h2 class="hero-panel-eyebrow">Before we talk, have a rough idea of</h2>
-                          <ul class="hero-panel-list">
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>How many products and variants you sell</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>How many customers and orders to keep</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Which systems connect to the store</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Dates to avoid, such as peak season</span></li>
-                          </ul>
-                        </div>
-                        <div class="hero-availability-pill"><i class="fas fa-bolt" aria-hidden="true"></i> Estimates are fine at this stage</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="content-section" id="proof">
-                <div class="section-title">
-                  <h2>A Migration You Can Look At</h2>
-                </div>
-                <div class="service-split">
-                  <article class="case-card">
-                    <div class="case-media"><img src="/project_images/spicezen.webp" alt="SpiceZen Shopify store after moving from BigCommerce" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
-                    <div class="case-body">
-                      <p class="case-kicker">Migration <span aria-hidden="true">·</span> Australia</p>
-                      <h3>SpiceZen</h3>
-                      <p class="case-lede">An organic spice brand moved from BigCommerce to Shopify with a custom design, its customer and order data, and shipping rates set by postcode.</p>
-                      <div class="case-stats">
-                        <div class="case-stat"><strong>300+</strong><span>products migrated</span></div>
-                        <div class="case-stat"><strong>10,000+</strong><span>customer records</span></div>
-                        <div class="case-stat"><strong>Postcode</strong><span>shipping rates</span></div>
-                      </div>
-                      <div class="case-actions">
-                        <a class="case-visit" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <a class="case-study-link" href="/spicezen-bigcommerce-to-shopify">Case study<span class="sr"> for SpiceZen</span></a>
-</div>
-                    </div>
-                  </article>
-                  <div class="service-answer">
-                    <blockquote class="service-quote"><p>Tejas handled our massive platform migration from BigCommerce to Shopify flawlessly. Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.</p><cite>SpiceZen</cite></blockquote>
-                    <p>SpiceZen was more than a data copy. The store also needed a custom design, several integrations, and shipping rates that change by postcode. I wrote up the shipping part in <a href="/blog/shopify-custom-shipping-rates-guide">this guide to custom shipping rates</a>.</p>
-                  </div>
-                </div>
-              </section>
-
-              <section class="content-section" id="moves">
-                <div class="section-title">
-                  <h2>What Moves, and What Needs Care</h2>
-                </div>
-                <div class="service-table" role="region" aria-label="What moves from BigCommerce to Shopify" tabindex="0">
-                  <table>
-                    <thead><tr><th scope="col">Your data</th><th scope="col">Can it move?</th><th scope="col">What to watch</th></tr></thead>
-                    <tbody>
-                      <tr><td>Products, images, variants</td><td>Yes</td><td>BigCommerce options and modifiers do not always match Shopify variants one to one</td></tr>
-                      <tr><td>Customers and addresses</td><td>Yes</td><td>Keep marketing consent accurate for each person</td></tr>
-                      <tr><td>Customer passwords</td><td>No</td><td>Shopify's newer customer accounts sign in with an emailed code, so no password is needed</td></tr>
-                      <tr><td>Order history</td><td>Yes</td><td>Useful for support and repeat orders, so check totals and dates on a sample</td></tr>
-                      <tr><td>Web addresses</td><td>Through redirects</td><td>Shopify uses its own address format, so each old page needs a redirect to its new one</td></tr>
-                      <tr><td>Design</td><td>Rebuilt</td><td>BigCommerce themes do not run on Shopify. This is a good time to improve the layout</td></tr>
-                      <tr><td>Apps and integrations</td><td>Replaced</td><td>Find the Shopify equivalent, or confirm you still need it</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="service-foot">The <a href="/blog/bigcommerce-to-shopify-migration-guide">full migration guide</a> covers each step if you would rather do it yourself.</p>
-              </section>
-
-              <section class="content-section" id="process">
-                <div class="section-title">
-                  <h2>How the Migration Runs</h2>
-                </div>
-                <ol class="process-steps">
-                  <li class="process-step"><span class="process-num" aria-hidden="true">01</span><div class="process-body"><h3>Audit</h3><p>I list your products, options, apps, integrations and the pages that bring in search traffic.</p><p class="process-out"><strong>You get:</strong> a list of what moves, what changes and what can go.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">02</span><div class="process-body"><h3>Trial import</h3><p>A sample of products, customers and orders goes in first, so mapping problems show up early.</p><p class="process-out"><strong>You get:</strong> real records to check against the old store.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">03</span><div class="process-body"><h3>Build and full import</h3><p>The theme, shipping, tax and payments are set up while your BigCommerce store keeps selling.</p><p class="process-out"><strong>You get:</strong> a complete store to test privately.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">04</span><div class="process-body"><h3>Switch and watch</h3><p>New orders are brought across, redirects go live with the domain, and I watch for missing pages.</p><p class="process-out"><strong>You get:</strong> support through the first weeks of trading.</p></div></li>
-                </ol>
-              </section>
-
-              <section class="content-section" id="faq">
-                <div class="section-title">
-                  <h2>Common Questions</h2>
-                </div>
-                <div class="faq-container">
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-1">Will I lose my Google rankings?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-1">
-                      <p>Some movement is normal after any platform change, and nobody can honestly promise none. The risk comes down a lot when every important page has a redirect, titles and descriptions are carried over, and missing pages are fixed quickly after launch.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-2">Will the store go offline?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-2">
-                      <p>The work happens on a separate Shopify store while BigCommerce keeps selling. The switch itself is a domain change, planned for a quiet time.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-3">Do customers have to create new accounts?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-3">
-                      <p>No, their records can be imported. Passwords cannot be copied between platforms. With Shopify's newer customer accounts, people sign in using a code sent to their email.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-4">Can you redesign the store at the same time?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-4">
-                      <p>Yes, and SpiceZen did exactly that. If you have a finished design, see how <a href="/figma-to-shopify">Figma to Shopify</a> builds work.</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="content-section" id="related">
-                <div class="section-title">
-                  <h2>Read Next</h2>
-                </div>
-                <div class="service-grid">
-                  <a class="service-card" href="/blog/bigcommerce-to-shopify-migration-guide">
-                    <h3>BigCommerce to Shopify migration guide</h3>
-                    <p>Every step, including what goes wrong.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                  <a class="service-card" href="/blog/shopify-vs-bigcommerce-vs-wix-2026">
-                    <h3>Shopify vs BigCommerce vs Wix</h3>
-                    <p>Still deciding? Start here.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                  <a class="service-card" href="/blog/shopify-customer-accounts-migration-guide">
-                    <h3>Shopify customer accounts</h3>
-                    <p>How sign-in works after the move.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                </div>
-              </section>
-
-              <section class="content-section service-end">
-                <div class="service-cta">
-                  <h2>Thinking about moving?</h2>
-                  <p>Tell me roughly how big the store is and what it connects to. If staying on BigCommerce makes more sense, I will say so.</p>
-                  <div class="hero-buttons">
-                    <a href="mailto:tejaskedare.22@gmail.com?subject=BigCommerce%20to%20Shopify%20migration&amp;body=Hi%20Tejas%2C%0A%0ACurrent%20store%20URL%3A%0ARough%20number%20of%20products%3A%0ARough%20number%20of%20customers%3A%0AApps%20or%20systems%20it%20connects%20to%3A%0AIdeal%20launch%20date%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Plan your migration</a>
-                    <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-                  </div>
-                </div>
-              </section>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services" aria-current="true">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+  <nav class="wrap sv-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">BigCommerce to Shopify migration</span></nav>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+  <section class="wrap sv-hero">
+    <div class="sv-hero-text">
+      <h1>BigCommerce to Shopify migration service</h1>
+      <p class="lead">I move your products, customers, order history and web addresses to Shopify, while your BigCommerce store keeps selling.</p>
+      <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div>
+    </div>
+    <div class="sv-shop">
+      <figure class="sv-figure">
+        <img class="shot" src="/work/spicezen-cover.webp" alt="SpiceZen homepage on Shopify after the move from BigCommerce" width="1200" height="800" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="sv-shop-text">
+        <h2>SpiceZen, Australia</h2>
+        <p>An organic spice brand, moved from BigCommerce to Shopify with a new custom design.</p>
+        <ul class="sv-list">
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>300+ products</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>10,000+ customer records</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Order history</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Shipping rates by postcode</span></li>
+        </ul>
+        <div class="sv-links"><a class="text-link" href="/spicezen-bigcommerce-to-shopify">Read the case study <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a><a class="text-link" href="https://spicezen.com.au" target="_blank" rel="noopener noreferrer">Visit the store <svg class="icon" aria-hidden="true"><use href="/icons.svg#out"></use></svg></a></div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section wrap">
+    <figure class="sv-quote">
+      <blockquote>“Moving over 300 products and 10,000+ customer records felt daunting, but he executed it with full data integrity. The heavy theme customizations and custom pincode shipping rates were exactly what we needed to scale.”</blockquote>
+      <figcaption><strong>SpiceZen</strong>, BigCommerce to Shopify migration</figcaption>
+    </figure>
+  </section>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  <section class="section wrap" id="moves">
+    <div class="section-head">
+      <h2>What moves, and what does not</h2>
+      <p>Some things copy across. Others have to be rebuilt or replaced, and it is better to know which before you start.</p>
+    </div>
+    <table class="table stack sv-moves">
+      <caption class="sr-only">What can move from BigCommerce to Shopify and what to watch</caption>
+      <thead><tr><th scope="col">In your store now</th><th scope="col">Does it move?</th><th scope="col">What to watch</th></tr></thead>
+      <tbody>
+        <tr><td>Products, images, variants</td><td data-label="Does it move?"><span class="sv-move"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Yes</span></td><td data-label="What to watch">BigCommerce options and modifiers do not always match Shopify variants one to one</td></tr>
+        <tr><td>Customers and addresses</td><td data-label="Does it move?"><span class="sv-move"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Yes</span></td><td data-label="What to watch">Marketing consent has to stay accurate for each person</td></tr>
+        <tr><td>Order history</td><td data-label="Does it move?"><span class="sv-move"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Yes</span></td><td data-label="What to watch">Useful for support and repeat orders, so check totals and dates on a sample</td></tr>
+        <tr><td>Web addresses</td><td data-label="Does it move?"><span class="sv-move sv-move-no"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg>Redirected</span></td><td data-label="What to watch">Shopify uses its own address format, so each old page needs a redirect to its new one</td></tr>
+        <tr><td>Design</td><td data-label="Does it move?"><span class="sv-move sv-move-no"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg>No, rebuilt</span></td><td data-label="What to watch">BigCommerce themes do not run on Shopify. This is a good time to improve the layout</td></tr>
+        <tr><td>Apps and integrations</td><td data-label="Does it move?"><span class="sv-move sv-move-no"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg>No, replaced</span></td><td data-label="What to watch">Find the Shopify equivalent, or confirm you still need it</td></tr>
+        <tr><td>Customer passwords</td><td data-label="Does it move?"><span class="sv-move sv-move-no"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg>No</span></td><td data-label="What to watch">Shopify's newer customer accounts sign in with an emailed code, so no password is needed</td></tr>
+      </tbody>
+    </table>
+    <p class="sv-note">The <a href="/blog/bigcommerce-to-shopify-migration-guide">full migration guide</a> covers each step if you would rather do it yourself. Shipping by postcode has <a href="/blog/shopify-custom-shipping-rates-guide">a guide of its own</a>.</p>
+  </section>
+
+  <section class="section" id="rankings">
+    <div class="sv-answer">
+      <div class="wrap sv-answer-grid">
+        <h2>What happens to your Google rankings</h2>
+        <div class="sv-answer-text">
+          <p class="lead"><strong>Some movement is normal after any platform change, and nobody can honestly promise none.</strong></p>
+          <p>Your page addresses change, so Google has to visit every page again. The risk comes down a lot when every important page has a redirect, titles and descriptions are carried over, and missing pages are fixed quickly after launch. All three are part of the plan from the first step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="process">
+    <div class="section-head">
+      <h2>How the migration runs</h2>
+      <p>Your customers keep buying from BigCommerce until the last stage.</p>
+    </div>
+    <table class="table stack">
+      <caption class="sr-only">The four stages of a migration</caption>
+      <thead><tr><th scope="col">Stage</th><th scope="col">What I do</th><th scope="col">What you receive</th><th scope="col">Customers buy on</th></tr></thead>
+      <tbody>
+        <tr><td>1. Audit</td><td data-label="What I do">List your products, options, apps, integrations and the pages that bring in search traffic</td><td data-label="What you receive">A list of what moves, what changes and what can go, with a written scope and price</td><td data-label="Customers buy on">BigCommerce</td></tr>
+        <tr><td>2. Trial import</td><td data-label="What I do">Import a sample of products, customers and orders first, so mapping problems show up early</td><td data-label="What you receive">Real records to check against the old store</td><td data-label="Customers buy on">BigCommerce</td></tr>
+        <tr><td>3. Build and full import</td><td data-label="What I do">Set up the theme, shipping, tax and payments on a separate Shopify store</td><td data-label="What you receive">A complete store to test privately</td><td data-label="Customers buy on">BigCommerce</td></tr>
+        <tr><td>4. Switch and watch</td><td data-label="What I do">Bring new orders across, turn on redirects with the domain, and watch for missing pages</td><td data-label="What you receive">Support through the first weeks of trading</td><td data-label="Customers buy on"><strong>Shopify</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section wrap" id="included">
+    <div class="sv-price">
+      <div class="section-head">
+        <h2>What you get at the end</h2>
+        <p>One store to run, with nothing left depending on BigCommerce or on me.</p>
+      </div>
+      <dl class="sv-get">
+      <div><dt>Your data on Shopify</dt><dd>Products, customers and order history, checked against the old store.</dd></div>
+      <div><dt>A theme you can edit</dt><dd>Text, images and order change in the theme editor.</dd></div>
+      <div><dt>Shipping, tax and payments</dt><dd>Set up on Shopify and tried with test orders.</dd></div>
+      <div><dt>Redirects</dt><dd>Old page addresses pointed to their new pages.</dd></div>
+    </dl>
+    </div>
+  </section>
+
+  <section class="section wrap" id="price">
+    <div class="sv-price">
+      <div class="sv-price-text">
+        <h2>What affects the price</h2>
+        <p><strong>The awkward records matter more than the total.</strong> Products with unusual options take longer than a long list of simple ones.</p>
+        <p class="soft">The theme is usually the other large part. The estimator covers that side. Tell me about the data and I will scope the rest.</p>
+        <a class="button button-quiet" href="/figma-to-shopify-estimator">Estimate Your Project</a>
+      </div>
+      <div class="sv-factors">
+        <div><h3>Adds to the price</h3><ul><li>Products with many options or modifiers</li><li>Systems that connect to the store</li><li>Shipping rules by area or weight</li><li>A new custom design</li></ul></div>
+        <div><h3>Keeps it lower</h3><ul><li>Apps you no longer need, left behind</li><li>Old products cleared out first</li><li>An existing theme with light changes</li><li>A launch date away from peak season</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sv-ask">
+      <div class="section-head"><h2>Before we talk, have a rough idea of</h2></div>
+      <div>
+        <ul class="sv-list">
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>How many products and variants you sell</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>How many customers and orders to keep</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Which systems connect to the store</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Dates to avoid, such as peak season</span></li>
+        </ul>
+        <p class="sv-note">Estimates are fine at this stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="who">
+    <div class="sv-who">
+      <div class="sv-face"><img src="/src/tejas_website_image.webp" alt="Tejas Kedare" width="1080" height="1080" loading="lazy" decoding="async"></div>
+      <div>
+        <h2>Who you will work with</h2>
+        <p>I am Tejas Kedare, a freelance Shopify developer in India. I moved SpiceZen from BigCommerce and Rulop Foods from Wix. The person who plans your migration is the person who runs it.</p>
+        <a class="text-link" href="/about">More about Tejas <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="sv-ask">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary><h3>Will the store go offline?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>The work happens on a separate Shopify store while BigCommerce keeps selling. The switch itself is a domain change, planned for a quiet time.</p>
+        </details>
+        <details>
+          <summary><h3>Do customers have to create new accounts?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>No, their records can be imported. Passwords cannot be copied between platforms. With Shopify's newer customer accounts, people sign in using a code sent to their email.</p>
+        </details>
+        <details>
+          <summary><h3>Can you redesign the store at the same time?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Yes, and SpiceZen did exactly that. If you have a finished design, see how <a href="/figma-to-shopify">Figma to Shopify builds</a> work.</p>
+        </details>
+        <details>
+          <summary><h3>Do I have to share my Shopify password?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>No, and please do not. Shopify has collaborator access: I send a request, you choose what I can see, and you can remove it at any time.</p>
+        </details>
+        <details>
+          <summary><h3>Who owns the store when it is finished?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>You do. The store and theme live in your own Shopify account, nothing depends on a subscription to me, and another developer can take over from the documentation.</p>
+        </details>
+        <details>
+          <summary><h3>Can we work together from another country?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Yes. I work from India with clients in Australia, the UK, the US and elsewhere. Most of it happens in writing and on preview links, with calls when they help.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sv-ask">
+      <div class="section-head"><h2>Read next</h2></div>
+      <ul class="sv-next">
+        <li><a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce to Shopify migration guide: every step, including what goes wrong <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-vs-bigcommerce-vs-wix-2026">Shopify, BigCommerce or Wix: still deciding <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-customer-accounts-migration-guide">Shopify customer accounts: how sign-in works after the move <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sv-end">
+      <h2>Thinking about moving?</h2>
+      <p class="lead">Tell me roughly how big the store is and what it connects to. If staying on BigCommerce makes more sense, I will say so.</p>
+      <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div>
+    </div>
+  </section>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

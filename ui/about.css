@@ -1,0 +1,39 @@
+/* About page (ab-) and the not-found page (nf-). Shared parts come from service.css. */
+.ab-hero { display: grid; gap: 2.5rem; padding-top: clamp(1rem, 3vw, 2.5rem); }
+.ab-intro { display: grid; gap: 1.3rem; align-content: center; justify-items: start; }
+.ab-intro > p:not(.lead) { max-width: 38rem; }
+.ab-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 100%; border-radius: 6px; }
+
+.ab-roles { list-style: none; }
+.ab-roles > li { display: grid; gap: 0.8rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.ab-roles > li:last-child { border-bottom: 1px solid var(--line); }
+.ab-when { font-weight: 600; }
+.ab-roles ul { display: grid; gap: 0.5rem; padding-left: 1.2rem; list-style: disc; }
+.ab-roles ul li::marker { color: var(--accent); }
+
+.ab-two { display: grid; gap: 3.5rem; }
+.ab-tools { margin: 1.5rem 0 0; }
+.ab-tools > div { padding: 1rem 0; border-top: 1px solid var(--line); }
+.ab-tools dt { font-weight: 600; }
+.ab-tools dd { margin: 0.2rem 0 0; color: var(--soft); }
+.ab-study h3 { margin: 1.5rem 0 0.5rem; }
+
+.nf { padding-top: clamp(2.5rem, 7vw, 6rem); }
+.nf-text { display: grid; gap: 1.2rem; max-width: 44rem; }
+.nf-links { margin: 2.5rem 0 1rem; border-top: 2px solid var(--ink); list-style: none; }
+.nf-links a { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.nf-links a:hover { color: var(--accent); }
+.nf-links strong { font: 700 1.3rem/1.25 var(--display); }
+.nf-links span { grid-column: 1; color: var(--soft); }
+.nf-links .icon { grid-column: 2; grid-row: 1 / span 2; color: var(--accent); }
+
+@media (min-width: 720px) {
+  .nf-links a { grid-template-columns: 1fr 1.4fr auto; gap: 2rem; }
+  .nf-links span { grid-column: 2; }
+  .nf-links .icon { grid-column: 3; grid-row: 1; }
+}
+@media (min-width: 820px) {
+  .ab-hero { grid-template-columns: 1.35fr 1fr; gap: 4rem; }
+  .ab-roles > li { grid-template-columns: 1fr 1.2fr 2fr; gap: 2.5rem; }
+  .ab-two { grid-template-columns: 1.5fr 1fr; gap: 5rem; }
+}

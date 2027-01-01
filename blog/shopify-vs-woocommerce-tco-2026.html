@@ -1,1200 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify vs WooCommerce: Real Cost of Ownership 2026</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Beyond $39 a month versus free. Hosting, plugins, developer time, maintenance, security and performance, costed out properly for both platforms.">
-    <meta name="keywords"
-        content="shopify vs woocommerce, woocommerce vs shopify cost, shopify vs woocommerce total cost of ownership, is woocommerce cheaper than shopify, woocommerce maintenance cost, shopify pricing vs woocommerce, migrate woocommerce to shopify, shopify vs wordpress ecommerce">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify vs WooCommerce: Real Cost of Ownership 2026">
-                                    <meta property="og:description" content="Beyond $39 a month versus free. Hosting, plugins, developer time, maintenance, security and performance, costed out properly for both platforms.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp">
-                            <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify vs WooCommerce: The Real Total Cost of Ownership for 2026",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp",
-      "datePublished": "2026-01-08",
-      "dateModified": "2026-01-08",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026",
-      "wordCount": 3000,
-      "description": "Beyond $39 a month versus free. Hosting, plugins, developer time, maintenance, security and performance, costed out properly for both platforms."
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify vs WooCommerce: total cost of ownership</title>
+<meta name="description" content="Plan, hosting, extensions, card fees and upkeep compared with current prices, a worked example at $100,000 in sales, and when WooCommerce is the cheaper choice.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify vs WooCommerce: total cost of ownership">
+<meta property="og:description" content="Plan, hosting, extensions, card fees and upkeep compared with current prices, a worked example at $100,000 in sales, and when WooCommerce is the cheaper choice.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify vs WooCommerce: total cost of ownership">
+<meta name="twitter:description" content="Plan, hosting, extensions, card fees and upkeep compared with current prices, a worked example at $100,000 in sales, and when WooCommerce is the cheaper choice.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp">
+<meta property="article:published_time" content="2026-01-08">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify vs WooCommerce: total cost of ownership",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp",
+  "datePublished": "2026-01-08",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026",
+  "wordCount": 1210,
+  "description": "Plan, hosting, extensions, card fees and upkeep compared with current prices, a worked example at $100,000 in sales, and when WooCommerce is the cheaper choice."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://zectox.is-a.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://zectox.is-a.dev/blog"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Shopify vs Woocommerce TCO 2026",
-          "item": "https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify vs WooCommerce: total cost of ownership",
+      "item": "https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026"
     }
-    </script>
-
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-vs-woocommerce-tco-2026">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify vs WooCommerce: Real Cost of Ownership 2026">
-                                <meta name="twitter:description" content="Beyond $39 a month versus free. Hosting, plugins, developer time, maintenance, security and performance, costed out properly for both platforms.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_woocommerce_tco_banner.webp">
-                                <meta property="article:published_time" content="2026-01-08">
-                                <meta property="article:modified_time" content="2026-01-08">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-<style>
-        .cost-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 40px 0;
-            background: var(--card-bg);
-            font-size: 0.95em;
-        }
-
-        .cost-table th,
-        .cost-table td {
-            padding: 16px;
-            border: 1px solid var(--border-color);
-            text-align: left;
-        }
-
-        .cost-table th {
-            background: #008060;
-            color: white;
-            font-weight: 600;
-        }
-
-        .cost-table td.shopify-col {
-            background: rgba(0, 128, 96, 0.08);
-        }
-
-        .cost-table td.woo-col {
-            background: rgba(124, 58, 237, 0.08);
-        }
-
-        .winner {
-            background: rgba(0, 200, 100, 0.15) !important;
-            font-weight: 600;
-        }
-
-        .loser {
-            background: rgba(255, 92, 0, 0.1) !important;
-            color: var(--tone-orange);
-        }
-
-        .cost-breakdown-box {
-            background: linear-gradient(135deg, #f6f8fa 0%, #e9ecef 100%);
-            padding: 32px;
-            border-radius: 12px;
-            margin: 40px 0;
-            border: 2px solid #008060;
-        }
-
-        .trap-box {
-            background: var(--card-bg);
-            border-left: 4px solid #ff5c00;
-            padding: 24px;
-            margin: 32px 0;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .decision-box {
-            background: var(--card-bg);
-            border-left: 4px solid #008060;
-            padding: 24px;
-            margin: 32px 0;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .scenario-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 20px 0;
-        }
-
-        .scenario-card h4 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .checklist-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin: 12px 0;
-        }
-
-        .checklist-item i {
-            color: var(--tone-green);
-            margin-top: 4px;
-        }
-
-        .toc {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 24px;
-            margin: 32px 0;
-        }
-
-        .toc h3 {
-            margin-top: 0;
-        }
-
-        .toc ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .toc li {
-            margin: 8px 0;
-        }
-
-        .toc a {
-            color: var(--tone-green);
-            text-decoration: none;
-        }
-
-        .toc a:hover {
-            text-decoration: underline;
-        }
-
-        .highlight-stat {
-            background: linear-gradient(135deg, #008060 0%, #00a47c 100%);
-            color: white;
-            padding: 24px;
-            border-radius: 12px;
-            text-align: center;
-            margin: 32px 0;
-        }
-
-        .highlight-stat .number {
-            font-size: 3em;
-            font-weight: 700;
-            display: block;
-        }
-    </style>
-    <link rel="preload" as="image" href="/blog/images/shopify_woocommerce_tco_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_woocommerce_tco_banner.webp" alt="Shopify vs WooCommerce Total Cost of Ownership 2026" width="1200" height="630" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <span class="tag" style="background: #008060; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; text-transform: uppercase; margin-bottom: 12px; display: inline-block;">Platform Comparison</span>
-                        <h1>Shopify vs WooCommerce: The Real Total Cost of Ownership for 2026</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: January 8, 2026</span> • <span>45 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">"WooCommerce is free." "Shopify costs $39/month." If you've read any Shopify vs WooCommerce comparison, you've seen these numbers. And they're both completely wrong—or at least dangerously misleading.</p>
-
-                    <p>Here's the uncomfortable truth that most comparison articles won't tell you: <strong>The platform fee is the smallest part of your ecommerce costs.</strong> Whether you pay $0 or $39/month for your base platform is almost irrelevant when you're spending $500-$2000/month on everything else.</p>
-
-                    <p>I build Shopify stores, so weigh my view accordingly. Running costs on either platform can be small or very large. The platform itself isn't the determining factor—it's how you use it, what you need, and what you're willing to manage yourself.</p>
-
-                    <p>This guide will give you the complete picture. After 5,000+ words of honest analysis, you'll know exactly what each platform will cost YOU based on your specific situation—not some generic "Shopify costs this, WooCommerce costs that" nonsense.</p>
-
-                    <div class="toc">
-                        <h3>📋 Table of Contents</h3>
-                        <ul>
-                            <li><a href="#cost-buckets">1. The 7 Cost Buckets Most Comparisons Miss</a></li>
-                            <li><a href="#year-one">2. Year 1 Cost Breakdown: Real Numbers</a></li>
-                            <li><a href="#year-two-plus">3. Year 2+ Ongoing Costs</a></li>
-                            <li><a href="#hidden-costs">4. The Hidden Costs Nobody Talks About</a></li>
-                            <li><a href="#cost-traps">5. Cost Traps That Will Wreck Your Budget</a></li>
-                            <li><a href="#when-shopify-wins">6. When Shopify Wins (Be Honest)</a></li>
-                            <li><a href="#when-woo-wins">7. When WooCommerce Wins (Be Fair)</a></li>
-                            <li><a href="#real-scenarios">8. Real Scenario Comparisons</a></li>
-                            <li><a href="#decision-checklist">9. Your Decision Checklist</a></li>
-                            <li><a href="#migration">10. Already on WooCommerce? Migration Guide</a></li>
-                        </ul>
-                    </div>
-
-                    <h2 id="cost-buckets">1. The 7 Cost Buckets Most Comparisons Miss</h2>
-
-                    <p>Before we compare anything, let's establish the actual cost categories for running an ecommerce store. These apply to BOTH platforms:</p>
-
-                    <h3>Bucket 1: Platform/Software Fees</h3>
-                    <p>This is what most comparisons focus on exclusively. For Shopify, it's the monthly subscription ($39-$399). For WooCommerce, it's technically $0 since the plugin is free.</p>
-                    <p><strong>Reality check:</strong> This is usually 5-15% of your total ecommerce operating costs. Obsessing over this number is like choosing a restaurant based on the price of water.</p>
-
-                    <h3>Bucket 2: Hosting & Infrastructure</h3>
-                    <p><strong>Shopify:</strong> Included in your subscription. Shopify handles all servers, CDN, SSL, and scaling. You pay nothing extra regardless of traffic.</p>
-                    <p><strong>WooCommerce:</strong> You need to buy hosting separately. Options range from $5/month shared hosting (terrible for ecommerce) to $500+/month managed WordPress hosting (necessary for serious stores).</p>
-
-                    <h3>Bucket 3: Plugins/Apps & Extensions</h3>
-                    <p>Both platforms require additional tools to get full functionality. Reviews, email popups, upsells, subscriptions, inventory management—none of this is included in the base platform.</p>
-                    <p><strong>Shopify App Store:</strong> ~8,000 apps. Most charge monthly fees ($5-$500/month each). Average store uses 6-12 apps.</p>
-                    <p><strong>WooCommerce Extensions:</strong> ~1,500+ official extensions plus thousands of third-party plugins. Mix of one-time purchases ($49-$299) and subscriptions ($99-$299/year).</p>
-
-                    <h3>Bucket 4: Payment Processing</h3>
-                    <p>Every sale has a processing fee. This is often the single largest ongoing cost for both platforms.</p>
-                    <p><strong>Shopify Payments:</strong> 2.4-2.9% + 30¢ depending on plan. Use third-party processors and add 0.5-2% extra fee.</p>
-                    <p><strong>WooCommerce:</strong> Stripe/PayPal typically 2.9% + 30¢. No platform surcharge for external processors.</p>
-
-                    <h3>Bucket 5: Development & Customization</h3>
-                    <p>Unless you're using 100% out-of-the-box functionality (and you won't be), you'll need developer help.</p>
-                    <p><strong>Shopify developers:</strong> $75-$200/hour. Liquid + React for Hydrogen. Smaller pool of specialized developers.</p>
-                    <p><strong>WordPress/WooCommerce developers:</strong> $50-$150/hour. PHP + JavaScript. Much larger pool, widely available.</p>
-
-                    <h3>Bucket 6: Maintenance & Support</h3>
-                    <p>Ongoing care: updates, security patches, bug fixes, optimization.</p>
-                    <p><strong>Shopify:</strong> Mostly handled by Shopify. You update apps and themes. 24/7 support included.</p>
-                    <p><strong>WooCommerce:</strong> 100% your responsibility. WordPress core, theme, every plugin—you manage it all. Support from individual plugin developers (quality varies wildly).</p>
-
-                    <h3>Bucket 7: Security & Compliance</h3>
-                    <p>PCI compliance, SSL certificates, malware scanning, backups, fraud protection.</p>
-                    <p><strong>Shopify:</strong> All included. Level 1 PCI compliant out of the box. Fraud analysis built in.</p>
-                    <p><strong>WooCommerce:</strong> SSL often included with quality hosting. PCI compliance is your responsibility. Need security plugins ($100-300/year) and backup services ($50-100/year).</p>
-
-                    <div class="highlight-stat">
-                        <span class="number">81%</span>
-                        <span>of WooCommerce stores underestimate their true annual costs by at least 40%</span>
-                    </div>
-
-                    <h2 id="year-one">2. Year 1 Cost Breakdown: Real Numbers</h2>
-
-                    <p>Let's get specific. Here's what you'll actually pay in your first year for a store processing 50-500 orders/month:</p>
-
-                    <div class="cost-breakdown-box">
-                        <h3 class="mt-0 text-brand">Year 1 Total Cost of Ownership</h3>
-                        
-                        <table class="cost-table">
-                            <thead>
-                                <tr>
-                                    <th>Cost Category</th>
-                                    <th class="shopify-col">Shopify (Basic)</th>
-                                    <th class="woo-col">WooCommerce</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Platform Fee</strong></td>
-                                    <td class="shopify-col">$468/year</td>
-                                    <td class="woo-col winner">$0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Hosting</strong></td>
-                                    <td class="shopify-col winner">$0 (included)</td>
-                                    <td class="woo-col">$360-$1,200/year</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>SSL Certificate</strong></td>
-                                    <td class="shopify-col winner">$0 (included)</td>
-                                    <td class="woo-col">$0-$100/year</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Theme/Design</strong></td>
-                                    <td class="shopify-col">$0-$380</td>
-                                    <td class="woo-col">$0-$200</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Essential Apps/Plugins</strong></td>
-                                    <td class="woo-col loser">$1,200-$3,600/year</td>
-                                    <td class="woo-col">$400-$1,500/year</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Email Marketing Integration</strong></td>
-                                    <td class="shopify-col">$0-$600/year</td>
-                                    <td class="woo-col">$0-$600/year</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Security & Backups</strong></td>
-                                    <td class="shopify-col winner">$0 (included)</td>
-                                    <td class="woo-col">$150-$400/year</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Initial Development/Setup</strong></td>
-                                    <td class="shopify-col">$500-$3,000</td>
-                                    <td class="woo-col">$1,000-$5,000</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Payment Processing (@ $100K revenue)</strong></td>
-                                    <td class="shopify-col">$2,900</td>
-                                    <td class="woo-col">$2,900</td>
-                                </tr>
-                                <tr class="row-total">
-                                    <td><strong>YEAR 1 TOTAL</strong></td>
-                                    <td class="shopify-col"><strong>$5,068 - $10,948</strong></td>
-                                    <td class="woo-col"><strong>$4,810 - $11,900</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <p style="margin-top: 24px; font-size: 1.1em;"><strong>Key Insight:</strong> At the $100K revenue level, the platforms cost almost identical amounts. The "free" WooCommerce advantage disappears when you add hosting, security, and the higher initial development costs.</p>
-                    </div>
-
-                    <h3>Breaking Down the Shopify Numbers</h3>
-
-                    <p><strong>Platform Fee ($468/year):</strong> Shopify Basic at $39/month. Non-negotiable.</p>
-
-                    <p><strong>Hosting ($0):</strong> Shopify includes unlimited bandwidth, global CDN, and automatic scaling. During your Black Friday sale when traffic spikes 10x, you pay nothing extra.</p>
-
-                    <p><strong>Essential Apps ($1,200-$3,600/year):</strong> This is where Shopify gets expensive. A typical store needs:</p>
-                    <ul>
-                        <li>Reviews app (Loox, Judge.me): $10-$50/month</li>
-                        <li>Email popup (Privy, Klaviyo forms): $0-$30/month</li>
-                        <li>Upsell/Cross-sell: $20-$50/month</li>
-                        <li>Shipping/fulfillment: $0-$50/month</li>
-                        <li>SEO tools: $0-$80/month</li>
-                        <li>Subscriptions (if applicable): $50-$100/month</li>
-                    </ul>
-                    <p>Conservative estimate: $100-$300/month in apps.</p>
-
-                    <h3>Breaking Down the WooCommerce Numbers</h3>
-
-                    <p><strong>Platform Fee ($0):</strong> WooCommerce is free. WordPress is free.</p>
-
-                    <p><strong>Hosting ($360-$1,200/year):</strong> This is critical. Here's what different hosting levels get you:</p>
-                    <ul>
-                        <li><strong>$30/month (Bluehost, SiteGround basic):</strong> Works for &lt;100 orders/month. Will crash under traffic spikes. No staging environment. Limited support.</li>
-                        <li><strong>$50-$100/month (Managed WordPress like Cloudways, Kinsta):</strong> Proper performance, staging, automatic backups. Minimum for serious ecommerce.</li>
-                        <li><strong>$200+/month (WP Engine, Pressidium):</strong> Enterprise-grade. Necessary for 500+ daily visitors.</li>
-                    </ul>
-
-                    <p><strong>Essential Plugins ($400-$1,500/year):</strong> WooCommerce extensions are often one-time purchases OR annual subscriptions:</p>
-                    <ul>
-                        <li>WooCommerce Subscriptions: $249/year</li>
-                        <li>Advanced shipping/tax: $79-$199/year</li>
-                        <li>Reviews plugin: $0-$99 one-time</li>
-                        <li>Security (Wordfence, Sucuri): $100-$200/year</li>
-                        <li>Backups (UpdraftPlus Premium): $70/year</li>
-                        <li>Performance (WP Rocket): $59/year</li>
-                    </ul>
-
-                    <p><strong>Initial Development ($1,000-$5,000):</strong> WooCommerce requires more initial setup. Payment gateway configuration, shipping zones, tax setup, theme customization—it's more hands-on. Shopify is more plug-and-play.</p>
-
-                    <h2 id="year-two-plus">3. Year 2+ Ongoing Costs</h2>
-
-                    <p>Year 1 includes setup costs. Year 2 and beyond is where the real TCO picture emerges:</p>
-
-                    <table class="cost-table">
-                        <thead>
-                            <tr>
-                                <th>Ongoing Annual Costs</th>
-                                <th class="shopify-col">Shopify</th>
-                                <th class="woo-col">WooCommerce</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Platform/Hosting</td>
-                                <td class="shopify-col">$468-$3,588</td>
-                                <td class="woo-col">$360-$2,400</td>
-                            </tr>
-                            <tr>
-                                <td>Apps/Plugin Renewals</td>
-                                <td class="shopify-col loser">$1,200-$4,800</td>
-                                <td class="woo-col winner">$300-$1,200</td>
-                            </tr>
-                            <tr>
-                                <td>Security & Compliance</td>
-                                <td class="shopify-col winner">$0</td>
-                                <td class="woo-col">$150-$500</td>
-                            </tr>
-                            <tr>
-                                <td>Bug Fixes & Maintenance</td>
-                                <td class="shopify-col winner">$500-$2,000</td>
-                                <td class="woo-col loser">$1,500-$5,000</td>
-                            </tr>
-                            <tr>
-                                <td>Your Time (@ $50/hr value)</td>
-                                <td class="shopify-col winner">$500-$1,000</td>
-                                <td class="woo-col loser">$2,000-$5,000</td>
-                            </tr>
-                            <tr class="row-total">
-                                <td><strong>ANNUAL ONGOING (Yr 2+)</strong></td>
-                                <td class="shopify-col"><strong>$2,668 - $11,388</strong></td>
-                                <td class="woo-col"><strong>$4,310 - $14,100</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="trap-box">
-                        <h4 style="margin-top: 0; color: var(--tone-orange);">⚠️ The "Your Time" Factor</h4>
-                        <p>This is the most underestimated cost. WooCommerce requires ongoing attention:</p>
-                        <ul>
-                            <li>WordPress core updates (monthly)</li>
-                            <li>Plugin updates (weekly)</li>
-                            <li>Security monitoring</li>
-                            <li>Performance optimization</li>
-                            <li>Troubleshooting conflicts</li>
-                            <li>Hosting management</li>
-                        </ul>
-                        <p class="mb-0">If you value your time at $50/hour and spend 3 hours/week on WooCommerce maintenance, that's <strong>$7,800/year</strong> in opportunity cost. Shopify reduces this to maybe 1 hour/week.</p>
-                    </div>
-
-                    <h2 id="hidden-costs">4. The Hidden Costs Nobody Talks About</h2>
-
-                    <p>Beyond the obvious costs, there are expenses that sneak up on store owners:</p>
-
-                    <h3>Hidden Cost #1: Plugin Conflicts</h3>
-                    <p><strong>WooCommerce:</strong> When you update WordPress, a plugin breaks. When you update a plugin, another plugin conflicts. This is a constant cycle. Each incident costs $100-$500 to diagnose and fix.</p>
-                    <p><strong>Shopify:</strong> App conflicts exist but are rarer. Shopify's ecosystem is more controlled.</p>
-
-                    <h3>Hidden Cost #2: Performance Degradation</h3>
-                    <p><strong>WooCommerce:</strong> Without active optimization, WooCommerce sites slow down over time. Database bloat, plugin overhead, unoptimized images—it accumulates. Expect to pay for performance audits ($300-$1,000) periodically.</p>
-                    <p><strong>Shopify:</strong> Performance is generally consistent. Shopify controls the infrastructure.</p>
-
-                    <h3>Hidden Cost #3: Security Incidents</h3>
-                    <p><strong>WooCommerce:</strong> WordPress is the most attacked CMS in the world. Even with security plugins, incidents happen. Cleaning a hacked site: $200-$1,000. Lost sales during downtime: varies wildly.</p>
-                    <p><strong>Shopify:</strong> Security is Shopify's problem. They have a dedicated security team. You're unlikely to experience a platform-level breach.</p>
-
-                    <h3>Hidden Cost #4: Platform Updates & Migration</h3>
-                    <p><strong>WooCommerce:</strong> Major WooCommerce updates sometimes break things. PHP version upgrades require testing. WordPress 6.x to 7.x migrations will require attention.</p>
-                    <p><strong>Shopify:</strong> Updates happen automatically. Rarely break anything. No action required from you.</p>
-
-                    <h3>Hidden Cost #5: Scaling Prep</h3>
-                    <p><strong>WooCommerce:</strong> If you 10x your traffic, you need to 10x your hosting. This isn't automatic. Server upgrades, caching configuration, CDN setup—all require work.</p>
-                    <p><strong>Shopify:</strong> Scales automatically. Kylie Cosmetics crashed a Shopify competitor during a launch but never crashed Shopify.</p>
-
-                    <div class="highlight-stat" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
-                        <span class="number">$4,800</span>
-                        <span>Average annual hidden costs for WooCommerce stores doing $250K+</span>
-                    </div>
-
-                    <h2 id="cost-traps">5. Cost Traps That Will Wreck Your Budget</h2>
-
-                    <p>Whether you choose Shopify or WooCommerce, avoid these traps:</p>
-
-                    <h3>Trap #1: The "Free" Plugin Trap (WooCommerce)</h3>
-                    <p>Free plugins are tempting. But they come with hidden costs:</p>
-                    <ul>
-                        <li><strong>No support:</strong> When it breaks, you're on your own (or paying a developer)</li>
-                        <li><strong>Security risk:</strong> Unmaintained plugins are vulnerability magnets</li>
-                        <li><strong>Performance overhead:</strong> Poorly coded free plugins slow your site</li>
-                        <li><strong>Feature limitations:</strong> You'll outgrow it and need to migrate data</li>
-                    </ul>
-                    <p><strong>Better approach:</strong> Budget $500-$1,000/year for premium plugins. The support and quality are worth it.</p>
-
-                    <h3>Trap #2: The App Stacking Trap (Shopify)</h3>
-                    <p>Every Shopify app solves one problem. Before you know it, you have 20 apps:</p>
-                    <ul>
-                        <li><strong>Cost bloat:</strong> $10/month × 20 apps = $200/month</li>
-                        <li><strong>Performance death:</strong> Each app adds JavaScript. 20 apps = 6-second load time</li>
-                        <li><strong>Conflicts:</strong> Apps don't always play nice together</li>
-                    </ul>
-                    <p><strong>Better approach:</strong> Hire a developer to build custom solutions. $2,000 for a feature beats $50/month forever.</p>
-
-                    <h3>Trap #3: The Cheap Hosting Trap (WooCommerce)</h3>
-                    <p>$3/month hosting sounds great until:</p>
-                    <ul>
-                        <li>Your site crashes during a sale</li>
-                        <li>Page load time hits 8 seconds</li>
-                        <li>You get hacked and have no backups</li>
-                        <li>Support takes 48 hours to respond</li>
-                    </ul>
-                    <p><strong>Reality:</strong> Serious WooCommerce hosting starts at $30/month minimum. $50-$100/month is optimal for most stores.</p>
-
-                    <h3>Trap #4: The DIY Development Trap (Both)</h3>
-                    <p>"I'll customize it myself" leads to:</p>
-                    <ul>
-                        <li>Broken code that a real developer has to fix</li>
-                        <li>Security vulnerabilities from copy-pasted snippets</li>
-                        <li>Weeks of your time worth thousands of dollars</li>
-                        <li>A mess that costs more to untangle than starting fresh</li>
-                    </ul>
-                    <p><strong>Better approach:</strong> Pay for quality development upfront. It's cheaper in the long run.</p>
-
-                    <h3>Trap #5: The Feature Envy Trap (Both)</h3>
-                    <p>"Competitor X has a fancy feature, so we need it too."</p>
-                    <p>Result: Paying for features you don't need that don't move the needle.</p>
-                    <p><strong>Better approach:</strong> Focus on conversion rate optimization. A 0.5% conversion improvement matters more than a fancy product configurator.</p>
-
-                    <h2 id="when-shopify-wins">6. When Shopify Wins (Being Honest)</h2>
-
-                    <p>I'll be straight with you—Shopify is the better choice in these scenarios:</p>
-
-                    <h3>✅ You Value Your Time Over Money</h3>
-                    <p>If your time is worth $100+/hour and you'd rather focus on marketing, product development, and growth than managing hosting and plugins, Shopify wins. The managed approach saves 5-15 hours/month.</p>
-
-                    <h3>✅ You're Non-Technical</h3>
-                    <p>Shopify's admin is genuinely easier. Adding products, managing orders, running reports—it all makes sense without training. WooCommerce's WordPress admin is more complex.</p>
-
-                    <h3>✅ You Need Reliability Over Everything</h3>
-                    <p>Shopify has 99.99% uptime. They handle updates, security, scaling. You never worry about your site going down during a sale.</p>
-
-                    <h3>✅ You're Growing Fast</h3>
-                    <p>Scaling from 100 to 10,000 orders/month? Shopify doesn't blink. WooCommerce requires hosting upgrades, caching optimization, database tuning.</p>
-
-                    <h3>✅ You Want Integrated POS</h3>
-                    <p>Shopify POS is excellent if you have retail locations. The online/offline inventory sync just works. WooCommerce POS solutions are janky comparisons.</p>
-
-                    <h3>✅ You're Starting from Zero</h3>
-                    <p>First-time store owner? Shopify gets you selling faster. The learning curve is gentler. You can always migrate later if needed.</p>
-
-                    <div class="decision-box">
-                        <h4 class="mt-0 text-brand">💰 Shopify ROI Calculation</h4>
-                        <p>If Shopify saves you 10 hours/month and your time is worth $75/hour:</p>
-                        <ul>
-                            <li>Monthly time savings: 10 hours × $75 = $750</li>
-                            <li>Monthly Shopify premium over WooCommerce: ~$100</li>
-                            <li><strong>Net monthly savings: $650</strong></li>
-                        </ul>
-                        <p class="mb-0">That's $7,800/year in value from the "more expensive" platform.</p>
-                    </div>
-
-                    <h2 id="when-woo-wins">7. When WooCommerce Wins (Being Fair)</h2>
-
-                    <p>WooCommerce has genuine advantages in specific scenarios:</p>
-
-                    <h3>✅ You Need Deep Customization</h3>
-                    <p>WooCommerce is open-source. You can modify literally anything. Need a custom checkout flow? Custom pricing logic? Integration with a obscure ERP? WooCommerce has no limits.</p>
-                    <p>Shopify has limits. Their checkout is mostly locked down (unless you're on Plus). Certain customizations are impossible or require workarounds.</p>
-
-                    <h3>✅ You Have In-House Development</h3>
-                    <p>If you have PHP developers on staff, WooCommerce development is faster and cheaper. The WordPress/PHP ecosystem is massive. Finding developers is easier.</p>
-
-                    <h3>✅ You Need Content + Commerce</h3>
-                    <p>Running a content-heavy site with integrated ecommerce? WordPress is the world's best CMS. Shopify's blog is basic.</p>
-                    <p>Example: A recipe site selling cooking equipment, a fitness blog selling programs, a media company selling merchandise.</p>
-
-                    <h3>✅ You're Bootstrapping on Extreme Budget</h3>
-                    <p>If you genuinely need to launch for under $1,000 total and can manage everything yourself, WooCommerce + cheap hosting is possible. Not recommended, but possible.</p>
-
-                    <h3>✅ You Hate Vendor Lock-In</h3>
-                    <p>With WooCommerce, you own everything. Your data, your code, your hosting. You can move hosts, modify core files, do whatever you want.</p>
-                    <p>Shopify owns the platform. You rent access. If Shopify changes pricing or policies, you adapt or migrate.</p>
-
-                    <h3>✅ Complex B2B Requirements</h3>
-                    <p>WooCommerce has more mature B2B plugins for complex quote workflows, negotiated pricing, and approval processes. Shopify's B2B tools are improving but less flexible.</p>
-
-                    <div class="decision-box" style="border-left-color: #7c3aed;">
-                        <h4 style="margin-top: 0; color: var(--tone-purple);">🔧 WooCommerce ROI Calculation</h4>
-                        <p>If you have a developer on staff at $70K/year ($35/hour):</p>
-                        <ul>
-                            <li>WooCommerce customizations done in-house: $35/hour</li>
-                            <li>Shopify customizations (external): $100+/hour</li>
-                            <li>10 hours/month of custom work: $350 vs $1,000+</li>
-                        </ul>
-                        <p class="mb-0">That's <strong>$7,800+/year saved</strong> if you regularly need customizations.</p>
-                    </div>
-
-                    <h2 id="real-scenarios">8. Real Scenario Comparisons</h2>
-
-                    <p>Let's look at specific business profiles and calculate real costs:</p>
-
-                    <div class="scenario-card">
-                        <h4>Scenario 1: Startup DTC Brand ($50K/year revenue)</h4>
-                        <p><strong>Profile:</strong> Solo founder, 50-100 orders/month, simple products, limited budget</p>
-                        
-                        <table class="cost-table" style="font-size: 0.9em;">
-                            <tr>
-                                <th>Cost</th>
-                                <th>Shopify</th>
-                                <th>WooCommerce</th>
-                            </tr>
-                            <tr>
-                                <td>Platform/Hosting</td>
-                                <td>$468</td>
-                                <td>$360</td>
-                            </tr>
-                            <tr>
-                                <td>Apps/Plugins</td>
-                                <td>$600</td>
-                                <td>$200</td>
-                            </tr>
-                            <tr>
-                                <td>Processing (@ 2.9%)</td>
-                                <td>$1,450</td>
-                                <td>$1,450</td>
-                            </tr>
-                            <tr>
-                                <td>Your Time (10hrs/mo @ $30)</td>
-                                <td>$3,600</td>
-                                <td>$7,200</td>
-                            </tr>
-                            <tr class="row-total">
-                                <td><strong>TOTAL</strong></td>
-                                <td><strong>$6,118</strong></td>
-                                <td><strong>$9,210</strong></td>
-                            </tr>
-                        </table>
-                        <p><strong>Verdict:</strong> Shopify wins. At this scale, your time is more valuable than the platform savings. Shopify lets you focus on growing revenue.</p>
-                    </div>
-
-                    <div class="scenario-card">
-                        <h4>Scenario 2: Established Brand ($500K/year revenue)</h4>
-                        <p><strong>Profile:</strong> 3-person team, 500-1000 orders/month, multiple product categories, some custom needs</p>
-                        
-                        <table class="cost-table" style="font-size: 0.9em;">
-                            <tr>
-                                <th>Cost</th>
-                                <th>Shopify</th>
-                                <th>WooCommerce</th>
-                            </tr>
-                            <tr>
-                                <td>Platform/Hosting</td>
-                                <td>$1,068</td>
-                                <td>$1,200</td>
-                            </tr>
-                            <tr>
-                                <td>Apps/Plugins</td>
-                                <td>$3,600</td>
-                                <td>$1,000</td>
-                            </tr>
-                            <tr>
-                                <td>Development</td>
-                                <td>$5,000</td>
-                                <td>$8,000</td>
-                            </tr>
-                            <tr>
-                                <td>Processing (@ 2.6%)</td>
-                                <td>$13,000</td>
-                                <td>$14,500</td>
-                            </tr>
-                            <tr>
-                                <td>Maintenance</td>
-                                <td>$1,500</td>
-                                <td>$3,000</td>
-                            </tr>
-                            <tr class="row-total">
-                                <td><strong>TOTAL</strong></td>
-                                <td><strong>$24,168</strong></td>
-                                <td><strong>$27,700</strong></td>
-                            </tr>
-                        </table>
-                        <p><strong>Verdict:</strong> Close, but Shopify still edges ahead due to lower maintenance burden and better payment processing on higher plans.</p>
-                    </div>
-
-                    <div class="scenario-card">
-                        <h4>Scenario 3: Content + Commerce Publisher ($300K/year revenue)</h4>
-                        <p><strong>Profile:</strong> Blog with 100K visitors/month, sells digital products and merchandise, heavy content focus</p>
-                        
-                        <table class="cost-table" style="font-size: 0.9em;">
-                            <tr>
-                                <th>Cost</th>
-                                <th>Shopify</th>
-                                <th>WooCommerce</th>
-                            </tr>
-                            <tr>
-                                <td>Platform/Hosting</td>
-                                <td>$468 + $200 (blog hosting)</td>
-                                <td>$1,800</td>
-                            </tr>
-                            <tr>
-                                <td>Content Management</td>
-                                <td>$600 (workarounds)</td>
-                                <td>$0 (native WordPress)</td>
-                            </tr>
-                            <tr>
-                                <td>Apps/Plugins</td>
-                                <td>$2,400</td>
-                                <td>$800</td>
-                            </tr>
-                            <tr>
-                                <td>Development</td>
-                                <td>$6,000</td>
-                                <td>$4,000</td>
-                            </tr>
-                            <tr class="row-total">
-                                <td><strong>TOTAL (non-transaction)</strong></td>
-                                <td><strong>$9,668</strong></td>
-                                <td><strong>$6,600</strong></td>
-                            </tr>
-                        </table>
-                        <p><strong>Verdict:</strong> WooCommerce wins. WordPress is unbeatable for content. Running Shopify + WordPress separately adds complexity and cost.</p>
-                    </div>
-
-                    <div class="scenario-card">
-                        <h4>Scenario 4: Enterprise Scale ($2M+/year revenue)</h4>
-                        <p><strong>Profile:</strong> 10-person team, 3000+ orders/month, complex operations, B2B + DTC</p>
-                        
-                        <table class="cost-table" style="font-size: 0.9em;">
-                            <tr>
-                                <th>Cost</th>
-                                <th>Shopify Plus</th>
-                                <th>WooCommerce (Enterprise)</th>
-                            </tr>
-                            <tr>
-                                <td>Platform/Hosting</td>
-                                <td>$28,800</td>
-                                <td>$6,000</td>
-                            </tr>
-                            <tr>
-                                <td>Apps/Plugins</td>
-                                <td>$12,000</td>
-                                <td>$4,000</td>
-                            </tr>
-                            <tr>
-                                <td>Development Team</td>
-                                <td>$40,000</td>
-                                <td>$80,000</td>
-                            </tr>
-                            <tr>
-                                <td>DevOps/Maintenance</td>
-                                <td>$0 (Shopify handles)</td>
-                                <td>$25,000</td>
-                            </tr>
-                            <tr class="row-total">
-                                <td><strong>TOTAL</strong></td>
-                                <td><strong>$80,800</strong></td>
-                                <td><strong>$115,000</strong></td>
-                            </tr>
-                        </table>
-                        <p><strong>Verdict:</strong> Shopify Plus saves money at scale because you don't need DevOps staff. The platform fee seems high but eliminates infrastructure costs.</p>
-                    </div>
-
-                    <h2 id="decision-checklist">9. Your Decision Checklist</h2>
-
-                    <p>Answer these questions honestly:</p>
-
-                    <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 32px 0;">
-                        <h3 class="mt-0 text-brand">Choose Shopify If:</h3>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You value your time highly (worth $50+/hour)</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You're non-technical or prefer not to manage infrastructure</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>Reliability and uptime are critical</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You're scaling quickly and need automatic scaling</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You need POS or omnichannel retail</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You're starting fresh and want to launch fast</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square"></i>
-                            <span>You don't have in-house developers</span>
-                        </div>
-                    </div>
-
-                    <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 32px 0;">
-                        <h3 style="margin-top: 0; color: var(--tone-purple);">Choose WooCommerce If:</h3>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>You have in-house PHP/WordPress developers</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>You need deep customization that Shopify can't do</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>Content is a major part of your business</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>You're comfortable managing hosting and security</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>You prioritize data ownership and portability</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>You have complex B2B requirements</span>
-                        </div>
-                        <div class="checklist-item">
-                            <i class="fas fa-check-square" style="color: var(--tone-purple);"></i>
-                            <span>Budget is extremely tight AND you can self-manage</span>
-                        </div>
-                    </div>
-
-                    <h2 id="migration">10. Already on WooCommerce? Migration Considerations</h2>
-
-                    <p>If you're experiencing WooCommerce fatigue—slow site, constant maintenance, plugin conflicts—migration to Shopify is an option. Here's what to know:</p>
-
-                    <h3>Migration Costs</h3>
-                    <ul>
-                        <li><strong>DIY with apps:</strong> $50-$200 for migration apps. Works for small stores with simple data.</li>
-                        <li><strong>Professional migration:</strong> $2,000-$10,000 depending on complexity. Includes data, design, and testing.</li>
-                        <li><strong>Full redesign + migration:</strong> $10,000-$30,000. New theme, new store, optimized for Shopify.</li>
-                    </ul>
-
-                    <h3>What Migrates Easily</h3>
-                    <ul>
-                        <li>Products (including variants, images, descriptions)</li>
-                        <li>Customers (email, name, address)</li>
-                        <li>Order history</li>
-                    </ul>
-
-                    <h3>What Needs Work</h3>
-                    <ul>
-                        <li>Design (theme won't transfer—needs rebuild)</li>
-                        <li>URLs (need redirects for SEO)</li>
-                        <li>Plugin functionality (find equivalent Shopify apps)</li>
-                        <li>Custom functionality (rebuild in Liquid)</li>
-                    </ul>
-
-                    <h3>Timeline Reality</h3>
-                    <p>Plan for 4-8 weeks for a proper migration. Rush jobs cause problems. You need time for:</p>
-                    <ol>
-                        <li>Data export and cleanup</li>
-                        <li>Shopify setup and configuration</li>
-                        <li>Theme development</li>
-                        <li>Data import</li>
-                        <li>Testing (critical)</li>
-                        <li>URL redirects setup</li>
-                        <li>DNS cutover</li>
-                        <li>Post-launch monitoring</li>
-                    </ol>
-
-                    <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 40px 0; border: 2px solid #008060;">
-                        <h3 class="mt-0 text-brand">Need a Platform Decision or Migration Estimate?</h3>
-                        <p class="text-lg">I specialize in helping merchants make the right platform choice and executing clean migrations. In a free 30-minute call, I can:</p>
-                        <ul>
-                            <li>Analyze your current costs (bring your numbers)</li>
-                            <li>Calculate your true TCO on both platforms</li>
-                            <li>Identify which platform fits your growth stage</li>
-                            <li>Provide a migration estimate if you're switching</li>
-                        </ul>
-                        <a href="/#schedule" class="btn-primary mt-16">Book Your Free Platform Audit</a>
-                        <p style="margin: 16px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">No sales pitch. Data-driven recommendations based on your actual situation.</p>
-                    </div>
-
-                    <h2>Conclusion: It's Not About Which Is "Better"</h2>
-
-                    <p>Shopify isn't better than WooCommerce. WooCommerce isn't better than Shopify. The right platform is the one that costs YOU less while meeting YOUR needs.</p>
-
-                    <p>For most merchants doing 50-500 orders/month who don't have in-house developers: <strong>Shopify is the lower-TCO option</strong> when you account for time, maintenance, and opportunity cost.</p>
-
-                    <p>For content-heavy businesses, those with complex customization needs, or shops with dedicated WordPress developers: <strong>WooCommerce can be more economical</strong>.</p>
-
-                    <p>The numbers in this article are examples to show how the costs add up, not figures from client stores. Your mileage will vary based on your specific situation. But now you have the framework to calculate YOUR true Total Cost of Ownership—not just compare sticker prices.</p>
-
-                    <p><strong>Questions?</strong> Feel free to <a class="text-brand-strong" href="/#contact">reach out</a> or <a class="text-brand-strong" href="/#schedule">schedule a call</a> to discuss your specific platform decision.</p>
-
-                    <hr style="margin: 60px 0;">
-
-                    <div style="text-align: center; padding: 40px 20px;">
-                        <h3>Ready to Make the Right Platform Decision?</h3>
-                        <p style="font-size: 1.1em; color: var(--text-secondary); max-width: 600px; margin: 16px auto 24px auto;">Whether you're choosing a platform for a new store or considering a migration, I can help you make a data-driven decision.</p>
-                        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-                            <a href="/#schedule" class="btn-primary">
-                                <i class="fas fa-calendar"></i> Book Platform Audit
-                            </a>
-                            <a href="/#contact" class="btn-secondary">
-                                <i class="fas fa-envelope"></i> Ask a Question
-                            </a>
-                        </div>
-                    </div>
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/woocommerce-to-shopify-migration-guide">WooCommerce to Shopify Migration Guide</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-vs-bigcommerce-vs-wix-2026">Shopify vs BigCommerce vs Wix: Complete Comparison</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-vs-magento-ops-reality-2026">Shopify vs Magento: The Operational Reality in 2026</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-vs-bigcommerce-vs-wix-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs BigCommerce vs Wix: Which Platform Fits Your Growth Stage?</strong>
-                            </a>
-                            <a href="/blog/shopify-vs-magento-ops-reality-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify vs Magento (Adobe Commerce): The "Ops Reality" Comparison</strong>
-                            </a>
-                            <a href="/blog/woocommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Ultimate Guide to Migrating from WooCommerce to Shopify</strong>
-                            </a>
-                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=migration">Migration</a></p>
+    <h1>Shopify vs WooCommerce: total cost of ownership</h1>
+    <p class="lead">At $100,000 in yearly sales, the bills for a simple Shopify store and a simple WooCommerce store can come out almost equal. The real difference is upkeep. WooCommerce costs more if you pay for that time, and can cost less if you already have someone who does it.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article">
+        <ol>
+          <li><a href="#cost-buckets">The costs to compare</a></li>
+          <li><a href="#year-one">A worked example at $100,000 in sales</a></li>
+          <li><a href="#year-two-plus">Costs after the first year</a></li>
+          <li><a href="#hidden-costs">Costs people forget</a></li>
+          <li><a href="#when-shopify-wins">When Shopify is the better value</a></li>
+          <li><a href="#when-woo-wins">When WooCommerce is the better value</a></li>
+          <li><a href="#real-scenarios">Three common cases</a></li>
+          <li><a href="#decision-checklist">Work out your own total</a></li>
+          <li><a href="#migration">Already on WooCommerce?</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol></nav></details>
+      <div class="article-offer"><p><strong>Want a price for your design?</strong> Answer a few questions and see a price range for a Shopify build.</p><a class="text-link" href="/figma-to-shopify-estimator">Estimate Your Project <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+<h2 id="cost-buckets">The costs to compare</h2>
+<p>WooCommerce is free to install and Shopify charges a monthly plan. Both facts are true, and neither tells you what a store costs. I build Shopify stores, so check my view against your own bills.</p>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Cost</th><th scope="col">Shopify</th><th scope="col">WooCommerce</th></tr></thead>
+<tbody>
+<tr><td>Platform</td><td data-label="Shopify"><a href="https://www.shopify.com/pricing">$29 to $299 a month</a>, paid yearly</td><td data-label="WooCommerce">Free</td></tr>
+<tr><td>Hosting</td><td data-label="Shopify">Included</td><td data-label="WooCommerce"><a href="https://woocommerce.com/pricing/">$25 to $350 a month for most stores</a></td></tr>
+<tr><td>Card payments</td><td data-label="Shopify">From 2.9% + 30¢ on Basic, in the US</td><td data-label="WooCommerce">About 2.50% to 2.90% + 30¢ with WooPayments</td></tr>
+<tr><td>Fee for another payment company</td><td data-label="Shopify">2% on Basic, 1% on Grow, 0.6% on Advanced</td><td data-label="WooCommerce">None from WooCommerce</td></tr>
+<tr><td>Extra features</td><td data-label="Shopify">Apps, often monthly</td><td data-label="WooCommerce">Extensions, <a href="https://woocommerce.com/pricing/">$29 to $299 a year each</a></td></tr>
+<tr><td>Updates and backups</td><td data-label="Shopify">Platform handled by Shopify</td><td data-label="WooCommerce">You, your host or a developer</td></tr>
+<tr><td>Design and setup</td><td data-label="Shopify">Free or paid theme, or custom work</td><td data-label="WooCommerce">Free or paid theme, or custom work</td></tr>
+</tbody>
+</table></div>
+<p>Prices are in US dollars and were checked on 1 January 2027. Yours may differ by country.</p>
+<h2 id="year-one">A worked example at $100,000 in sales</h2>
+<p>This is an example, not a client's accounts. It assumes 2,000 orders at $50 each, US card payments at 2.9% + 30¢ on both platforms, and time valued at $50 an hour. The lines marked "assumed" are mine, so replace them with your own.</p>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Yearly cost</th><th scope="col">Shopify Basic</th><th scope="col">WooCommerce</th></tr></thead>
+<tbody>
+<tr><td>Plan</td><td data-label="Shopify Basic">$348</td><td data-label="WooCommerce">$0</td></tr>
+<tr><td>Hosting, assumed $50 a month</td><td data-label="Shopify Basic">$0</td><td data-label="WooCommerce">$600</td></tr>
+<tr><td>Apps or extensions, assumed</td><td data-label="Shopify Basic">$720</td><td data-label="WooCommerce">$500</td></tr>
+<tr><td>Card fees</td><td data-label="Shopify Basic">$3,500</td><td data-label="WooCommerce">$3,500</td></tr>
+<tr><td><strong>Bills</strong></td><td data-label="Shopify Basic"><strong>$4,568</strong></td><td data-label="WooCommerce"><strong>$4,600</strong></td></tr>
+<tr><td>Upkeep, assumed 1 or 4 hours a month</td><td data-label="Shopify Basic">$600</td><td data-label="WooCommerce">$2,400</td></tr>
+<tr><td><strong>Total with upkeep</strong></td><td data-label="Shopify Basic"><strong>$5,168</strong></td><td data-label="WooCommerce"><strong>$7,000</strong></td></tr>
+</tbody>
+</table></div>
+<p>Three things stand out:</p>
+<ul>
+  <li><strong>The bills are almost the same.</strong> A $29 plan and $50 hosting do not decide much.</li>
+  <li><strong>Card fees are the biggest line.</strong> Comparing rates is worth more than saving on a theme.</li>
+  <li><strong>Upkeep decides the result.</strong> If four hours a month is too high for you, or someone on your team already does it, WooCommerce closes the gap.</li>
+</ul>
+<p>Setup is left out, because it depends on the design. For a custom build, compare quotes for the same pages on both platforms.</p>
+<h3>When you use another payment company</h3>
+<p>Shopify adds its own fee if you do not use Shopify Payments. On Basic, 2% of $100,000 is <strong>$2,000 a year</strong>. This can change the answer, above all in countries <a href="https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries">where Shopify Payments is not available</a>. On higher plans the percentage drops, so work out which plan is cheapest in total.</p>
+<h2 id="year-two-plus">Costs after the first year</h2>
+<h3>On Shopify</h3>
+<p>The plan is predictable. Apps are where costs creep up. Five apps at $20 a month are $1,200 a year, and it is easy to keep paying for one you stopped using.</p>
+<p>Look at your app bill twice a year. Sometimes a feature you rent can be built into the theme once. Compare that price with two years of the app.</p>
+<h3>On WooCommerce</h3>
+<p>Extensions renew every year, and updates and support usually stop if you do not renew. Hosting needs to grow with your traffic.</p>
+<p>WooCommerce's <a href="https://woocommerce.com/document/server-requirements/">current requirements</a> are WordPress 7.1, PHP 8.3 and a recent MySQL or MariaDB. Somebody has to keep those versions, the theme and every plugin working together. That covers:</p>
+<ul>
+  <li>Installing WordPress, WooCommerce, theme and plugin updates</li>
+  <li>Testing the basket and checkout after each round</li>
+  <li>Checking that backups run and can be restored</li>
+  <li>Watching for security notices about the plugins you use</li>
+  <li>Renewing licences and fixing conflicts</li>
+</ul>
+<p>A good managed host does some of this. Ask exactly what is included.</p>
+<h2 id="hidden-costs">Costs people forget</h2>
+<p><strong>Lost sales when something breaks.</strong> An update can break a WooCommerce checkout, and a new app can break a Shopify product page. Place a test order after every change on either platform.</p>
+<p><strong>Security.</strong> With WooCommerce, you and your host are responsible for the site. Shopify looks after its servers and <a href="https://www.shopify.com/security/pci-compliant">card data compliance</a>, and you still need to protect staff logins and choose apps carefully.</p>
+<p><strong>Cheap hosting.</strong> A slow shop loses customers at every step. Pay for a host that supports WooCommerce properly and has staging, where you can test first.</p>
+<p><strong>Too many add-ons.</strong> On both platforms, each one may load more scripts. My guide to <a href="/blog/shopify-app-conflicts-guide">finding app conflicts</a> also works as a cost check.</p>
+<p><strong>Building without a plan.</strong> Small custom jobs add up. Write down what the next six months need before you pay for the first one.</p>
+<h2 id="when-shopify-wins">When Shopify is the better value</h2>
+<ul>
+  <li>Nobody on your team wants to manage hosting and updates.</li>
+  <li>You can use Shopify Payments.</li>
+  <li>You sell in person as well as online and want one stock count.</li>
+  <li>Your traffic jumps during launches or sales.</li>
+  <li>You want staff to edit pages without worrying about plugins.</li>
+</ul>
+<h2 id="when-woo-wins">When WooCommerce is the better value</h2>
+<ul>
+  <li>You already have a WordPress developer or a trusted maintenance plan.</li>
+  <li>Content is the main reason people visit, and the shop supports it.</li>
+  <li>You need checkout or pricing rules that Shopify does not allow on your plan.</li>
+  <li>You must use a payment company that would trigger Shopify's extra fee.</li>
+  <li>You want to hold the code and choose the host.</li>
+</ul>
+<p>If your WooCommerce store is quick, secure and looked after, keep it. A move has to earn back its cost.</p>
+<h2 id="real-scenarios">Three common cases</h2>
+<p>These are typical situations, not clients of mine.</p>
+<div class="table-box"><table class="table stack">
+<thead><tr><th scope="col">Situation</th><th scope="col">Likely fit</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>One person, 30 products, no technical help</td><td data-label="Likely fit">Shopify</td><td data-label="Reason">Upkeep would come out of selling time</td></tr>
+<tr><td>A busy recipe site adding books and tools</td><td data-label="Likely fit">WooCommerce</td><td data-label="Reason">The content already lives in WordPress</td></tr>
+<tr><td>A brand with 300 products and a broken plugin each month</td><td data-label="Likely fit">Shopify, if the needs are standard</td><td data-label="Reason">Repair costs can pay for the move</td></tr>
+</tbody>
+</table></div>
+<h2 id="decision-checklist">Work out your own total</h2>
+<p>Fill this in for both platforms, for a full year:</p>
+<ul class="checklist">
+  <li>Plan or hosting</li>
+  <li>Each app or extension you will really use</li>
+  <li>Card fees: yearly sales × rate, plus the number of orders × the fixed fee</li>
+  <li>Any extra fee for your payment company</li>
+  <li>Theme, design and setup</li>
+  <li>Hours of upkeep each month × 12 × what that time costs you</li>
+  <li>Email, reviews and other outside services</li>
+  <li>The cost of moving, if you are changing platform</li>
+</ul>
+<p>Then repeat it for twice the sales. The cheaper choice can change.</p>
+<h2 id="migration">Already on WooCommerce?</h2>
+<p>Products, customers and orders can be moved to Shopify. Customer passwords and your theme cannot. Every plugin needs a replacement, a custom build or a decision to drop it.</p>
+<p>Keep a list of your current page addresses, because most will change and need redirects. The <a href="/blog/woocommerce-to-shopify-migration-guide">WooCommerce to Shopify guide</a> goes through the work in order.</p>
+<p>Before you decide, ask whether the platform is really the problem. If the store is slow because of one plugin or poor hosting, fixing that is cheaper than moving.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary><h3>Is WooCommerce really free?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>The software is. You still pay for hosting, card fees, most specialist extensions and somebody's time.</p></details>
+<details><summary><h3>Is Shopify more expensive than WooCommerce?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>It depends on your apps, payment company and upkeep. In the example above the bills are nearly equal, and Shopify is cheaper once time is counted.</p></details>
+<details><summary><h3>Which is cheaper for a very small store?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>WooCommerce can be, if you are comfortable running WordPress yourself. If not, a basic Shopify plan is usually less trouble for a similar price.</p></details>
+<details><summary><h3>Is it worth moving from WooCommerce to Shopify?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Only if the move fixes a cost or problem you can name, such as repair bills, downtime or hours lost each week.</p></details>
+</div>
+<div class="article-end"><h2>Want help with your own numbers?</h2><p>Send me your current bills and your store address. I will tell you what would change on Shopify, and whether a move is worth it.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-plus-migration-guide"><span><strong>Shopify Plus migration: when it pays and what to check</strong><span>Migration, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-vs-bigcommerce-vs-wix-2026"><span><strong>Shopify vs BigCommerce vs Wix: costs and best fit</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/common-shopify-issues-and-fixes"><span><strong>Common Shopify issues and how to fix them</strong><span>Speed and SEO, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/spicezen-bigcommerce-to-shopify"><span class="frame"><img class="shot" src="/work/spicezen-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>SpiceZen: from BigCommerce to Shopify</strong><span>More than 300 products and 10,000 customer records moved, with order history.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

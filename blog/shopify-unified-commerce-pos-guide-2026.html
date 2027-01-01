@@ -1,516 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Unified Commerce in 2026: Shopify POS Online and Off</title>
-    <meta name="robots" content="noindex, follow">
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="How Shopify POS closes the gap between your store and your shop floor, with real-time inventory sync, buy online pick up in store, and clienteling.">
-    <meta name="keywords"
-        content="Shopify POS 2026, Unified Commerce, Omnichannel Retail, Shopify Retail, BOPIS, Clienteling, Retail Trends 2026">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Unified Commerce in 2026: Shopify POS Online and Off">
-                                    <meta property="og:description" content="How Shopify POS closes the gap between your store and your shop floor, with real-time inventory sync, buy online pick up in store, and clienteling.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify POS & Unified Commerce: The 2026 Technical Guide",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp",
-      "datePublished": "2025-12-25",
-      "dateModified": "2026-05-31",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1282,
-      "description": "How Shopify POS closes the gap between your store and your shop floor, with real-time inventory sync, buy online pick up in store, and clienteling.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify POS: Running a Shop and an Online Store</title>
+<meta name="description" content="How Shopify POS shares stock, customers and orders with your online store, what store pickup needs, and what to do now that the Stocky app has closed.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify POS: Running a Shop and an Online Store">
+<meta property="og:description" content="How Shopify POS shares stock, customers and orders with your online store, what store pickup needs, and what to do now that the Stocky app has closed.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify POS: Running a Shop and an Online Store">
+<meta name="twitter:description" content="How Shopify POS shares stock, customers and orders with your online store, what store pickup needs, and what to do now that the Stocky app has closed.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp">
+<meta property="article:published_time" content="2025-12-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify POS: Running a Shop and an Online Store",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp",
+  "datePublished": "2025-12-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 363,
+  "description": "How Shopify POS shares stock, customers and orders with your online store, what store pickup needs, and what to do now that the Stocky app has closed.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Shopify Unified Commerce Guide",
-        "item": "https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify POS and Your Online Store",
+      "item": "https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026"
     }
-    </script>
-
-    <style>
-        .toc-box {
-            background: rgba(0, 128, 96, 0.05);
-            border: 1px solid rgba(0, 128, 96, 0.2);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 40px;
-        }
-
-        .toc-box h3 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .toc-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc-list li {
-            margin-bottom: 12px;
-        }
-
-        .toc-list a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .toc-list a:hover {
-            color: var(--tone-green);
-        }
-
-        .tip-box {
-            border-left: 4px solid #008060;
-            background: rgba(0, 128, 96, 0.1);
-            padding: 20px;
-            margin: 24px 0;
-            border-radius: 0 4px 4px 0;
-        }
-    </style>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-unified-commerce-pos-guide-2026">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Unified Commerce in 2026: Shopify POS Online and Off">
-                                <meta name="twitter:description" content="How Shopify POS closes the gap between your store and your shop floor, with real-time inventory sync, buy online pick up in store, and clienteling.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_unified_commerce_pos_2026_banner.webp">
-                                <meta property="article:published_time" content="2025-12-25">
-                                <meta property="article:modified_time" content="2026-05-31">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_unified_commerce_pos_2026_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <!-- Placeholder/Actual Image Source -->
-                        <img class="img-fluid" src="/blog/images/shopify_unified_commerce_pos_2026_banner.webp" alt="Shopify Unified Commerce POS 2026" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>Shopify POS & Unified Commerce: The 2026 Technical Guide</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: May 31, 2026</span> • <span>12 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">The term "Omnichannel" is outdated. In 2026, the standard is <strong>Unified Commerce</strong>—a single source of truth for inventory, customer data, and sales, regardless of where the transaction happens. Shopify POS is the engine making this accessible to brands of all sizes.</p>
-
-                    <div class="toc-box">
-                        <h3>Table of Contents</h3>
-                        <ul class="toc-list">
-                            <li><a href="#chapter-1">Chapter 1: Beyond Omnichannel - The Single Source of Truth</a></li>
-                            <li><a href="#chapter-2">Chapter 2: Real-World Scenarios (BOPIS & BORIS)</a></li>
-                            <li><a href="#chapter-3">Chapter 3: Clienteling 2.0 - Selling with Data</a></li>
-                            <li><a href="#chapter-4">Chapter 4: The Hardware Ecosystem</a></li>
-                            <li><a href="#chapter-5">Chapter 5: Technical Deep Dive - POS UI Extensions</a></li>
-                            <li><a href="#chapter-6">Chapter 6: The Great Stocky Migration of 2026</a></li>
-                            <li><a href="#faq">Frequently Asked Questions</a></li>
-                        </ul>
-                    </div>
-
-                    <h2 id="chapter-1">Chapter 1: Beyond Omnichannel - The Single Source of Truth</h2>
-                    <p>In the old "Omnichannel" model, your POS system and your website talked to each other via APIs, often with a delay. This led to the dreaded "Ghost Inventory" problem, where a customer buys a shirt online that was sold in-store 5 minutes ago.</p>
-                    <p><strong>Unified Commerce</strong> on Shopify means one database. If a cashier scans an item in New York, it is <em>instantly</em> deducted from the global inventory available to your London web customer. No sync delays, no APIs to break.</p>
-
-                    <h2 id="chapter-2">Chapter 2: Real-World Scenarios (BOPIS & BORIS)</h2>
-                    <p>Modern customers demand flexibility. Shopify POS native features make these complex flows simple:</p>
-                    <ul>
-                        <li><strong>BOPIS (Buy Online, Pick Up In-Store):</strong> Drive foot traffic by letting local customers pick up their web orders. The POS app notifies staff to pick and pack.</li>
-                        <li><strong>BORIS (Buy Online, Return In-Store):</strong> Reduce return friction. A customer can mail back a return OR drop it at a store. The refund is processed instantly to the original payment method, and the inventory is restocked immediately.</li>
-                        <li><strong>Endless Aisle:</strong> Out of stock in-store? Staff can use the POS Go device to overlook inventory at the warehouse and ship it directly to the customer's home ("Save the Sale").</li>
-                    </ul>
-
-                    <div class="tip-box">
-                        <strong>Pro Tip:</strong> Use Shopify's "Smart Grid" on the POS UI to keep your most-used actions (like "Ship to Customer" or "Apply Discount") one tap away.
-                    </div>
-
-                    <h2 id="chapter-3">Chapter 3: Clienteling 2.0 - Selling with Data</h2>
-                    <p>Imagine a customer walks in, and your staff knows their name, their last purchase, and their dress size.</p>
-                    <p>With Shopify POS Go, clienteling is built-in. Staff can pull up a "Customer Profile" to see total lifetime value, notes like "Prefers Vegan Leather," and past returns. This empowers associates to make personalized recommendations that actually convert, rather than generic sales pitches.</p>
-
-                    <h2 id="chapter-4">Chapter 4: The Hardware Ecosystem in 2026</h2>
-                    <p>Forget clunky registers. The 2026 standard is mobile. The <strong>Shopify POS Go</strong> is a handheld device with a built-in barcode scanner and card reader. Staff can check out customers anywhere on the floor—fitting rooms, queue lines, or even curbside.</p>
-
-                    <h2 id="chapter-5">Chapter 5: Technical Deep Dive - POS UI Extensions</h2>
-                    <p>One of the most significant changes in the Shopify ecosystem for 2026 is the maturity of <strong>POS UI Extensions</strong>. Historically, extending the POS required clunky workarounds or separate apps that staff had to switch to on an iPad. Now, developers can build custom functionality directly into the native Shopify POS interface.</p>
-                    <p>Using React Native and Shopify's specialized components, you can inject UI directly into:</p>
-                    <ul>
-                        <li><strong>The Smart Grid:</strong> Add custom tiles that trigger modals, fetch external loyalty data, or print custom labels.</li>
-                        <li><strong>The Cart:</strong> Inject rules to block checkout if a customer's age hasn't been verified via a custom API, or apply complex tiered discounts that Shopify Scripts used to handle.</li>
-                        <li><strong>Customer Profiles:</strong> Pull in sizing preferences from a third-party CRM (like Klaviyo or HubSpot) so retail staff see it directly on the POS Go screen.</li>
-                    </ul>
-                    <p>For example, to build a simple custom modal that fetches external inventory for an item, developers use the <code>@shopify/ui-extensions-react/point_of_sale</code> library. Because these run natively on the device, the performance is flawless compared to the old web-view based apps.</p>
-
-                    <h2 id="chapter-6">Chapter 6: The Great Stocky Migration of 2026</h2>
-                    <p>There is also a massive platform-side cleanup happening. Shopify's documentation explicitly notes that the <strong>Stocky app will no longer be available after August 31, 2026</strong>. Merchants MUST move inventory-transfer workflows, purchase orders, and receiving into Shopify's native inventory management features within the admin.</p>
-                    <p>This is a major operational shift. The native features are more robust, but retail teams must avoid building new habits around older tooling if native workflows are the long-term direction. We are spending a lot of time this year migrating custom Stocky reports into native Shopify QL or third-party BI tools, and retraining retail staff on native POS receiving workflows.</p>
-
-                    <h2>Where Unified Commerce Actually Breaks Down</h2>
-                    <p>The biggest retail problems are rarely "Can the POS take payment?" The real problems are inventory accuracy, pickup workflows, transfers, and staff confidence. That is why I treat POS rollouts as operations projects, not only UI projects.</p>
-                    <ul>
-                        <li><strong>Inventory states:</strong> staff need to understand available, committed, incoming, and unavailable inventory instead of relying on one vague stock number.</li>
-                        <li><strong>Pickup handoff:</strong> BOPIS only works when online order preparation and pickup notification workflows are clean.</li>
-                        <li><strong>Transfers between locations:</strong> retail teams need disciplined receiving and shipment processes to avoid ghost inventory.</li>
-                    </ul>
-
-                    <div class="tip-box">
-                        <strong>Operational note:</strong> Shopify's help docs now emphasize inventory states, transfer workflows, and pickup management directly in POS. That is a sign of where merchant pain really lives: not the card reader, but the handoff between online demand and store execution.
-                    </div>
-
-                    <h2>What I Configure First in a Retail Rollout</h2>
-                    <ol>
-                        <li><strong>Location-level inventory rules</strong> so staff can trust what the POS is showing.</li>
-                        <li><strong>Pickup in store workflows</strong> for preparation, notification, and marked-as-picked-up steps.</li>
-                        <li><strong>Transfer process training</strong> for stores that move inventory between locations.</li>
-                        <li><strong>Customer profile and notes strategy</strong> so clienteling becomes practical, not theoretical.</li>
-                        <li><strong>Smart Grid shortcuts</strong> around the actual tasks your staff repeat every hour.</li>
-                    </ol>
-
-                    <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
-                    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/FAQPage">
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">What happens to Stocky in 2026?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">Shopify has announced that the Stocky app will be fully sunset and unavailable after August 31, 2026. Merchants must migrate their purchase orders, inventory counts, and transfer workflows to Shopify's native admin inventory features.</p>
-                            </div>
-                        </div>
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">Can I build custom apps for Shopify POS?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">Yes, developers can use POS UI Extensions to build custom React Native components that inject directly into the Shopify POS interface, including the Smart Grid, Customer Profiles, and Cart screens, without relying on slow web-views.</p>
-                            </div>
-                        </div>
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">Does Shopify POS sync inventory instantly?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">Yes, because Shopify POS and your online store share the exact same backend database (Unified Commerce), inventory is deducted or added in real-time across all channels instantly. There is no sync delay.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>Official References</h2>
-                    <ul>
-                        <li><a href="https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/pickup-in-store-for-online-orders" target="_blank" rel="noopener noreferrer">Shopify Help Center: managing pickup in store orders in Shopify POS</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store" target="_blank" rel="noopener noreferrer">Shopify Help Center: setting up pickup in store for online orders</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/sell-in-person/shopify-pos/inventory-management/fulfilling-and-receiving-transfers" target="_blank" rel="noopener noreferrer">Shopify Help Center: fulfilling and receiving inventory transfers in Shopify POS</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/products/inventory/managing-inventory-quantities/inventory-states" target="_blank" rel="noopener noreferrer">Shopify Help Center: understanding inventory states</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/sell-in-person/shopify-pos/inventory-management/stocky/inventory-management/stock-transfers" target="_blank" rel="noopener noreferrer">Shopify Help Center: Stocky transfer migration and August 31, 2026 sunset note</a></li>
-                    </ul>
-
-                    <h2>Conclusion</h2>
-                    <p>Retail isn't dead; <em>boring</em> retail is dead. Unified commerce gives you the agility to meet customers where they are. By centralizing your operations on Shopify, you eliminate tech debt and focus on experience.</p>
-
-                    <div class="article-end-cta">
-                        <p><strong>Planning to upgrade your retail tech stack?</strong></p>
-                        <p>I help effective brands migrate to Shopify POS and configure unified commerce workflows.</p>
-                        <a href="/#contact" class="btn-primary mt-16">Discuss Your Retail Strategy</a>
-                    </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-agentic-storefronts-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>How to Sell in ChatGPT, Gemini and Copilot With Shopify</strong>
-                            </a>
-                            <a href="/blog/shopify-markets-vs-multistore-architecture-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Markets vs Expansion Stores: Which to Choose</strong>
-                            </a>
-                            <a href="/blog/shopify-sidekick-ai-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Sidekick and Magic: Which AI Tools Are Worth Using</strong>
-                            </a>
-                            <a href="/blog/shopify-b2b-wholesale-guide-2025" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify B2B for Wholesale in 2026: Markets, Catalogs, and Operational Reality</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    <!-- Reusing the main script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=operations">Running a store</a></p>
+    <h1>Shopify POS: Running a Shop and an Online Store</h1>
+    <p class="lead">Shopify POS uses the same products, stock and customer records as your online store. The software is the easy part. Accurate stock and clear steps for staff decide whether it works well.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 2 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+        <li><a href="#shared">What is shared</a></li>
+        <li><a href="#pickup">Store pickup</a></li>
+        <li><a href="#stocky">Stocky has closed</a></li>
+        <li><a href="#setup">Setting up a shop</a></li>
+        <li><a href="#custom">Custom features</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Does your online store need work?</strong> I build pages and sections for existing Shopify stores.</p><a class="text-link" href="/shopify-theme-developer">See theme work <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+<h2 id="shared">What is shared</h2>
+<p>A sale in the shop and a sale online come from the same Shopify stock records. Each shop or warehouse is a <strong>location</strong> with its own count, so staff can check whether another branch has an item.</p>
+<p>This does not fix a wrong count. If ten items arrive and nobody receives them in the system, both the shop and the website will be wrong.</p>
+<h2 id="pickup">Store pickup</h2>
+<p>Customers can order online and collect in the shop. The <a href="https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/pickup-in-store-for-online-orders">pickup orders tile</a> in the POS app needs a POS Pro location with pickup switched on, and staff need permission to handle those orders.</p>
+<p>Agree these steps with the team before you offer it:</p>
+<ol>
+  <li>Who checks for new pickup orders, and how often.</li>
+  <li>Where packed orders are kept.</li>
+  <li>When the "ready" message is sent.</li>
+  <li>What proof the customer shows.</li>
+  <li>What happens to orders nobody collects.</li>
+</ol>
+<h2 id="stocky">Stocky has closed</h2>
+<p>Shopify's Stocky app <a href="https://help.shopify.com/en/manual/sell-in-person/shopify-pos/inventory-management/stocky">stopped working after 31 August 2026</a>. Shopify points merchants to the inventory features in the main admin.</p>
+<p>If you used Stocky, check that purchase orders, transfers, stock counts and low stock reports each have a new home, and that staff know where it is.</p>
+<h2 id="setup">Setting up a shop</h2>
+<ul>
+  <li>Name locations clearly, and decide which ones fulfil online orders.</li>
+  <li>Do a full stock count before the first day.</li>
+  <li>Learn the <a href="https://help.shopify.com/en/manual/products/inventory/managing-inventory-quantities/inventory-states">stock states</a>, such as available, committed and incoming.</li>
+  <li>Give each staff member their own PIN and only the permissions they need.</li>
+  <li>Put the tasks staff repeat most on the POS home screen.</li>
+  <li>Practise a sale, a return, an exchange and a pickup.</li>
+</ul>
+<h2 id="custom">Custom features</h2>
+<p>Developers can add tiles and screens to the POS app with <a href="https://shopify.dev/docs/apps/build/pos">POS UI extensions</a>, for example to show loyalty details. Check the App Store first, because many common needs are already covered.</p>
+<div class="article-end"><h2>Working on the online side?</h2><p>Send your store address and what you want customers to be able to do, such as checking stock or choosing store pickup. I will tell you what the theme needs.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-markets-vs-multistore-architecture-2026"><span><strong>Shopify Markets vs expansion stores: which to choose</strong><span>Running a store, 10 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-store-launch-checklist-2026"><span><strong>Shopify Store Launch Checklist: What to Test First</strong><span>Running a store, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-vs-bigcommerce-vs-wix-2026"><span><strong>Shopify vs BigCommerce vs Wix: costs and best fit</strong><span>Migration, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/the-varsity-shopify-pages"><span class="frame"><img class="shot" src="/work/varsity-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>The Varsity: two new pages and a clearer menu</strong><span>Tailgate Packs and food truck catering for an Atlanta restaurant.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

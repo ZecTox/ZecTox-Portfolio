@@ -1,520 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>3D, AR and Shoppable Video on Shopify in 2026</title>
-    <meta name="robots" content="noindex, follow">
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Static product images are losing ground. How augmented reality, 3D models and shoppable video lift engagement and cut returns for Shopify merchants.">
-    <meta name="keywords"
-        content="Shopify AR, 3D Product Models, Shoppable Video, Immersive Commerce, Reduce Returns, Ecommerce Trends 2026">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="3D, AR and Shoppable Video on Shopify in 2026">
-                                    <meta property="og:description" content="Static product images are losing ground. How augmented reality, 3D models and shoppable video lift engagement and cut returns for Shopify merchants.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "The Future is Immersive: Boosting Conversions with 3D, AR, and Video in 2026",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp",
-      "datePublished": "2025-12-25",
-      "dateModified": "2026-05-31",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1195,
-      "description": "Static product images are losing ground. How augmented reality, 3D models and shoppable video lift engagement and cut returns for Shopify merchants.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>3D Models and Video on Shopify Product Pages</title>
+<meta name="description" content="When 3D models, augmented reality and product video help shoppers, what files Shopify accepts, and how to add them without slowing the page down.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3D Models and Video on Shopify Product Pages">
+<meta property="og:description" content="When 3D models, augmented reality and product video help shoppers, what files Shopify accepts, and how to add them without slowing the page down.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Models and Video on Shopify Product Pages">
+<meta name="twitter:description" content="When 3D models, augmented reality and product video help shoppers, what files Shopify accepts, and how to add them without slowing the page down.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp">
+<meta property="article:published_time" content="2025-12-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "3D Models and Video on Shopify Product Pages",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp",
+  "datePublished": "2025-12-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 380,
+  "description": "When 3D models, augmented reality and product video help shoppers, what files Shopify accepts, and how to add them without slowing the page down.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Shopify Immersive Commerce Guide",
-        "item": "https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3D Models and Video on Shopify",
+      "item": "https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide"
     }
-    </script>
-
-    <style>
-        .toc-box {
-            background: rgba(0, 128, 96, 0.05);
-            border: 1px solid rgba(0, 128, 96, 0.2);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 40px;
-        }
-
-        .toc-box h3 {
-            margin-top: 0;
-            color: var(--tone-green);
-        }
-
-        .toc-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc-list li {
-            margin-bottom: 12px;
-        }
-
-        .toc-list a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .toc-list a:hover {
-            color: var(--tone-green);
-        }
-    </style>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-immersive-commerce-3d-ar-guide">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="3D, AR and Shoppable Video on Shopify in 2026">
-                                <meta name="twitter:description" content="Static product images are losing ground. How augmented reality, 3D models and shoppable video lift engagement and cut returns for Shopify merchants.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_immersive_commerce_ar_3d_banner.webp">
-                                <meta property="article:published_time" content="2025-12-25">
-                                <meta property="article:modified_time" content="2026-05-31">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/shopify_immersive_commerce_ar_3d_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_immersive_commerce_ar_3d_banner.webp" alt="Shopify Immersive Commerce 3D & AR" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>The Future is Immersive: Boosting Conversions with 3D, AR, and Video in 2026</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: May 31, 2026</span> • <span>11 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">Static images are legacy tech. Today's customers, raised on TikTok and Roblox, expect to interact with products. <strong>Immersive Commerce</strong> is the strategy of using 3D models, Augmented Reality (AR), and interactive video to bridge the gap between "I think I like it" and "I need this."</p>
-
-                    <div class="toc-box">
-                        <h3>Table of Contents</h3>
-                        <ul class="toc-list">
-                            <li><a href="#chapter-1">Chapter 1: The ROI of AR (Reducing Returns)</a></li>
-                            <li><a href="#chapter-2">Chapter 2: 3D Models vs. Photography</a></li>
-                            <li><a href="#chapter-3">Chapter 3: Shoppable Video</a></li>
-                            <li><a href="#chapter-4">Chapter 4: Technical Implementation in Liquid</a></li>
-                            <li><a href="#faq">Frequently Asked Questions</a></li>
-                        </ul>
-                    </div>
-
-                    <h2 id="chapter-1">Chapter 1: The ROI of AR (Reducing Returns)</h2>
-                    <p>The #1 reason for returns in furniture and fashion is "It didn't fit/look right." AR solves this.</p>
-                    <p>Shopify's native AR support lets customers preview a product in their own space, which is especially useful for furniture, home decor, accessories, and products where scale matters. The value is practical: fewer fit surprises, fewer support questions, and more confidence before checkout.</p>
-
-                    <h2 id="chapter-2">Chapter 2: 3D Models vs. Photography</h2>
-                    <p>Unlike photos, a 3D GLB file allows a user to rotate, zoom, and inspect a product from every angle. But it goes beyond inspection. 3D models are the foundation for:</p>
-                    <ul>
-                        <li><strong>Virtual Try-On:</strong> Seeing glasses on their own face.</li>
-                        <li><strong>Configurators:</strong> Letting users build a custom watch or bike in 3D real-time.</li>
-                        <li><strong>Metaverse Readiness:</strong> Your assets are ready for future platforms.</li>
-                    </ul>
-
-                    <h2 id="chapter-3">Chapter 3: Shoppable Video</h2>
-                    <p>The "TikTok-ification" of commerce is real. Embedding short-form, autoplaying video loops on Collection pages keeps users on-site longer. Even better, "Shoppable Video" apps allow users to click products <em>inside</em> the video to add them to the cart without pausing the playback.</p>
-
-                    <h2>Which Products Actually Benefit from 3D or AR?</h2>
-                    <p>Not every catalog needs immersive media on day one. I usually recommend starting with categories where shoppers struggle to understand scale, material, or fit from static photography alone.</p>
-                    <ul>
-                        <li><strong>Furniture and home:</strong> Scale and placement are the obvious win.</li>
-                        <li><strong>Footwear and accessories:</strong> Rotation and close inspection matter more than a flat gallery.</li>
-                        <li><strong>Beauty devices and electronics:</strong> Interaction helps explain ports, finishes, and size.</li>
-                        <li><strong>Premium or complex products:</strong> If the product carries a high consideration cost, richer media usually pays for itself faster.</li>
-                    </ul>
-
-                    <h2>What Makes a Good 3D Asset on Shopify</h2>
-                    <p>Merchants often underestimate this part. A low-quality model can feel gimmicky and slow. Shopify's own 3D guidance emphasizes accurate scale, clean geometry, and realistic textures because the asset has to work across browsers, mobile devices, and AR viewers.</p>
-                    <ul>
-                        <li><strong>Accurate proportions:</strong> The product should match real-world dimensions.</li>
-                        <li><strong>Optimized geometry:</strong> Enough detail to look trustworthy, not so much that it becomes too heavy.</li>
-                        <li><strong>Clean materials and textures:</strong> The viewer should reinforce the photography, not contradict it.</li>
-                        <li><strong>Thoughtful camera defaults:</strong> Starting angle, lighting, and zoom matter more than most teams expect.</li>
-                    </ul>
-
-                    <div style="background: rgba(0, 128, 96, 0.08); border-left: 4px solid #008060; padding: 18px 20px; border-radius: 0 8px 8px 0; margin: 28px 0;">
-                        <p class="m-0"><strong>Operational note:</strong> Shopify's product 3D tools are useful, but 3D models and videos can't be used as variant media in the same way product images can. That limitation matters when a brand wants every color or finish to have its own immersive asset plan.</p>
-                    </div>
-
-                    <h2>How I Roll This Out Without Slowing the Store</h2>
-                    <ol>
-                        <li><strong>Start with the top 5 to 10 PDPs</strong> instead of the entire catalog.</li>
-                        <li><strong>Keep the main image stack strong</strong> so the product still sells even if the customer never opens the 3D viewer.</li>
-                        <li><strong>Load heavy assets deliberately</strong> and test the mobile experience before launch.</li>
-                        <li><strong>Measure by category</strong> using PDP engagement, add-to-cart rate, support tickets, and return reasons.</li>
-                    </ol>
-
-                    <aside class="post-service">
-                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
-                    </aside>
-
-                    <h2>How I Measure Whether It Worked</h2>
-                    <p>I compare behavior on the upgraded PDPs against the same products before launch or against a clean control group. The metrics I care about are product-page engagement, add-to-cart rate, conversion rate by device, support questions about sizing or fit, and return reasons after purchase. That gives the merchant a real answer about whether the assets are helping or just looking impressive.</p>
-
-                    <h2>When to Skip 3D for Now</h2>
-                    <p>If the brand still has weak product photography, unclear variant selection, poor page speed, or broken merchandising on mobile, 3D is usually not the first fix. Immersive media works best after the basics are already trustworthy. Otherwise, it risks becoming an expensive layer on top of a page that still struggles to sell the product clearly.</p>
-
-                    <p>If that sounds familiar, start by fixing the PDP foundation first, then layer immersive media onto the hero products that deserve it. That usually creates a healthier return on the asset investment than trying to push 3D across the whole catalog too early.</p>
-
-                    <h2 id="chapter-4">Chapter 4: Technical Implementation in Liquid</h2>
-                    <p>Implementing a 3D model viewer on Shopify has become significantly easier since Shopify began natively supporting 3D models via the <code>model_viewer_tag</code> in Liquid. However, standard implementation often ignores performance.</p>
-                    <p>Here is an optimized Liquid snippet that lazily loads the 3D model viewer only when the user interacts with it, preventing huge GLB files from blocking your main thread:</p>
-
-                    <div style="background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 6px; margin: 24px 0; font-family: monospace; overflow-x: auto; font-size: 14px;">
-<pre class="m-0">{%- for media in product.media -%}
-  {%- case media.media_type -%}
-    {%- when 'model' -%}
-      &lt;div class="product-media-model" data-media-id="{{ media.id }}"&gt;
-        {{ media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
-      &lt;/div&gt;
-  {%- endcase -%}
-{%- endfor -%}</pre>
-                    </div>
-
-                    <p>By passing <code>reveal: 'interaction'</code> to the tag, Shopify will output a placeholder image first, and only load the heavy 3D engine when the user explicitly clicks the "View in 3D" icon. This single line of code can save megabytes of payload on mobile devices.</p>
-
-                    <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
-                    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/FAQPage">
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">What file format does Shopify require for 3D models?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">Shopify natively supports <strong>GLB</strong> and <strong>USDZ</strong> file formats for 3D models. GLB is typically used for web viewing, while USDZ is required for iOS Augmented Reality (AR Quick Look) support.</p>
-                            </div>
-                        </div>
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">Will adding 3D models slow down my Shopify store?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">It can, if not implemented correctly. You should use lazy loading (e.g. reveal='interaction' in Liquid) so that the 3D assets only load when the user chooses to view them, keeping the initial page load speed fast.</p>
-                            </div>
-                        </div>
-                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 20px;">
-                            <h3 itemprop="name" style="margin-bottom: 8px;">How much does it cost to create a 3D model for Shopify?</h3>
-                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                <p itemprop="text">The cost varies wildly depending on product complexity, from $50 for a simple geometric item to over $500 for highly detailed, textured items like custom jewelry or complex furniture.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>Official References</h2>
-                    <ul>
-                        <li><a href="https://help.shopify.com/en/partners/manage-clients-stores/creating-media/3d-models" target="_blank" rel="noopener noreferrer">Shopify Help Center: displaying products with 3D models</a></li>
-                        <li><a href="https://help.shopify.com/en/partners/manage-clients-stores/creating-media/3d-models/creating-3d-models" target="_blank" rel="noopener noreferrer">Shopify Help Center: creating 3D models for merchants</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/online-store/images/3d-images" target="_blank" rel="noopener noreferrer">Shopify Help Center: no-code 3D viewer configuration</a></li>
-                        <li><a href="https://help.shopify.com/en/manual/products/product-media/3d-scanner" target="_blank" rel="noopener noreferrer">Shopify Help Center: Shopify 3D scanner</a></li>
-                    </ul>
-
-                    <h2>Conclusion</h2>
-                    <p>You don't need a million-dollar budget to be immersive. You just need to prioritize assets that move, rotate, and interact.</p>
-
-                    <div class="article-end-cta">
-                        <p><strong>Ready to upgrade your visual experience?</strong></p>
-                        <p>I help brands implement 3D viewers, AR quick-looks, and video commerce strategies.</p>
-                        <a href="/#contact" class="btn-primary mt-16">Get an Immersive Demo</a>
-                    </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-headless-hydrogen-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Is Headless Right for You? The 2026 Guide to Shopify Hydrogen & Oxygen</strong>
-                            </a>
-                            <a href="/blog/shopify-checkout-extensibility-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Checkout Customisation: What Each Plan Allows</strong>
-                            </a>
-                            <a href="/blog/shopify-combined-listings-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Combined Listings: The Complete 2026 Guide to Multi-Variant Product Architecture</strong>
-                            </a>
-                            <a href="/blog/shopify-custom-shipping-rates-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>How to Set Up Custom Shipping Rates on Shopify (By Pincode, Weight & Zone)</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    <!-- Reusing the main script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=ai">AI and new channels</a></p>
+    <h1>3D Models and Video on Shopify Product Pages</h1>
+    <p class="lead">3D and video help when photos cannot show size, shape or movement. Start with a few products, keep good photos first, and load the heavy files only when someone asks for them.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 2 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+        <li><a href="#where">Where it helps</a></li>
+        <li><a href="#files">What Shopify accepts</a></li>
+        <li><a href="#theme">Adding a model to the theme</a></li>
+        <li><a href="#video">Using video</a></li>
+        <li><a href="#measure">Checking that it worked</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Want richer product pages?</strong> I build custom sections for the store you already have.</p><a class="text-link" href="/shopify-theme-developer">See theme work <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+<h2 id="where">Where it helps</h2>
+<ul>
+  <li><strong>Furniture and home:</strong> shoppers can check size and placement in their own room.</li>
+  <li><strong>Shoes, bags and accessories:</strong> they can turn the item and look closely.</li>
+  <li><strong>Devices:</strong> they can see ports, buttons and scale.</li>
+  <li><strong>Anything that moves:</strong> a short video shows it better than a model.</li>
+</ul>
+<p>Leave it for later if your photos are weak, the variant choice is confusing or the page is already slow. Fixing those will help every visitor.</p>
+<h2 id="files">What Shopify accepts</h2>
+<p>Shopify takes GLB and USDZ files for 3D models. Browsers use GLB, and USDZ is used for augmented reality on iPhones. Shopify <a href="https://help.shopify.com/en/manual/products/product-media/product-media-types">creates the missing format for you</a> in many cases.</p>
+<p>The upload limit is large, but big files are slow on a phone. Shopify's <a href="https://help.shopify.com/en/partners/manage-clients-stores/creating-media/3d-models/creating-3d-models">guide for people who make models</a> suggests about 4 MB for the GLB file.</p>
+<p>Models and videos cannot be used as variant media. If each colour needs its own model, the theme will need custom work.</p>
+<h2 id="theme">Adding a model to the theme</h2>
+<p>Many themes, including Dawn, already support 3D media. In a custom theme, Liquid has a <a href="https://shopify.dev/docs/api/liquid/filters/model_viewer_tag">filter that outputs the viewer</a>:</p>
+<div class="code"><pre><code>{% for media in product.media %}
+  {% if media.media_type == 'model' %}
+    &lt;div class="product-model"&gt;
+      {{ media | model_viewer_tag: image_size: '1024x' }}
+    &lt;/div&gt;
+  {% endif %}
+{% endfor %}</code></pre></div>
+<p>To keep the page quick, show the preview image with a "View in 3D" button. Load the viewer after the tap. Give the viewer a text description, and make sure the page works without it.</p>
+<h2 id="video">Using video</h2>
+<p>Keep clips short and without sound by default. Add controls, and captions if anyone speaks. Show a still image first, and do not play several videos at once on a collection page.</p>
+<h2 id="measure">Checking that it worked</h2>
+<p>Try it on five to ten products. Compare add to cart, returns and support questions with the period before, and with similar products you did not change. If nothing improves, spend the money on photography.</p>
+<div class="article-end"><h2>Have a product page in mind?</h2><p>Send the product link and the model or video files you have. I will tell you how they could fit into your theme.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+    </div>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-agentic-storefronts-guide-2026"><span><strong>How to sell in ChatGPT, Gemini and Copilot with Shopify</strong><span>AI and new channels, 8 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-sidekick-ai-guide-2026"><span><strong>Shopify Sidekick and Magic: which AI tools are worth using</strong><span>AI and new channels, 9 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-horizon-vs-dawn-2027"><span><strong>Shopify Horizon vs Dawn: should you migrate in 2027?</strong><span>Figma and themes, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/aarshaveda-figma-to-shopify"><span class="frame"><img class="shot" src="/work/aarshaveda-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Aarshaveda: four page designs, one custom theme</strong><span>A Figma design built as a Shopify theme, with pages the team can edit.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

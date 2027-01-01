@@ -1,42 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Freelance Figma to Shopify Developer in India | Tejas Kedare</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
-    <link rel="canonical" href="https://zectox.is-a.dev/figma-to-shopify">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="website">
-                                    <meta property="og:title" content="Freelance Figma to Shopify Developer in India | Tejas Kedare">
-                                    <meta property="og:description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Freelance Figma to Shopify Developer in India | Tejas Kedare</title>
+<meta name="description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
+<link rel="canonical" href="https://zectox.is-a.dev/figma-to-shopify">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Figma to Shopify Developer in India | Tejas Kedare">
+<meta property="og:description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
+<meta property="og:url" content="https://zectox.is-a.dev/figma-to-shopify">
+<meta property="og:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Figma to Shopify Developer in India | Tejas Kedare">
+<meta name="twitter:description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -104,478 +108,340 @@
   ]
 }
     </script>
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/figma-to-shopify">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Freelance Figma to Shopify Developer in India | Tejas Kedare">
-                                <meta name="twitter:description" content="Freelance Shopify developer in India turning Figma designs into themes your team can edit. Case studies, a free cost estimator and a written scope first.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-<link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper service-page">
-              <nav class="breadcrumbs" aria-label="Breadcrumb">
-                <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Figma to Shopify</span>
-              </nav>
-              <section class="content-section service-hero">
-                <div class="hero">
-                  <div class="hero-content">
-                    <div class="hero-text">
-                      <h1>Figma to Shopify,<br><span class="highlight">Built as Designed</span></h1>
-                      <p>I'm a freelance Shopify developer in India. I turn finished Figma designs into themes your team can edit without a developer. Send the file, get a written scope and price, and review the build on a duplicate theme before anything goes live.</p>
-                      <div class="hero-buttons">
-                        <a href="mailto:tejaskedare.22@gmail.com?subject=Figma%20to%20Shopify%20project&amp;body=Hi%20Tejas%2C%0A%0AFigma%20link%20%28view%20access%29%3A%0AStore%20URL%2C%20if%20there%20is%20one%3A%0APages%20needed%3A%0ADeadline%3A%0A%0AAnything%20else%20worth%20knowing%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Send your Figma file</a>
-                        <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-                      </div>
-                    </div>
-                    <div class="hero-panel">
-                      <div class="hero-profile-card">
-                        <div class="hero-panel-card">
-                          <h2 class="hero-panel-eyebrow">What to send me</h2>
-                          <ul class="hero-panel-list">
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>A Figma link with view access</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Your store address, if you have one</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>The pages you need built</span></li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Your deadline and anything tied to it</span></li>
-                          </ul>
-                        </div>
-                        <div class="hero-availability-pill"><i class="fas fa-bolt" aria-hidden="true"></i> No finished file yet? Send what you have</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="content-section" id="what">
-                <div class="section-title">
-                  <h2>What Figma to Shopify Development Means</h2>
-                </div>
-                <div class="service-answer">
-                  <p><strong>Figma to Shopify development is rebuilding a design file as a working Shopify theme.</strong> Each part of the design becomes a section your team can edit, connected to real products, collections and stock.</p>
-                  <p>The design file is the plan. It shows how the page should look with perfect content on one screen size. The build decides what happens when a product name runs to three lines, an image is missing, or someone opens the page on a small phone.</p>
-                </div>
-              </section>
-
-              <section class="content-section" id="proof">
-                <div class="section-title">
-                  <h2>Two Figma Builds You Can Inspect</h2>
-                  <p class="section-copy">Open the full pages and judge the detail for yourself. One starts from Dawn, the other from Savor.</p>
-                </div>
-                <div class="featured-work">
-                  <article class="case-card">
-                    <div class="case-media"><img src="/project_images/aarshaveda_project_image.webp" alt="Aarshaveda Shopify homepage built from a Figma design" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
-                    <div class="case-body">
-                      <p class="case-kicker">Figma build <span aria-hidden="true">·</span> India</p>
-                      <h3>Aarshaveda</h3>
-                      <p class="case-lede">A custom theme on the Dawn foundation, matched to the client's Figma file across the homepage, brand story, collection and product pages.</p>
-                      <div class="case-stats">
-                        <div class="case-stat"><strong>Dawn</strong><span>starting theme</span></div>
-                        <div class="case-stat"><strong>4</strong><span>page designs to compare</span></div>
-                        <div class="case-stat"><strong>Metaobjects</strong><span>for dynamic content</span></div>
-                      </div>
-                      <div class="case-actions">
-                        <a href="/project_images/aarshaveda_design_1.webp" class="case-gallery glightbox" data-gallery="svc-aar"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View 4 page designs</a>
-                        <a href="/project_images/aarshaveda_design_2.webp" class="glightbox is-gallery-item" data-gallery="svc-aar" aria-hidden="true" tabindex="-1"></a>
-                        <a href="/project_images/aarshaveda_design_3.webp" class="glightbox is-gallery-item" data-gallery="svc-aar" aria-hidden="true" tabindex="-1"></a>
-                        <a href="/project_images/aarshaveda_design_4.webp" class="glightbox is-gallery-item" data-gallery="svc-aar" aria-hidden="true" tabindex="-1"></a>
-                      <a class="case-study-link" href="/aarshaveda-figma-to-shopify">Case study<span class="sr"> for Aarshaveda</span></a>
-</div>
-                    </div>
-                  </article>
-                  <article class="case-card">
-                    <div class="case-media"><img src="/project_images/eatingforlife.webp" alt="Eating for Life Cookbook Shopify homepage built from a Figma design" width="1240" height="620" loading="lazy" decoding="async" class="img-cover"></div>
-                    <div class="case-body">
-                      <p class="case-kicker">Figma build <span aria-hidden="true">·</span> International</p>
-                      <h3>Eating for Life Cookbook</h3>
-                      <p class="case-lede">A cookbook launch store with hand-drawn details and an editorial layout. Built on the Savor theme, with custom pages matched to the Figma design.</p>
-                      <div class="case-stats">
-                        <div class="case-stat"><strong>Savor</strong><span>starting theme</span></div>
-                        <div class="case-stat"><strong>Custom</strong><span>pages to match Figma</span></div>
-                        <div class="case-stat"><strong>Tuned</strong><span>theme performance</span></div>
-                      </div>
-                      <div class="case-actions">
-                        <a class="case-visit" href="https://shop.eatingforlifecookbook.com/" target="_blank" rel="noopener noreferrer">Visit store <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        <a href="/project_images/eatingforlife_full.webp" class="case-gallery glightbox" data-gallery="svc-efl"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View the page</a>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </section>
-
-              <section class="content-section" id="included">
-                <div class="section-title">
-                  <h2>What You Get</h2>
-                </div>
-                <ul class="service-list">
-                  <li><strong>Sections you can edit</strong><span>Text, images, links and order all change in the theme editor.</span></li>
-                  <li><strong>Your styles as settings</strong><span>Colours, type and spacing set once and used everywhere.</span></li>
-                  <li><strong>Every screen size</strong><span>Phone, tablet and desktop, including sizes the file does not show.</span></li>
-                  <li><strong>Real product data</strong><span>Specs, ingredients or team profiles stored as reusable content, not typed into pages.</span></li>
-                  <li><strong>A check against the file</strong><span>Each page compared with the design before you sign it off.</span></li>
-                  <li><strong>A proper handover</strong><span>Documentation, plus support through the first weeks after launch.</span></li>
-                </ul>
-              </section>
-
-              <section class="content-section" id="mapping">
-                <div class="section-title">
-                  <h2>How Your Design Becomes a Theme</h2>
-                  <p class="section-copy">This is the translation that happens between the file and the store.</p>
-                </div>
-                <div class="service-table" role="region" aria-label="How Figma elements map to Shopify" tabindex="0">
-                  <table>
-                    <thead><tr><th scope="col">In your Figma file</th><th scope="col">In your Shopify theme</th><th scope="col">What that gives you</th></tr></thead>
-                    <tbody>
-                      <tr><td>A full-width frame</td><td>A theme section</td><td>Move it, hide it or reuse it on another page</td></tr>
-                      <tr><td>A repeated card or component</td><td>A block inside that section</td><td>Add a fourth card without calling anyone</td></tr>
-                      <tr><td>Colour and text styles</td><td>Theme settings</td><td>Change the brand colour in one place</td></tr>
-                      <tr><td>Product specs or ingredients</td><td>Metafields</td><td>Each product shows its own details</td></tr>
-                      <tr><td>Team profiles, founders, FAQs</td><td>Metaobjects</td><td>Edit once, and every page updates</td></tr>
-                      <tr><td>Prototype interactions</td><td>CSS and light JavaScript</td><td>Movement that respects reduced-motion settings</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="service-foot">Shopify allows <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates" target="_blank" rel="noopener noreferrer">up to 25 sections per page template and 50 blocks per section</a>, so very long designs need planning. My <a href="/blog/figma-to-shopify-guide">step-by-step guide</a> shows the process with code.</p>
-              </section>
-
-              <section class="content-section" id="process">
-                <div class="section-title">
-                  <h2>How the Project Runs</h2>
-                </div>
-                <ol class="process-steps">
-                  <li class="process-step"><span class="process-num" aria-hidden="true">01</span><div class="process-body"><h3>I read the file</h3><p>I go through every page, list the unique sections, and note what is missing, such as phone layouts, error states or empty carts.</p><p class="process-out"><strong>You get:</strong> a short list of questions, before any quote.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">02</span><div class="process-body"><h3>You get a written scope</h3><p>It lists the pages, sections, integrations and timeline, along with the price. If an app would do a job better than custom code, I will say so.</p><p class="process-out"><strong>You get:</strong> a document you can compare with other quotes.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">03</span><div class="process-body"><h3>I build on a duplicate theme</h3><p>Your live store stays untouched. You follow progress through a preview link and comment while changes are still cheap.</p><p class="process-out"><strong>You get:</strong> working pages to click through, not screenshots.</p></div></li>
-                  <li class="process-step"><span class="process-num" aria-hidden="true">04</span><div class="process-body"><h3>We check, then publish</h3><p>We compare each page with the design, test on real phones, place test orders, and then publish at a time that suits you.</p><p class="process-out"><strong>You get:</strong> a theme you own, with no lock-in.</p></div></li>
-                </ol>
-              </section>
-
-              <section class="content-section" id="price">
-                <div class="section-title">
-                  <h2>What Affects the Price</h2>
-                </div>
-                <div class="service-answer">
-                  <p><strong>The number of unique sections matters more than the number of pages.</strong> Ten pages that share eight sections are quicker to build than three pages with nothing in common.</p>
-                  <p>After that, the main factors are custom product options, animation, missing phone designs, app integrations, and how much content has to be loaded. The <a href="/figma-to-shopify-estimator">free estimator</a> gives you a market range and a written scope, and the <a href="/blog/figma-to-shopify-cost">cost guide</a> covers published prices and ways to reduce yours.</p>
-                </div>
-              </section>
-
-              <section class="content-section" id="faq">
-                <div class="section-title">
-                  <h2>Common Questions</h2>
-                </div>
-                <div class="faq-container">
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-1">Can you match my Figma design exactly?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-1">
-                      <p>That is the target, and every page is checked against the file. Browsers draw text slightly differently from Figma, and real content is rarely the same length as sample text, so we agree how each section should stretch before it is built.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-2">My designer only made desktop layouts. Is that a problem?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-2">
-                      <p>No. I can work out the phone and tablet versions from the desktop design and show you them early for approval. If your designer is available, a phone version of the homepage and product page saves time.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-3">Do you start from Dawn or build from an empty theme?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-3">
-                      <p>Usually from an existing theme foundation, because cart, search and accessibility basics are already there. Aarshaveda started from Dawn and Eating for Life from Savor. The right choice is whichever needs the least undoing to reach your design.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-4">Can I send just one page?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-4">
-                      <p>Yes. A landing page or product page can be added to the theme you already have. The Tailgate Packs page for The Varsity was built that way.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-5">Do I need Shopify Plus?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-5">
-                      <p>No. Custom sections, metafields and metaobjects work on standard plans. You would need Plus to customise the information, shipping and payment steps of the checkout.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-question">
-                      <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-6">Can AI convert a Figma file to Shopify?</button></h3>
-                      <span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="faq-answer" id="faq-answer-6">
-                      <p>It can produce a useful first draft of a section. It does not decide what your team should be able to edit, connect real product data, or notice that a layout breaks with a long title. I cover this in the step-by-step guide linked above.</p>
-                    </div>
-                  </div>
-                <div class="faq-item"><div class="faq-question"><h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-7">Do I have to share my Shopify password?</button></h3><span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span></div><div class="faq-answer" id="faq-answer-7"><p>No, and please do not. Shopify has collaborator access: I send a request, you choose what I can see, and you can remove it at any time.</p></div></div>
-<div class="faq-item"><div class="faq-question"><h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-8">Who owns the theme when it is finished?</button></h3><span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span></div><div class="faq-answer" id="faq-answer-8"><p>You do. It lives in your own Shopify account, nothing depends on a subscription to me, and another developer can take over from the documentation.</p></div></div>
-<div class="faq-item"><div class="faq-question"><h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-9">How do I know the work is really yours?</button></h3><span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span></div><div class="faq-answer" id="faq-answer-9"><p>Open the case studies and the live stores, and ask me anything about how they were built. On a call I can go through a store section by section.</p></div></div>
-<div class="faq-item"><div class="faq-question"><h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-10">Can we work together from another country?</button></h3><span class="faq-toggle" aria-hidden="true"><i class="fas fa-chevron-down"></i></span></div><div class="faq-answer" id="faq-answer-10"><p>Yes. I work from India with clients in Australia, the UK, the US and elsewhere. Most of it happens in writing and on preview links, with calls when they help.</p></div></div>
-</div>
-              </section>
-
-              <section class="content-section" id="related">
-                <div class="section-title">
-                  <h2>Read Next</h2>
-                </div>
-                <div class="service-grid">
-                  <a class="service-card" href="/blog/figma-to-shopify-cost">
-                    <h3>What Figma to Shopify costs</h3>
-                    <p>Published prices, what drives them, and how to spend less.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                  <a class="service-card" href="/blog/figma-to-shopify-guide">
-                    <h3>How to convert Figma to Shopify</h3>
-                    <p>The full process, with a file checklist and working code.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                  <a class="service-card" href="/blog/shopify-horizon-vs-dawn-2027">
-                    <h3>Horizon vs Dawn</h3>
-                    <p>Choosing the theme your design is built on.</p>
-                    <span class="service-more">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                  </a>
-                </div>
-              </section>
-
-              <section class="content-section service-end">
-                <div class="service-cta">
-                  <h2>Have a design ready to build?</h2>
-                  <p>Send the link and I will reply with questions and a view on scope. If something in the file will be expensive to build, you will hear about it before you commit.</p>
-                  <div class="hero-buttons">
-                    <a href="mailto:tejaskedare.22@gmail.com?subject=Figma%20to%20Shopify%20project&amp;body=Hi%20Tejas%2C%0A%0AFigma%20link%20%28view%20access%29%3A%0AStore%20URL%2C%20if%20there%20is%20one%3A%0APages%20needed%3A%0ADeadline%3A%0A%0AAnything%20else%20worth%20knowing%3A%0A" class="hero-btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Send your Figma file</a>
-                    <a href="/#schedule" class="hero-btn-secondary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-                  </div>
-                </div>
-              </section>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services" aria-current="true">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+  <nav class="wrap sv-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Figma to Shopify</span></nav>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+  <section class="wrap sv-hero">
+    <div class="sv-hero-split">
+      <div class="sv-hero-text">
+        <h1>Figma to Shopify, built as designed</h1>
+        <p class="lead">I turn your finished Figma design into a Shopify theme your team can edit without a developer.</p>
+        <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div>
+      </div>
+      <div class="sv-brief">
+        <h2>What to send me</h2>
+        <ul class="sv-list">
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>A Figma link with view access</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Your store address, if you have one</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>The pages you need built</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Your deadline and anything tied to it</span></li>
+        </ul>
+        <p>No finished file yet? Send what you have.</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="section wrap" id="proof">
+    <div class="section-head">
+      <h2>Two Figma designs, now Shopify themes</h2>
+      <p>Open the full pages and judge the detail for yourself.</p>
+    </div>
+    <div class="sv-work sv-work-uneven">
+      <a class="sv-project" href="/aarshaveda-figma-to-shopify">
+        <span class="frame"><img class="shot" src="/work/aarshaveda-cover.webp" alt="Aarshaveda homepage built from a Figma design" width="1200" height="800" fetchpriority="high" decoding="async"></span>
+        <h3>Aarshaveda</h3>
+        <p>An Ayurvedic brand in India. Home, brand story, collection and product pages, built on Dawn and matched to the Figma file.</p>
+        <span class="text-link">Read the case study <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></span>
+      </a>
+      <a class="sv-project" href="/eating-for-life-figma-to-shopify">
+        <span class="frame"><img class="shot" src="/work/eatingforlife-cover.webp" alt="Eating for Life Cookbook store built from a Figma design" width="1200" height="800" loading="lazy" decoding="async"></span>
+        <h3>Eating for Life Cookbook</h3>
+        <p>A cookbook store with hand-drawn details. Custom pages matched to the Figma design, built on Savor.</p>
+        <span class="text-link">Read the case study <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></span>
+      </a>
+    </div>
+  </section>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  <section class="section wrap" id="what">
+    <div class="sv-ask">
+      <div class="section-head"><h2>What Figma to Shopify means</h2></div>
+      <div class="sv-answer-text">
+        <p class="lead"><strong>Figma to Shopify development is rebuilding a design file as a working Shopify theme.</strong> Each part of the design becomes a section your team can edit, connected to real products, collections and stock.</p>
+        <p class="soft">The design shows each page with perfect content on one screen size. The build decides what happens when a product name runs to three lines, an image is missing, or someone opens the page on a small phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="mapping">
+    <div class="section-head">
+      <h2>What each part of your design becomes</h2>
+      <p>Examples from the Aarshaveda design, next to a simplified view of the editing screen.</p>
+    </div>
+    <div class="sv-turn">
+      <div class="sv-turn-text"><h3>A full-width frame becomes a section</h3><p>Move it, hide it or use it again on another page.</p></div>
+      <figure class="sv-side">
+        <figcaption>In your design</figcaption>
+        <div class="sv-design"><img class="shot" src="/work/aarshaveda-detail-2.webp" alt="A section of the Aarshaveda design with practitioner profiles" width="1320" height="734" loading="lazy" decoding="async"><span class="frame is-active sv-mark sv-mark-all"></span></div>
+      </figure>
+      <figure class="sv-side">
+        <figcaption>In Shopify</figcaption>
+        <div class="sv-editor"><p>Home page sections</p><ul><li>Header</li><li>Product range</li><li class="is-picked">Doctors and experts</li><li>Customer reviews</li><li>Retreat banner</li><li>Footer</li></ul></div>
+      </figure>
+    </div>
+    <div class="sv-turn">
+      <div class="sv-turn-text"><h3>A profile card becomes a reusable entry</h3><p>Shopify calls this a metaobject. Edit it once and every page that shows it updates.</p></div>
+      <figure class="sv-side">
+        <figcaption>In your design</figcaption>
+        <div class="sv-design"><span class="sv-crop"><img src="/project_images/case_aar_doctors.webp" alt="One practitioner profile selected in the design" width="1200" height="1050" loading="lazy" decoding="async"></span><span class="frame is-active sv-mark sv-mark-person"></span></div>
+      </figure>
+      <figure class="sv-side">
+        <figcaption>In Shopify</figcaption>
+        <div class="sv-editor"><p>Practitioner</p><dl><div><dt>Name</dt><dd>Doctor’s name</dd></div><div><dt>Role</dt><dd>Ayurvedic Physician</dd></div><div><dt>Location</dt><dd>Kochi, Kerala</dd></div><div><dt>Photo</dt><dd>Choose an image</dd></div></dl></div>
+      </figure>
+    </div>
+    <div class="sv-turn">
+      <div class="sv-turn-text"><h3>Product details become product fields</h3><p>Shopify calls these metafields. One template serves every product, and each product fills in its own details.</p></div>
+      <figure class="sv-side">
+        <figcaption>In your design</figcaption>
+        <div class="sv-design sv-design-product"><img class="shot" src="/work/aarshaveda-product-desktop.webp" alt="The Aarshaveda product page design for a hair oil" width="1400" height="6869" loading="lazy" decoding="async"><span class="frame is-active sv-mark sv-mark-product"></span></div>
+      </figure>
+      <figure class="sv-side">
+        <figcaption>In Shopify</figcaption>
+        <div class="sv-editor"><p>Product details</p><dl><div><dt>Description</dt><dd>Text for this product</dd></div><div><dt>Benefits</dt><dd>Text for this product</dd></div><div><dt>How to use</dt><dd>Text for this product</dd></div><div><dt>Ingredients</dt><dd>Text for this product</dd></div></dl></div>
+      </figure>
+    </div>
+    <table class="table stack">
+      <caption class="sr-only">Other parts of a Figma design and what they become in Shopify</caption>
+      <thead><tr><th scope="col">Also in your design</th><th scope="col">In Shopify</th><th scope="col">What that gives you</th></tr></thead>
+      <tbody>
+        <tr><td>A repeated card</td><td data-label="In Shopify">A block inside its section</td><td data-label="What that gives you">Add a fourth card without calling anyone</td></tr>
+        <tr><td>Colour and text styles</td><td data-label="In Shopify">Theme settings</td><td data-label="What that gives you">Change the brand colour in one place</td></tr>
+        <tr><td>Prototype interactions</td><td data-label="In Shopify">CSS and light JavaScript</td><td data-label="What that gives you">Movement that respects reduced-motion settings</td></tr>
+      </tbody>
+    </table>
+    <p class="sv-note">Shopify allows <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates" target="_blank" rel="noopener noreferrer">up to 25 sections per page template and 50 blocks per section</a>, so very long designs need planning. My <a href="/blog/figma-to-shopify-guide">step-by-step guide</a> shows the process with code.</p>
+  </section>
+
+  <section class="section wrap" id="included">
+    <div class="section-head">
+      <h2>What you get</h2>
+    </div>
+    <dl class="sv-get sv-get-three">
+      <div><dt>Sections you can edit</dt><dd>Text, images, links and order all change in the theme editor.</dd></div>
+      <div><dt>Your styles as settings</dt><dd>Colours, type and spacing set once and used everywhere.</dd></div>
+      <div><dt>Every screen size</dt><dd>Phone, tablet and desktop, including sizes the file does not show.</dd></div>
+      <div><dt>Real product data</dt><dd>Specs, ingredients or team profiles stored as reusable content, not typed into pages.</dd></div>
+      <div><dt>A check against the file</dt><dd>Each page compared with the design before you sign it off.</dd></div>
+      <div><dt>A proper handover</dt><dd>Documentation, plus support through the first weeks after launch.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="process">
+    <div class="section-head">
+      <h2>How the project runs</h2>
+    </div>
+    <ol class="sv-steps">
+      <li>
+        <h3>I read the file</h3>
+        <p>I go through every page, list the unique sections, and note what is missing, such as phone layouts, error states or empty carts.</p>
+        <p class="sv-receive"><strong>You receive</strong> a short list of questions, before any quote.</p>
+      </li>
+      <li>
+        <h3>You get a written scope</h3>
+        <p>It lists the pages, sections, integrations and timeline, along with the price. If an app would do a job better than custom code, I will say so.</p>
+        <p class="sv-receive"><strong>You receive</strong> a document you can compare with other quotes.</p>
+      </li>
+      <li>
+        <h3>I build on a duplicate theme</h3>
+        <p>Your live store stays untouched. You follow progress through a preview link and comment while changes are still cheap.</p>
+        <p class="sv-receive"><strong>You receive</strong> working pages to click through, not screenshots.</p>
+      </li>
+      <li>
+        <h3>We check, then publish</h3>
+        <p>We compare each page with the design, test on real phones, place test orders, and publish at a time that suits you.</p>
+        <p class="sv-receive"><strong>You receive</strong> a theme you own, with no lock-in.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="price">
+    <div class="sv-price">
+      <div class="sv-price-text">
+        <h2>What affects the price</h2>
+        <p><strong>The number of unique sections matters more than the number of pages.</strong> Ten pages that share eight sections are quicker to build than three pages with nothing in common.</p>
+        <p class="soft">The estimator gives you a market range and a written scope, free. The <a href="/blog/figma-to-shopify-cost">cost guide</a> covers published prices.</p>
+        <a class="button button-quiet" href="/figma-to-shopify-estimator">Estimate Your Project</a>
+      </div>
+      <div class="sv-factors">
+        <div><h3>Adds to the price</h3><ul><li>Sections used only once</li><li>Custom product options</li><li>Animation</li><li>App integrations</li><li>A lot of content to load</li></ul></div>
+        <div><h3>Keeps it lower</h3><ul><li>Sections repeated across pages</li><li>Phone layouts in the file</li><li>Text and images ready to use</li><li>A theme foundation close to the design</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="who">
+    <div class="sv-who">
+      <div class="sv-face"><img src="/src/tejas_website_image.webp" alt="Tejas Kedare" width="1080" height="1080" loading="lazy" decoding="async"></div>
+      <div>
+        <h2>Who you will work with</h2>
+        <p>I am Tejas Kedare, a freelance Shopify developer in India. You talk to the person building your theme, from the first questions about the file to the handover.</p>
+        <a class="text-link" href="/about">More about Tejas <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="sv-ask">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary><h3>Can you match my Figma design exactly?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>That is the target, and every page is checked against the file. Browsers draw text slightly differently from Figma, and real content is rarely the same length as sample text, so we agree how each section should stretch before it is built.</p>
+        </details>
+        <details>
+          <summary><h3>My designer only made desktop layouts. Is that a problem?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>No. I can work out the phone and tablet versions from the desktop design and show you them early for approval. If your designer is available, a phone version of the homepage and product page saves time.</p>
+        </details>
+        <details>
+          <summary><h3>Do you start from Dawn or build from an empty theme?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Usually from an existing theme foundation, because cart, search and accessibility basics are already there. Aarshaveda started from Dawn and Eating for Life from Savor. The right choice is whichever needs the least undoing to reach your design.</p>
+        </details>
+        <details>
+          <summary><h3>Can I send just one page?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Yes. A landing page or product page can be added to the theme you already have. The <a href="/the-varsity-shopify-pages">Tailgate Packs page for The Varsity</a> was added to an existing theme that way.</p>
+        </details>
+        <details>
+          <summary><h3>Do I need Shopify Plus?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>No. Custom sections, metafields and metaobjects work on standard plans. You would need Plus to customise the information, shipping and payment steps of the checkout.</p>
+        </details>
+        <details>
+          <summary><h3>Can AI convert a Figma file to Shopify?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>It can produce a useful first draft of a section. It does not decide what your team should be able to edit, connect real product data, or notice that a layout breaks with a long title. I cover this in the <a href="/blog/figma-to-shopify-guide">step-by-step guide</a>.</p>
+        </details>
+        <details>
+          <summary><h3>Do I have to share my Shopify password?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>No, and please do not. Shopify has collaborator access: I send a request, you choose what I can see, and you can remove it at any time.</p>
+        </details>
+        <details>
+          <summary><h3>Who owns the theme when it is finished?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>You do. It lives in your own Shopify account, nothing depends on a subscription to me, and another developer can take over from the documentation.</p>
+        </details>
+        <details>
+          <summary><h3>How do I know the work is really yours?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Open the case studies and the live stores, and ask me anything about how they were built. On a call I can go through a store section by section.</p>
+        </details>
+        <details>
+          <summary><h3>Can we work together from another country?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+          <p>Yes. I work from India with clients in Australia, the UK, the US and elsewhere. Most of it happens in writing and on preview links, with calls when they help.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sv-ask">
+      <div class="section-head"><h2>Read next</h2></div>
+      <ul class="sv-next">
+        <li><a href="/blog/figma-to-shopify-cost">What Figma to Shopify costs <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/figma-to-shopify-guide">How to convert Figma to Shopify, step by step <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-horizon-vs-dawn-2027">Horizon or Dawn: choosing the theme your design is built on <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sv-end">
+      <h2>Have a design ready to build?</h2>
+      <p class="lead">Send the link and I will reply with questions and a view on scope. If something in the file will be expensive to build, you will hear about it before you commit.</p>
+      <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div>
+    </div>
+  </section>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

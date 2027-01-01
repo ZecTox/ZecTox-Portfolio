@@ -1,543 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>How to Hire a Shopify Developer: Questions, Rates, Red Flags</title>
-    <meta name="description" content="What skills to look for, what it should cost, which interview questions reveal real Shopify experience, and the warning signs of a hire you will regret.">
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide">
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-    
-    <!-- Open Graph / Facebook -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide">
-                                    <meta property="og:title" content="How to Hire a Shopify Developer: Questions, Rates, Red Flags">
-                                    <meta property="og:description" content="What skills to look for, what it should cost, which interview questions reveal real Shopify experience, and the warning signs of a hire you will regret.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:url" content="https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "How to Hire a Shopify Developer: Questions, Rates, Red Flags",
-      "image": "https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp",
-      "datePublished": "2025-12-05",
-      "dateModified": "2026-12-22",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1410,
-      "description": "What skills to look for, what it should cost, which interview questions reveal real Shopify experience, and the warning signs of a hire you will regret.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>How to hire a Shopify developer: questions, rates, red flags</title>
+<meta name="description" content="What a Shopify developer should cost, how to compare quotes, which questions reveal real experience, and how to give access to your store safely.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to hire a Shopify developer: questions, rates, red flags">
+<meta property="og:description" content="What a Shopify developer should cost, how to compare quotes, which questions reveal real experience, and how to give access to your store safely.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to hire a Shopify developer: questions, rates, red flags">
+<meta name="twitter:description" content="What a Shopify developer should cost, how to compare quotes, which questions reveal real experience, and how to give access to your store safely.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp">
+<meta property="article:published_time" content="2025-12-05">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to hire a Shopify developer: questions, rates, red flags",
+  "image": "https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp",
+  "datePublished": "2025-12-05",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 1346,
+  "description": "What a Shopify developer should cost, how to compare quotes, which questions reveal real experience, and how to give access to your store safely.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "How to Hire a Shopify Developer",
-        "item": "https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to hire a Shopify developer: questions, rates, red flags",
+      "item": "https://zectox.is-a.dev/blog/how-to-hire-shopify-developer-guide"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="How to Hire a Shopify Developer: Questions, Rates, Red Flags">
-                                <meta name="twitter:description" content="What skills to look for, what it should cost, which interview questions reveal real Shopify experience, and the warning signs of a hire you will regret.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/how-to-hire-shopify-developer-guide.webp">
-                                <meta property="article:published_time" content="2025-12-05">
-                                <meta property="article:modified_time" content="2026-12-22">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-    <link rel="preload" as="image" href="/blog/images/how-to-hire-shopify-developer-guide.webp" fetchpriority="high">
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/how-to-hire-shopify-developer-guide.webp"
-                            alt="How to Hire an Expert Shopify Developer" 
-                            width="1200" height="630"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>How to Hire a Shopify Developer: Questions, Rates and Red Flags</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>12 min read</span> • <span>Updated December 22, 2026</span>
-                        </div>
-                    </div>
-
-                    <p class="lead-text">Finding the right Shopify developer can be the difference between a high-converting store and a buggy nightmare. In this comprehensive guide, we'll walk you through exactly how to vet, hire, and work with top-tier Shopify talent.</p>
-
-                    <h2>Why Hiring the Right Developer Matters More Than Ever</h2>
-                    <p>Shopify has evolved. It's no longer just a simple drag-and-drop builder. With the introduction of <strong>Shopify 2.0</strong>, <strong>Hydrogen</strong>, and <strong>Checkout Extensibility</strong>, the platform has become a powerhouse for enterprise commerce. This complexity means that "hiring a guy who knows HTML" doesn't cut it anymore.</p>
-                    
-                    <p>A bad hire can cost you:</p>
-                    <ul>
-                        <li><strong>Lost Sales:</strong> Slow page loads and broken checkouts kill conversion rates.</li>
-                        <li><strong>Security Risks:</strong> Improperly handled apps and scripts can expose customer data.</li>
-                        <li><strong>Technical Debt:</strong> Messy code that makes future updates expensive or impossible.</li>
-                    </ul>
-
-                    <h2>Step 1: Define Your Needs (Be Specific)</h2>
-                    <p>Before you even post a job, you need to know what you're looking for. Shopify owners usually fall into three camps:</p>
-                    
-                    <h3>1. The "Quick Fix"</h3>
-                    <p>You need a small tweak, like changing a font, fixing a layout bug, or installing an app. <br><em>Who you need:</em> A junior developer or a generalist freelancer.</p>
-
-                    <h3>2. The "Custom Build"</h3>
-                    <p>You need a custom theme, a unique feature tailored to your business model, or a migration from WooCommerce/Magento. <br><em>Who you need:</em> An <strong>Expert Shopify Developer</strong> with strong knowledge of Liquid, JavaScript, and Shopify APIs.</p>
-
-                    <h3>3. The "Headless Scale-Up"</h3>
-                    <p>You're doing $10M+ GMV and need a React-based frontend using Hydrogen for maximum speed and flexibility. <br><em>Who you need:</em> A Senior Full-Stack Engineer specializing in React and GraphQL.</p>
-
-                    <h2>Step 2: The Skill Checklist (What to Look For)</h2>
-                    <p>When reviewing resumes or portfolios, look for these specific keywords and skills. If they don't know what these are, run.</p>
-                    
-                    <div class="info-box" style="background: rgba(149, 243, 255, 0.1); padding: 20px; border-radius: 8px; border-left: 4px solid #008060; margin: 20px 0;">
-                        <h3>✅ Must-Have Technical Skills</h3>
-                        <ul>
-                            <li><strong>Liquid:</strong> Shopify's templating language. Essential for any theme work.</li>
-                            <li><strong>Shopify CLI:</strong> The standard tool for local theme development and deployment. It replaced the older Theme Kit.</li>
-                            <li><strong>HTML5 & CSS3 (SCSS/Tailwind):</strong> For pixel-perfect design implementation.</li>
-                            <li><strong>JavaScript (Vanilla ES6+):</strong> For dynamic functionality without bloat (avoid jQuery reliance).</li>
-                            <li><strong>JSON Templates:</strong> The core of Online Store 2.0.</li>
-                        </ul>
-                    </div>
-
-                    <div class="info-box" style="background: rgba(149, 243, 255, 0.1); padding: 20px; border-radius: 8px; border-left: 4px solid #004c3f; margin: 20px 0;">
-                        <h3>🚀 Advanced Skills (For Senior Devs)</h3>
-                        <ul>
-                            <li><strong>Shopify Functions & Checkout UI Extensions:</strong> The new way to customize checkout.</li>
-                            <li><strong>React / Remix:</strong> For Hydrogen headless stores.</li>
-                            <li><strong>GraphQL Admin API:</strong> For complex data manipulation and custom apps.</li>
-                            <li><strong>Web Performance Optimization:</strong> Core Web Vitals, lazy loading, and code splitting.</li>
-                        </ul>
-                    </div>
-
-                    <h2>Step 3: Agency vs. Freelancer – Which is Right for You?</h2>
-                    
-                    <h3>Freelancers</h3>
-                    <p><strong>Pros:</strong> generally cheaper, direct communication, flexible.<br>
-                    <strong>Cons:</strong> Limited availability, might disappear, variable quality.<br>
-                    <strong>Best for:</strong> Typical store builds, maintenance, and specific features.</p>
-
-                    <h3>Agencies</h3>
-                    <p><strong>Pros:</strong> Reliability, diverse team skills (design, dev, SEO), project management.<br>
-                    <strong>Cons:</strong> Expensive, slower turnaround, communication layers.<br>
-                    <strong>Best for:</strong> Enterprise brands, full rebrands, and 6-month+ projects.</p>
-
-                    <h2>Step 4: The Interview (Questions to Ask)</h2>
-                    <p>Don't just ask "Can you do this?". Ask technical questions that reveal their depth of knowledge.</p>
-
-                    <ol>
-                        <li><strong>"How do you handle version control?"</strong> <br><em>Good Answer:</em> "I use Git/GitHub with Shopify CLI. I never edit code directly in the theme editor."</li>
-                        <li><strong>"How do you ensure the site stays fast?"</strong> <br><em>Good Answer:</em> "I optimize images, defer non-critical JS, use native Shopify image rendering, and monitor Core Web Vitals."</li>
-                        <li><strong>"What is your experience with Shopify 2.0?"</strong> <br><em>Good Answer:</em> "I build everything using JSON templates and sections blocks so you can edit content easily in the customizer without calling me."</li>
-                    </ol>
-
-                    <h2>Step 5: Red Flags to Watch Out For 🚩</h2>
-                    <ul>
-                        <li>They ask for FTP access (Shopify doesn't use FTP).</li>
-                        <li>They suggest installing 20 different apps to solve simple problems.</li>
-                        <li>They promise #1 Google ranking in a week.</li>
-                        <li>Their portfolio sites have low PageSpeed scores.</li>
-                    </ul>
-
-                    <aside class="post-service">
-                        <p><strong>Have a finished design?</strong> I build <a href="/figma-to-shopify">Figma to Shopify themes</a> your team can edit, and you can look through two of them page by page.</p>
-                    </aside>
-
-                    <h2>Typical Hourly Rates</h2>
-                    <p>You get what you pay for. Here are rough hourly ranges for <strong>competent</strong> developers:</p>
-                    <ul>
-                        <li><strong>Junior / Offshore (Generalist):</strong> $20 - $50 / hour</li>
-                        <li><strong>Mid-Level Expert:</strong> $60 - $120 / hour</li>
-                        <li><strong>Senior / Specialized Consultant:</strong> $150 - $300+ / hour</li>
-                    </ul>
-
-                    <h2>Conclusion</h2>
-                    <p>Hiring a Shopify developer is an investment. A great developer will pay for themselves ten times over by creating a store that converts visitors into loyal customers. Take your time, vet thoroughly, and prioritize clean code and communication over the lowest price.</p>
-                    
-                    <p><strong>Need a vetted expert right now?</strong> <a href="/#contact">Contact me</a> to discuss your project. I specialize in high-performance Shopify custom builds and speed optimization.</p>
-
-                    <div class="article-end-cta"
-                       >
-                        <p><strong>Skip the search. Hire a vetted Shopify Expert today.</strong></p>
-                        <a href="/#contact" class="btn-primary">Schedule a Meeting</a>
-                    </div>
-                    <h2>Interview Questions to Ask a Shopify Developer</h2>
-                    <p>Here are the exact questions I'd ask if I were hiring a Shopify developer (and what good answers look like):</p>
-
-                    <h3>Technical Competency Questions</h3>
-                    <ol>
-                        <li><strong>"Explain the difference between Sections and Blocks in Shopify 2.0."</strong> — Good answer covers JSON templates, sections everywhere, schema settings, and block types. If they only mention "drag and drop," they lack depth.</li>
-                        <li><strong>"How would you improve a store's mobile PageSpeed score from 30 to 80+?"</strong> — Should mention: lazy loading, image optimization, app audit, critical CSS, defer/async scripts. If they just say "remove apps," that's incomplete.</li>
-                        <li><strong>"What's the difference between assets and snippets in a Shopify theme?"</strong> — Assets are static files (CSS, JS, images). Snippets are reusable Liquid template fragments. Confusing these indicates lack of hands-on experience.</li>
-                        <li><strong>"I have a finished Figma design. How would you turn it into a theme?"</strong> — Good answers talk about unique sections, editable settings, phone layouts and real product data. If they only say "pixel perfect," ask what happens when a product name is twice as long. My <a class="text-brand-strong" href="/blog/figma-to-shopify-guide">Figma to Shopify guide</a> shows the full process.</li>
-                    </ol>
-
-                    <h3>Process and Communication Questions</h3>
-                    <ol>
-                        <li><strong>"Do you always work on a duplicate theme?"</strong> — The answer must be "yes." Any developer who edits your live theme directly is a risk.</li>
-                        <li><strong>"How do you handle version control for theme changes?"</strong> — Good: Git with Shopify CLI Theme Kit or Shopify CLI 3.x. Bad: "I edit directly in the code editor."</li>
-                        <li><strong>"What's your process for testing across devices?"</strong> — Should mention real device testing (not just browser resizing) and cross-browser testing (Samsung Internet is the forgotten browser that 15% of Android users use).</li>
-                    </ol>
-
-                    <h2>Red Flags When Hiring</h2>
-                    <ul>
-                        <li><strong>No portfolio:</strong> Every legitimate developer has examples of their work. No portfolio = no verifiable experience.</li>
-                        <li><strong>"I can do everything":</strong> Shopify development, design, marketing, SEO, and photography? No one is an expert in all of these. Good developers specialize.</li>
-                        <li><strong>Unrealistically low pricing:</strong> If a "developer" offers to build a custom theme for $500, they're either using a pre-made theme with minor tweaks (not custom) or outsourcing to someone else at a margin.</li>
-                        <li><strong>No staging/testing process:</strong> "I'll just push it live" is a recipe for downtime during your peak sales hours.</li>
-                        <li><strong>Uses page builders instead of Liquid:</strong> If a "developer" builds your store with PageFly or GemPages, they're not a developer—they're a designer using no-code tools. This results in performance issues (see my <a class="text-brand-strong" href="/blog/shopify-theme-vs-custom-development">page builder SEO guide</a>).</li>
-                    </ul>
-
-                    <h2>Cost Benchmarks for Shopify Development</h2>
-                    <div class="scroll-x">
-                        <table class="data-table">
-                            <thead>
-                                <tr class="badge-brand">
-                                    <th class="cell cell-left">Service</th>
-                                    <th class="cell cell-left">Freelancer</th>
-                                    <th class="cell cell-left">Agency</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="cell">Theme customization (minor)</td>
-                                    <td class="cell">$200-$800</td>
-                                    <td class="cell">$500-$2,000</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Custom section development</td>
-                                    <td class="cell">$500-$2,000</td>
-                                    <td class="cell">$1,500-$5,000</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Full custom theme build</td>
-                                    <td class="cell">$5,000-$15,000</td>
-                                    <td class="cell">$15,000-$50,000+</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Platform migration</td>
-                                    <td class="cell">$3,000-$10,000</td>
-                                    <td class="cell">$10,000-$50,000+</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>Should I hire a freelancer or an agency?</h3>
-                    <p>For stores under $1M/year in revenue, a skilled freelancer often offers better value. You get direct communication, faster turnaround, and lower overhead costs. Agencies make sense for enterprise-level projects ($5M+) where you need multiple specialists (developer, designer, SEO, PM) working simultaneously.</p>
-
-                    <h3>How do I verify a developer's Shopify expertise?</h3>
-                    <p>Ask to see their Shopify Partner Dashboard stats (number of stores built, themes published). Check if they have the Shopify Partner Academy certifications. Most importantly, review live stores they've built—not just designs, but actual working stores you can test for speed and functionality.</p>
-
-                    <h3>What hourly rate should I expect?</h3>
-                    <p>Experienced Shopify developers charge $75-$200/hour depending on specialization and location. If someone charges under $30/hour, they're likely junior or outsourcing. For project-based pricing, multiply the estimated hours by the rate to sanity-check quotes.</p>
-
-
-                
-                         <div class="related-articles-card">
-                              <h3 class="mt-0">Related Articles</h3>
-                              <ul class="list-plain">
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-theme-vs-custom-development">Why Your Brand Needs a Custom Shopify Theme</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-theme-vs-custom-development">Shopify Theme vs Custom Development: Complete Comparison</a></li>
-                              <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-audit-guide">The Complete Shopify Technical Audit Guide</a></li>
-                              <li class="mb-0"><a class="link-brand" href="/blog/shopify-store-launch-checklist-2026">The Complete Shopify Store Launch Checklist for 2026</a></li>
-                              </ul>
-                         </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-technical-audit-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Comprehensive Shopify Technical Audit Checklist (2025 Edition)</strong>
-                            </a>
-                            <a href="/blog/shopify-ultimate-ecommerce-development-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Connective Tissue of E-commerce: The Ultimate Shopify Development Handbook 2026</strong>
-                            </a>
-                            <a href="/blog/figma-to-shopify-cost" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>What Does Figma to Shopify Cost? Real Prices and What Drives Them</strong>
-                            </a>
-                            <a href="/blog/figma-to-shopify-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>How to Convert a Figma Design to Shopify, Step by Step</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-
-
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-    
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+<header class="wrap article-head">
+  <p class="article-topic"><a href="/blog?topic=hiring">Hiring and costs</a></p>
+  <h1>How to hire a Shopify developer: questions, rates, red flags</h1>
+  <p class="lead">Describe the job clearly, look at live stores the person has built, and start with a small paid task. Expect about $500 to $2,000 for a custom section and $5,000 to $15,000 for a full theme from a freelancer.</p>
+  <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+</header>
+<div class="wrap article-grid">
+<aside class="article-side">
+  <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+    <li><a href="#need">Work out what kind of help you need</a></li>
+    <li><a href="#rates">What it costs</a></li>
+    <li><a href="#freelancer-agency">Freelancer or agency</a></li>
+    <li><a href="#portfolio">How to check their work</a></li>
+    <li><a href="#questions-to-ask">Questions to ask, and what a good answer sounds like</a></li>
+    <li><a href="#quote">What a good quote includes</a></li>
+    <li><a href="#access">Give access safely</a></li>
+    <li><a href="#red-flags">Warning signs</a></li>
+    <li><a href="#small-start">Start with something small</a></li>
+    <li><a href="#questions">Common questions</a></li>
+  </ol></nav></details>
+  <div class="article-offer"><p><strong>Work out your budget first.</strong> Count your pages and sections and get a price range for a Figma build.</p><a class="text-link" href="/figma-to-shopify-estimator">Estimate Your Project <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+</aside>
+<div class="prose">
+<p>I am a freelance Shopify developer, so I have an interest in how you choose. I have tried to write the guide I would give a friend, including when someone like me is the wrong hire.</p>
 
+<h2 id="need">Work out what kind of help you need</h2>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Your job</th><th scope="col">Who usually fits</th></tr></thead>
+  <tbody>
+    <tr><td>A setting, a small layout fix or help with an app</td><td data-label="Who usually fits">Shopify Support or the app's support first, then a freelancer for an hour or two</td></tr>
+    <tr><td>A new section, landing page or product page</td><td data-label="Who usually fits">A freelance theme developer</td></tr>
+    <tr><td>A full theme from a finished design</td><td data-label="Who usually fits">A freelance theme developer, or an agency if you also need strategy and content</td></tr>
+    <tr><td>Brand, design, photos and build together</td><td data-label="Who usually fits">An agency, or a designer and a developer who already work together</td></tr>
+    <tr><td>A move from another platform</td><td data-label="Who usually fits">Someone who has done a migration and can show it</td></tr>
+    <tr><td>A private app or a link to your stock system</td><td data-label="Who usually fits">A back-end or app developer, which is a different skill from themes</td></tr>
+    <tr><td>A headless store</td><td data-label="Who usually fits">A React team, with a budget to maintain it</td></tr>
+  </tbody>
+</table></div>
+<p>You may not need a developer at all. If a free theme does most of what you want, use it and spend the money on photos. My <a href="/blog/shopify-theme-vs-custom-development">theme or custom guide</a> can help you decide.</p>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+<h2 id="rates">What it costs</h2>
+<p>These are the ranges I use as a guide. They are my own working figures, not a market survey, and prices vary with country, experience and scope.</p>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Work</th><th scope="col">Who</th><th scope="col">Guide price</th></tr></thead>
+  <tbody>
+    <tr><td>One custom section</td><td data-label="Who">Freelancer</td><td data-label="Guide price">$500 to $2,000</td></tr>
+    <tr><td>Full custom theme</td><td data-label="Who">Freelancer</td><td data-label="Guide price">$5,000 to $15,000</td></tr>
+    <tr><td>Full custom theme</td><td data-label="Who">Agency</td><td data-label="Guide price">$15,000 to $50,000 and up</td></tr>
+  </tbody>
+</table></div>
+<p>A simple section can cost less than this, and a complicated one more. <a href="/blog/figma-to-shopify-cost">What Figma to Shopify costs</a> compares these with prices other people publish, and the <a href="/figma-to-shopify-estimator">estimator</a> gives you a range from your own list of sections.</p>
+<h3>Hourly or fixed price</h3>
+<p>A fixed price suits a finished design and a clear list. Hourly suits open-ended work, such as improving a live store each month. For hourly work, agree a limit that cannot be passed without your approval.</p>
+<p>A lower rate is not proof of poor work, and a high one is not proof of good work. Location explains a lot of the difference. Compare what is included, then compare the work itself.</p>
+
+<h2 id="freelancer-agency">Freelancer or agency</h2>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Question</th><th scope="col">Freelancer</th><th scope="col">Agency</th></tr></thead>
+  <tbody>
+    <tr><td>Who do you speak to?</td><td data-label="Freelancer">The person writing the code</td><td data-label="Agency">Often a project manager</td></tr>
+    <tr><td>What skills are covered?</td><td data-label="Freelancer">One or two in depth</td><td data-label="Agency">Design, build, content and marketing</td></tr>
+    <tr><td>What happens if someone is ill?</td><td data-label="Freelancer">Work usually waits</td><td data-label="Agency">Someone else can step in</td></tr>
+    <tr><td>What do you pay for?</td><td data-label="Freelancer">Mostly build time</td><td data-label="Agency">Build time plus management and planning</td></tr>
+    <tr><td>When does it fit best?</td><td data-label="Freelancer">The scope is clear and you can make decisions</td><td data-label="Agency">Many people or skills are involved</td></tr>
+  </tbody>
+</table></div>
+<p>Ask an agency who will write the code and whether any of it is passed to others. Ask a freelancer how many other projects they have now and what happens if they become unavailable.</p>
+
+<h2 id="portfolio">How to check their work</h2>
+<p>Ask for two or three live stores and one sentence on what they did on each. Plenty of stores have had several developers, so a link alone proves little. Then spend ten minutes on each:</p>
+<ol>
+  <li>Open it on your phone. Use the menu, filter a collection, choose a variant and add it to the cart.</li>
+  <li>Look for a product with a long name or a missing photo. Good work still looks right.</li>
+  <li>Run the page through <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>. Ask about a poor result before you judge it, because the owner may have added apps later.</li>
+  <li>Ask for a short screen share of the theme editor. You will see in two minutes if the store is easy to edit.</li>
+</ol>
+<p>Ask to speak to one past client if the project is large. A developer with little public work can still be good, and a small paid test is a fair way to find out.</p>
+
+<h2 id="questions-to-ask">Questions to ask, and what a good answer sounds like</h2>
+<p><strong>"Which parts of this would you build, and which would you leave to the theme?"</strong> A good answer names parts of your project. Cart, search and account pages rarely need to be built again.</p>
+<p><strong>"What will my team be able to edit without you?"</strong> Listen for sections, blocks and settings in the theme editor, and for content kept in metafields or metaobjects.</p>
+<p><strong>"Where will you work, and how does it go live?"</strong> The answer should be a copy of the theme or a development store, with your approval before publishing. Nobody should edit the live theme directly.</p>
+<p><strong>"How do you keep track of changes?"</strong> Git is the usual answer for a full build. For a small fix, a dated backup copy of the theme can be enough.</p>
+<p><strong>"What happens when a product name is twice as long, or there is no image?"</strong> You want someone who has met real product data. The <a href="/blog/figma-to-shopify-guide">Figma to Shopify guide</a> shows the other states worth asking about.</p>
+<p><strong>"How will you test it?"</strong> Look for named phones and browsers, and a real test order.</p>
+<p><strong>"What is not included?"</strong> An honest list here is worth more than a long list of promises.</p>
+<p>You do not need to understand every technical term. Ask the person to explain it again in plain words. If they can do that now, they will be able to do it when something goes wrong.</p>
+
+<h2 id="quote">What a good quote includes</h2>
+<ul class="checklist">
+  <li>Pages and sections by name</li>
+  <li>The theme it starts from, and whether a page builder app is used</li>
+  <li>Phone and tablet layouts</li>
+  <li>Who adds products, text and images</li>
+  <li>Number of review rounds, and the price of changes after that</li>
+  <li>Payment stages linked to work you can see</li>
+  <li>Support after launch, and for how long</li>
+  <li>A statement that you own the code once it is paid for</li>
+  <li>Running costs, such as apps and theme licences</li>
+</ul>
+<p>If two quotes are far apart, check this list first. The cheaper one may leave out half of it, or the dearer one may include work you do not need.</p>
+
+<h2 id="access">Give access safely</h2>
+<p>Never share your own password. Shopify has <a href="https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts">collaborator accounts</a> for this. The developer sends a request, often with a four-digit code from your settings, and you choose what they can see. Collaborators do not count towards your staff limit.</p>
+<p>For theme work, they normally need the online store permissions and sometimes products and files. They rarely need payouts, billing or full customer data. Remove access when the work ends, and keep the store, the domain and every app account in your own name.</p>
+
+<h2 id="red-flags">Warning signs</h2>
+<ul>
+  <li>They ask for your owner password.</li>
+  <li>They promise a search ranking, a speed score or a sales increase before seeing the store.</li>
+  <li>They want the full amount up front for a large job.</li>
+  <li>They cannot say which parts of a portfolio store they built.</li>
+  <li>They give a fixed price without asking about your design, products or apps.</li>
+  <li>They answer every request with another paid app.</li>
+  <li>They will not say who does the work.</li>
+</ul>
+<p>Page builder apps are not a warning sign by themselves. They suit some teams. It is a problem only when you were told you were buying a custom theme.</p>
+
+<h2 id="small-start">Start with something small</h2>
+<p>Before a large project, pay for one section or one fix. You will learn how they estimate, how they communicate and whether the work matches the quote. It costs far less than finding out in month two.</p>
+<p>Write the task down in a few lines: what it should do, where it appears, who edits it, and an example you like. Then judge the handover as well as the result.</p>
+
+<h2 id="questions">Common questions</h2>
+<div class="faq">
+  <details><summary><h3>Where can I find Shopify developers?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Ask store owners you know first. Shopify also has a <a href="https://www.shopify.com/partners/directory">partner directory</a>, and freelance sites have many people to compare. Use the same checks wherever you look.</p></details>
+  <details><summary><h3>Does it matter if the developer is in another country?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Less than how clearly they write. Agree a few shared hours, one place for feedback and a regular update. I work from India with clients worldwide, and written notes matter more than the clock.</p></details>
+  <details><summary><h3>Should I hire someone full time?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Only if you have steady work for them every week. Many stores do better with a build project, followed by a few hours a month.</p></details>
+</div>
+
+<div class="article-end"><h2>Want me on your shortlist?</h2><p>Send the project and ask me the same questions. If I am the wrong person for it, I will say so.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+</div>
+</div>
+<!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/figma-to-shopify-cost"><span><strong>Figma to Shopify cost: real prices and what drives them</strong><span>Hiring and costs, 4 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-theme-vs-custom-development"><span><strong>Shopify theme vs custom theme: which should you pay for?</strong><span>Hiring and costs, 8 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-combined-listings-guide-2026"><span><strong>Shopify Combined Listings: setup, limits and SEO</strong><span>Figma and themes, 7 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/eating-for-life-figma-to-shopify"><span class="frame"><img class="shot" src="/work/eatingforlife-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Eating for Life Cookbook: pages matched to Figma</strong><span>Custom pages built on the Savor theme from a finished design.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

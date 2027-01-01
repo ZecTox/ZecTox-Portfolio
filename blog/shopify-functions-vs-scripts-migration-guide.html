@@ -1,351 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify Scripts Stopped Working? Move to Functions</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
-    <meta name="keywords"
-        content="shopify functions vs scripts, shopify scripts deprecation, migrate shopify scripts to functions, shopify functions rust vs javascript, shopify plus scripting 2026, shopify discount functions, shopify delivery customization, shopify payment customization, wasm shopify, shopify functions tutorial, shopify scripts editor replacement">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify Scripts Stopped Working? Move to Functions">
-                                    <meta property="og:description" content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:url" content="https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide">
-
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify Scripts Stopped Working? Move to Functions",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp",
-      "datePublished": "2026-01-01",
-      "dateModified": "2027-01-01",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1944,
-      "description": "Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify Scripts stopped working? Move to Functions</title>
+<meta name="description" content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Scripts stopped working? Move to Functions">
+<meta property="og:description" content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Scripts stopped working? Move to Functions">
+<meta name="twitter:description" content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp">
+<meta property="article:published_time" content="2026-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Scripts stopped working? Move to Functions",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp",
+  "datePublished": "2026-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-
-    <script type="application/ld+json">
+  },
+  "wordCount": 1787,
+  "description": "Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Functions vs Scripts Migration",
-        "item": "https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify Scripts stopped working? Move to Functions",
+      "item": "https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-functions-vs-scripts-migration-guide">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify Scripts Stopped Working? Move to Functions">
-                                <meta name="twitter:description" content="Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_functions_vs_scripts_banner.webp">
-                                <meta property="article:published_time" content="2026-01-01">
-                                <meta property="article:modified_time" content="2027-01-01">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=checkout">Checkout and apps</a></p>
+    <h1>Shopify Scripts stopped working? Move to Functions</h1>
+    <p class="lead">Shopify Scripts stopped running on every store on June 30, 2026, so any discount, shipping or payment rule that depended on one is no longer applied. The replacement is an app that contains Shopify Functions: either a ready-made app from the Shopify App Store, or a custom app if your store is on Shopify Plus.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 9 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side" aria-label="Contents and services">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+          <li><a href="#what-happened">What happened to Scripts</a></li>
+          <li><a href="#first-checks">What to check first</a></li>
+          <li><a href="#mapping">What replaces each type of Script</a></li>
+          <li><a href="#plans">Which plans can use Functions</a></li>
+          <li><a href="#app-or-custom">Existing app or custom Function</a></li>
+          <li><a href="#example">A small Function, start to finish</a></li>
+          <li><a href="#metaobjects">Letting staff change the numbers</a></li>
+          <li><a href="#limits">Limits to know before you build</a></li>
+          <li><a href="#launch">Testing and going live</a></li>
+          <li><a href="#faq">Common questions</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Need this built?</strong> I add sections, pages and features to the theme you already have.</p><a class="text-link" href="/shopify-theme-developer">Custom sections and pages <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+      <p>This guide helps you work out what you lost, what replaces it, and whether you need a developer at all.</p>
 
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
+      <h2 id="what-happened">What happened to Scripts</h2>
+      <p>Scripts were small pieces of Ruby code that changed discounts, shipping options and payment methods. They were written in an app called the Script Editor. Shopify switched them off in two steps, <a href="https://changelog.shopify.com/posts/shopify-scripts-can-no-longer-be-edited-or-published" target="_blank" rel="noopener noreferrer">announced in its changelog</a>:</p>
+      <ul>
+      <li><strong>April 15, 2026:</strong> Scripts could no longer be edited or published.</li>
+      <li><strong>June 30, 2026:</strong> all Scripts stopped running.</li>
+      </ul>
+      <p>Shopify's help centre now says that Scripts and the Script Editor <a href="https://help.shopify.com/en/manual/apps/extensions-and-functions" target="_blank" rel="noopener noreferrer">are retired and no longer run on any store</a>. There is nothing to switch back on.</p>
+      <p>A Function does a similar job in a different way. It is code inside an app. Shopify sends it the cart details it asked for, and it sends back instructions such as "take 10% off" or "hide this delivery option". Shopify then applies them.</p>
 
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
+      <h2 id="first-checks">What to check first</h2>
+      <p>A missing Script does not always announce itself. Customers may simply pay full price, or see a delivery option you meant to hide. Before you pay for anything, do this:</p>
+      <ol>
+      <li><strong>List the old rules in plain English.</strong> For example: "Trade customers get 15% off, except on sale items." Use saved copies of the code, old campaign notes and your support inbox.</li>
+      <li><strong>Place test orders.</strong> Try a small cart, a large cart, a tagged customer and each region you ship to. Note what is wrong.</li>
+      <li><strong>Cross out what you no longer need.</strong> Old promotions often stay in code long after they end.</li>
+      <li><strong>Check Shopify's own settings.</strong> A plain percentage or free shipping discount may not need an app.</li>
+      </ol>
+      <p>What is left is your real list. It is often easier to rebuild from these sentences than from the old Ruby code, which cannot be pasted into a Function.</p>
 
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
+      <h2 id="mapping">What replaces each type of Script</h2>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">What the Script did</th><th scope="col">What replaces it</th><th scope="col">Worth knowing</th></tr></thead>
+      <tbody>
+      <tr><td>Discounted products or the whole order</td><td data-label="What replaces it"><a href="https://shopify.dev/docs/api/functions/latest/discount" target="_blank" rel="noopener noreferrer">Discount Function</a></td><td data-label="Worth knowing">One Function can cover product, order and shipping discounts</td></tr>
+      <tr><td>Discounted shipping</td><td data-label="What replaces it">Discount Function, using its delivery target</td><td data-label="Worth knowing">This is a discount, so it is separate from hiding or renaming a rate</td></tr>
+      <tr><td>Hid, renamed or reordered shipping options</td><td data-label="What replaces it"><a href="https://shopify.dev/docs/api/functions/latest/delivery-customization" target="_blank" rel="noopener noreferrer">Delivery Customization Function</a></td><td data-label="Worth knowing">It works on options that already exist. It does not set prices</td></tr>
+      <tr><td>Hid, renamed or reordered payment methods</td><td data-label="What replaces it"><a href="https://shopify.dev/docs/api/functions/latest/payment-customization" target="_blank" rel="noopener noreferrer">Payment Customization Function</a></td><td data-label="Worth knowing">Methods shown as a logo, such as Shop Pay and Apple Pay, <a href="https://shopify.dev/docs/apps/build/checkout/payments#limitations" target="_blank" rel="noopener noreferrer">cannot be renamed</a></td></tr>
+      <tr><td>Changed the price or title of a cart line, or built a bundle</td><td data-label="What replaces it"><a href="https://shopify.dev/docs/api/functions/latest/cart-transform" target="_blank" rel="noopener noreferrer">Cart Transform Function</a></td><td data-label="Worth knowing">Changing a line's price, title or image needs Shopify Plus or a development store</td></tr>
+      <tr><td>Enforced a limit, such as a maximum quantity</td><td data-label="What replaces it"><a href="https://shopify.dev/docs/api/functions/latest/cart-and-checkout-validation" target="_blank" rel="noopener noreferrer">Cart and Checkout Validation Function</a></td><td data-label="Worth knowing">It stops the order and shows a message you choose</td></tr>
+      </tbody></table></div>
+      <p>Be careful with the shipping rows. When I moved <strong>SpiceZen</strong> from BigCommerce to Shopify, its shipping charges depended on the customer's postcode. That is a question about rates. A delivery Function can hide or rename a rate, but it cannot create one. If your problem is the price of delivery, start with my <a href="/blog/shopify-custom-shipping-rates-guide">guide to custom shipping rates</a>.</p>
 
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
+      <h2 id="plans">Which plans can use Functions</h2>
+      <p>The answer depends on where the app comes from. <a href="https://shopify.dev/docs/api/functions/latest#api-availability" target="_blank" rel="noopener noreferrer">Shopify's rule</a> is:</p>
+      <ul>
+      <li><strong>Public apps from the Shopify App Store:</strong> stores on any plan can use them, apart from a few features.</li>
+      <li><strong>Custom apps, built only for your store:</strong> you need Shopify Plus if the app contains a Function.</li>
+      </ul>
+      <p>So a developer cannot build a private Function for a store on a lower plan. If someone quotes you for that, ask how it will be installed.</p>
+      <p>Payment rules have an extra restriction. On plans below Plus in the US and Canada, <a href="https://help.shopify.com/en/manual/checkout-settings/checkout-customization/delivery-customizations" target="_blank" rel="noopener noreferrer">credit card fields cannot be customised</a>, only the alternative payment methods.</p>
 
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
+      <h2 id="app-or-custom">Existing app or custom Function</h2>
+      <p>I would look for an existing app first. Common rules have been built many times, and the app's developer takes care of Shopify's updates.</p>
+      <h3>Choose an existing app if</h3>
+      <ul>
+      <li>You are not on Shopify Plus.</li>
+      <li>The rule is common: quantity breaks, hiding cash on delivery, or renaming a shipping option.</li>
+      <li>Your team wants a settings screen and a support contact.</li>
+      </ul>
+      <h3>Choose a custom Function if</h3>
+      <ul>
+      <li>You are on Plus and no app handles your rule without workarounds.</li>
+      <li>You would need several paid apps to cover one set of rules.</li>
+      <li>The rule depends on data specific to your business, such as contract terms stored on the customer.</li>
+      <li>You have someone to look after the app once it is live.</li>
+      </ul>
+      <p>Before you install an app, test your most awkward rule on its trial, not your easiest one. Ask how its discounts combine with your other discounts too. Shopify runs all discount Functions at the same time and <a href="https://shopify.dev/docs/api/functions/latest/discount" target="_blank" rel="noopener noreferrer">none of them can see the others</a>. Whether they add up depends on each discount's combination settings.</p>
 
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_functions_vs_scripts_banner.webp" alt="Shopify Functions compared with the retired Shopify Scripts" width="1024" height="1024" decoding="async">
-                    </div>
-
-                    <div class="article-header">
-                        <span class="post-tag">Checkout</span>
-                        <h1>Shopify Scripts Stopped Working? Move to Functions</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: January 1, 2027</span> • <span>9 min read</span>
-                        </div>
-                    </div>
-
-                    <div class="post-prose">
-                        <p class="lead">Shopify Scripts stopped running on every store on June 30, 2026, so any discount, shipping or payment rule that depended on one is no longer applied. The replacement is an app that contains Shopify Functions: either a ready-made app from the Shopify App Store, or a custom app if your store is on Shopify Plus.</p>
-                        <p>This guide helps you work out what you lost, what replaces it, and whether you need a developer at all.</p>
-
-                        <nav class="post-toc" aria-label="Table of contents">
-                        <h2>In this article</h2>
-                        <ol>
-                        <li><a href="#what-happened">What happened to Scripts</a></li>
-                        <li><a href="#first-checks">What to check first</a></li>
-                        <li><a href="#mapping">What replaces each type of Script</a></li>
-                        <li><a href="#plans">Which plans can use Functions</a></li>
-                        <li><a href="#app-or-custom">Existing app or custom Function</a></li>
-                        <li><a href="#example">A small Function, start to finish</a></li>
-                        <li><a href="#metaobjects">Letting staff change the numbers</a></li>
-                        <li><a href="#limits">Limits to know before you build</a></li>
-                        <li><a href="#launch">Testing and going live</a></li>
-                        <li><a href="#faq">Common questions</a></li>
-                        </ol>
-                        </nav>
-
-                        <h2 id="what-happened">What happened to Scripts</h2>
-                        <p>Scripts were small pieces of Ruby code that changed discounts, shipping options and payment methods. They were written in an app called the Script Editor. Shopify switched them off in two steps, <a href="https://changelog.shopify.com/posts/shopify-scripts-can-no-longer-be-edited-or-published" target="_blank" rel="noopener noreferrer">announced in its changelog</a>:</p>
-                        <ul>
-                        <li><strong>April 15, 2026:</strong> Scripts could no longer be edited or published.</li>
-                        <li><strong>June 30, 2026:</strong> all Scripts stopped running.</li>
-                        </ul>
-                        <p>Shopify's help centre now says that Scripts and the Script Editor <a href="https://help.shopify.com/en/manual/apps/extensions-and-functions" target="_blank" rel="noopener noreferrer">are retired and no longer run on any store</a>. There is nothing to switch back on.</p>
-                        <p>A Function does a similar job in a different way. It is code inside an app. Shopify sends it the cart details it asked for, and it sends back instructions such as "take 10% off" or "hide this delivery option". Shopify then applies them.</p>
-
-                        <h2 id="first-checks">What to check first</h2>
-                        <p>A missing Script does not always announce itself. Customers may simply pay full price, or see a delivery option you meant to hide. Before you pay for anything, do this:</p>
-                        <ol>
-                        <li><strong>List the old rules in plain English.</strong> For example: "Trade customers get 15% off, except on sale items." Use saved copies of the code, old campaign notes and your support inbox.</li>
-                        <li><strong>Place test orders.</strong> Try a small cart, a large cart, a tagged customer and each region you ship to. Note what is wrong.</li>
-                        <li><strong>Cross out what you no longer need.</strong> Old promotions often stay in code long after they end.</li>
-                        <li><strong>Check Shopify's own settings.</strong> A plain percentage or free shipping discount may not need an app.</li>
-                        </ol>
-                        <p>What is left is your real list. It is often easier to rebuild from these sentences than from the old Ruby code, which cannot be pasted into a Function.</p>
-
-                        <h2 id="mapping">What replaces each type of Script</h2>
-                        <div class="post-table"><table>
-                        <thead><tr><th>What the Script did</th><th>What replaces it</th><th>Worth knowing</th></tr></thead>
-                        <tbody>
-                        <tr><td>Discounted products or the whole order</td><td><a href="https://shopify.dev/docs/api/functions/latest/discount" target="_blank" rel="noopener noreferrer">Discount Function</a></td><td>One Function can cover product, order and shipping discounts</td></tr>
-                        <tr><td>Discounted shipping</td><td>Discount Function, using its delivery target</td><td>This is a discount, so it is separate from hiding or renaming a rate</td></tr>
-                        <tr><td>Hid, renamed or reordered shipping options</td><td><a href="https://shopify.dev/docs/api/functions/latest/delivery-customization" target="_blank" rel="noopener noreferrer">Delivery Customization Function</a></td><td>It works on options that already exist. It does not set prices</td></tr>
-                        <tr><td>Hid, renamed or reordered payment methods</td><td><a href="https://shopify.dev/docs/api/functions/latest/payment-customization" target="_blank" rel="noopener noreferrer">Payment Customization Function</a></td><td>Methods shown as a logo, such as Shop Pay and Apple Pay, <a href="https://shopify.dev/docs/apps/build/checkout/payments#limitations" target="_blank" rel="noopener noreferrer">cannot be renamed</a></td></tr>
-                        <tr><td>Changed the price or title of a cart line, or built a bundle</td><td><a href="https://shopify.dev/docs/api/functions/latest/cart-transform" target="_blank" rel="noopener noreferrer">Cart Transform Function</a></td><td>Changing a line's price, title or image needs Shopify Plus or a development store</td></tr>
-                        <tr><td>Enforced a limit, such as a maximum quantity</td><td><a href="https://shopify.dev/docs/api/functions/latest/cart-and-checkout-validation" target="_blank" rel="noopener noreferrer">Cart and Checkout Validation Function</a></td><td>It stops the order and shows a message you choose</td></tr>
-                        </tbody></table></div>
-                        <p>Be careful with the shipping rows. When I moved <strong>SpiceZen</strong> from BigCommerce to Shopify, its shipping charges depended on the customer's postcode. That is a question about rates. A delivery Function can hide or rename a rate, but it cannot create one. If your problem is the price of delivery, start with my <a href="/blog/shopify-custom-shipping-rates-guide">guide to custom shipping rates</a>.</p>
-
-                        <h2 id="plans">Which plans can use Functions</h2>
-                        <p>The answer depends on where the app comes from. <a href="https://shopify.dev/docs/api/functions/latest#api-availability" target="_blank" rel="noopener noreferrer">Shopify's rule</a> is:</p>
-                        <ul>
-                        <li><strong>Public apps from the Shopify App Store:</strong> stores on any plan can use them, apart from a few features.</li>
-                        <li><strong>Custom apps, built only for your store:</strong> you need Shopify Plus if the app contains a Function.</li>
-                        </ul>
-                        <p>So a developer cannot build a private Function for a store on a lower plan. If someone quotes you for that, ask how it will be installed.</p>
-                        <p>Payment rules have an extra restriction. On plans below Plus in the US and Canada, <a href="https://help.shopify.com/en/manual/checkout-settings/checkout-customization/delivery-customizations" target="_blank" rel="noopener noreferrer">credit card fields cannot be customised</a>, only the alternative payment methods.</p>
-
-                        <h2 id="app-or-custom">Existing app or custom Function</h2>
-                        <p>I would look for an existing app first. Common rules have been built many times, and the app's developer takes care of Shopify's updates.</p>
-                        <div class="post-card"><h3>Choose an existing app if</h3>
-                        <ul>
-                        <li>You are not on Shopify Plus.</li>
-                        <li>The rule is common: quantity breaks, hiding cash on delivery, or renaming a shipping option.</li>
-                        <li>Your team wants a settings screen and a support contact.</li>
-                        </ul></div>
-                        <div class="post-card"><h3>Choose a custom Function if</h3>
-                        <ul>
-                        <li>You are on Plus and no app handles your rule without workarounds.</li>
-                        <li>You would need several paid apps to cover one set of rules.</li>
-                        <li>The rule depends on data specific to your business, such as contract terms stored on the customer.</li>
-                        <li>You have someone to look after the app once it is live.</li>
-                        </ul></div>
-                        <p>Before you install an app, test your most awkward rule on its trial, not your easiest one. Ask how its discounts combine with your other discounts too. Shopify runs all discount Functions at the same time and <a href="https://shopify.dev/docs/api/functions/latest/discount" target="_blank" rel="noopener noreferrer">none of them can see the others</a>. Whether they add up depends on each discount's combination settings.</p>
-
-                        <h2 id="example">A small Function, start to finish</h2>
-                        <p>This section is for whoever will build it. The rule is "10% off orders of 100 or more". Inside an app project, this command creates the files:</p>
-                        <div class="post-code" role="region" aria-label="Terminal command to create a discount Function"><pre><code>shopify app generate extension --template discount</code></pre></div>
-                        <p>Choose JavaScript when asked. First comes the input query, which lists the only data the Function will receive. It goes in <code>src/cart_lines_discounts_generate_run.graphql</code>:</p>
-                        <div class="post-code" role="region" aria-label="Input query for the discount Function"><pre><code>query CartInput {
+      <h2 id="example">A small Function, start to finish</h2>
+      <p>This section is for whoever will build it. The rule is "10% off orders of 100 or more". Inside an app project, this command creates the files:</p>
+      <div class="code" data-lang="Terminal"><pre><code>shopify app generate extension --template discount</code></pre></div>
+      <p>Choose JavaScript when asked. First comes the input query, which lists the only data the Function will receive. It goes in <code>src/cart_lines_discounts_generate_run.graphql</code>:</p>
+      <div class="code" data-lang="GraphQL"><pre><code>query CartInput {
   cart {
     cost {
       subtotalAmount {
@@ -357,8 +253,8 @@
     discountClasses
   }
 }</code></pre></div>
-                        <p>Then the logic, in <code>src/cart_lines_discounts_generate_run.js</code>:</p>
-                        <div class="post-code" role="region" aria-label="JavaScript code for the discount Function"><pre><code>import {
+      <p>Then the logic, in <code>src/cart_lines_discounts_generate_run.js</code>:</p>
+      <div class="code" data-lang="JavaScript"><pre><code>import {
   DiscountClass,
   OrderDiscountSelectionStrategy,
 } from "../generated/api";
@@ -393,20 +289,20 @@ export function cartLinesDiscountsGenerateRun(input) {
     ],
   };
 }</code></pre></div>
-                        <p>The template also creates a second target for shipping discounts. Remove it from <code>shopify.extension.toml</code>, along with its files and its export in <code>src/index.js</code>, if you do not need it.</p>
-                        <p>Three things catch people out:</p>
-                        <ul>
-                        <li><strong>Deploying is not enough.</strong> You also have to <a href="https://shopify.dev/docs/apps/build/discounts/build-discount-function" target="_blank" rel="noopener noreferrer">create a discount that uses the Function</a>, with the order class turned on.</li>
-                        <li><strong>Old samples use old APIs.</strong> The separate product, order and shipping discount APIs are deprecated and have been <a href="https://shopify.dev/docs/api/functions/latest/discount#migrate-from-deprecated-discount-function-apis" target="_blank" rel="noopener noreferrer">merged into one Discount API</a>. Code that returns <code>FunctionRunResult</code> for a discount is the old style.</li>
-                        <li><strong>100 of what?</strong> If you sell in several currencies, convert the minimum. The input offers <code>presentmentCurrencyRate</code> for this.</li>
-                        </ul>
+      <p>The template also creates a second target for shipping discounts. Remove it from <code>shopify.extension.toml</code>, along with its files and its export in <code>src/index.js</code>, if you do not need it.</p>
+      <p>Three things catch people out:</p>
+      <ul>
+      <li><strong>Deploying is not enough.</strong> You also have to <a href="https://shopify.dev/docs/apps/build/discounts/build-discount-function" target="_blank" rel="noopener noreferrer">create a discount that uses the Function</a>, with the order class turned on.</li>
+      <li><strong>Old samples use old APIs.</strong> The separate product, order and shipping discount APIs are deprecated and have been <a href="https://shopify.dev/docs/api/functions/latest/discount#migrate-from-deprecated-discount-function-apis" target="_blank" rel="noopener noreferrer">merged into one Discount API</a>. Code that returns <code>FunctionRunResult</code> for a discount is the old style.</li>
+      <li><strong>100 of what?</strong> If you sell in several currencies, convert the minimum. The input offers <code>presentmentCurrencyRate</code> for this.</li>
+      </ul>
 
-                        <h2 id="metaobjects">Letting staff change the numbers</h2>
-                        <p>In the example, 100 and 10 are fixed in the code, so changing the offer means a developer and a new release. It is better to keep those numbers in Shopify, where staff can edit them.</p>
-                        <p>For one or two values, a metafield is enough. That is an extra field attached to something like a product or a discount. For a group of related values, such as a table of discount tiers, a metaobject is tidier. That is a small record with its own named fields.</p>
-                        <p>Since API version 2026-04, <a href="https://shopify.dev/changelog/posts/metaobject-access-in-functions" target="_blank" rel="noopener noreferrer">every type of Function can read metaobjects</a>, with one condition: they must belong to the same app. Their type starts with <code>$app</code>. Metaobjects that you created yourself in the Shopify admin <a href="https://shopify.dev/docs/apps/build/metaobjects#use-in-shopify-functions" target="_blank" rel="noopener noreferrer">do not work here</a>.</p>
-                        <p>First define the record in the app's <code>shopify.app.toml</code>. The <code>access.admin</code> line lets staff edit it in the admin:</p>
-                        <div class="post-code" role="region" aria-label="Metaobject definition in the app configuration file"><pre><code>[metaobjects.app.order_offer]
+      <h2 id="metaobjects">Letting staff change the numbers</h2>
+      <p>In the example, 100 and 10 are fixed in the code, so changing the offer means a developer and a new release. It is better to keep those numbers in Shopify, where staff can edit them.</p>
+      <p>For one or two values, a metafield is enough. That is an extra field attached to something like a product or a discount. For a group of related values, such as a table of discount tiers, a metaobject is tidier. That is a small record with its own named fields.</p>
+      <p>Since API version 2026-04, <a href="https://shopify.dev/changelog/posts/metaobject-access-in-functions" target="_blank" rel="noopener noreferrer">every type of Function can read metaobjects</a>, with one condition: they must belong to the same app. Their type starts with <code>$app</code>. Metaobjects that you created yourself in the Shopify admin <a href="https://shopify.dev/docs/apps/build/metaobjects#use-in-shopify-functions" target="_blank" rel="noopener noreferrer">do not work here</a>.</p>
+      <p>First define the record in the app's <code>shopify.app.toml</code>. The <code>access.admin</code> line lets staff edit it in the admin:</p>
+      <div class="code" data-lang="TOML"><pre><code>[metaobjects.app.order_offer]
 name = "Order offer"
 access.admin = "merchant_read_write"
 
@@ -417,138 +313,103 @@ type = "number_decimal"
 [metaobjects.app.order_offer.fields.percent]
 name = "Percent off"
 type = "number_decimal"</code></pre></div>
-                        <p>Then add this block to the input query above, next to <code>cart</code>:</p>
-                        <div class="post-code" role="region" aria-label="Metaobject fields added to the input query"><pre><code>shop {
+      <p>Then add this block to the input query above, next to <code>cart</code>:</p>
+      <div class="code" data-lang="GraphQL"><pre><code>shop {
   offer: metaobject(handle: { type: "$app:order_offer", handle: "default" }) {
     minimum: field(key: "minimum") { value }
     percent: field(key: "percent") { value }
   }
 }</code></pre></div>
-                        <p>Create one entry with the handle <code>default</code>. In the code, read <code>input.shop.offer?.minimum?.value</code> and <code>input.shop.offer?.percent?.value</code> in place of the fixed numbers. Convert both with <code>Number()</code>, and return no discount if either is missing.</p>
-                        <p>From version 2026-04 of the Admin API, an app <a href="https://shopify.dev/changelog/posts/metaobject-scopes-not-required-for-app-metaobjects" target="_blank" rel="noopener noreferrer">needs no extra permissions</a> to manage its own metaobjects. Version 2027-01 adds a <code>metaobjects</code> field that <a href="https://shopify.dev/docs/apps/build/functions/input-queries/search-metaobjects-input-queries" target="_blank" rel="noopener noreferrer">reads up to 20 entries at once</a>. My <a href="/blog/shopify-metaobjects-complete-guide-2026">metaobjects guide</a> covers their other uses.</p>
+      <p>Create one entry with the handle <code>default</code>. In the code, read <code>input.shop.offer?.minimum?.value</code> and <code>input.shop.offer?.percent?.value</code> in place of the fixed numbers. Convert both with <code>Number()</code>, and return no discount if either is missing.</p>
+      <p>From version 2026-04 of the Admin API, an app <a href="https://shopify.dev/changelog/posts/metaobject-scopes-not-required-for-app-metaobjects" target="_blank" rel="noopener noreferrer">needs no extra permissions</a> to manage its own metaobjects. Version 2027-01 adds a <code>metaobjects</code> field that <a href="https://shopify.dev/docs/apps/build/functions/input-queries/search-metaobjects-input-queries" target="_blank" rel="noopener noreferrer">reads up to 20 entries at once</a>. My <a href="/blog/shopify-metaobjects-complete-guide-2026">metaobjects guide</a> covers their other uses.</p>
 
-                        <h2 id="limits">Limits to know before you build</h2>
-                        <p>These come from <a href="https://shopify.dev/docs/api/functions/latest#limitations" target="_blank" rel="noopener noreferrer">Shopify's Functions reference</a>:</p>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Limit</th><th>What it means for you</th></tr></thead>
-                        <tbody>
-                        <tr><td>25 active discount Functions per store</td><td>Delivery, payment and validation Functions each have their own limit of 25</td></tr>
-                        <tr><td>Query cost of 30</td><td>Each metaobject costs 1 and each of its fields costs 3. The example above costs 9 in total</td></tr>
-                        <tr><td>11 million instructions per run, for carts of up to 200 lines</td><td>Simple rules fit easily. Shopify strongly recommends the Rust language over JavaScript so that large carts do not fail</td></tr>
-                        <tr><td>No clock and no random numbers</td><td>The code cannot check the time for itself. Use the discount's start and end dates, or ask for the store's local time in the input query</td></tr>
-                        <tr><td>Calls to outside systems are restricted</td><td>They are limited to custom apps on enterprise stores, with Shopify's approval. Otherwise, save the data in Shopify first</td></tr>
-                        </tbody></table></div>
+      <h2 id="limits">Limits to know before you build</h2>
+      <p>These come from <a href="https://shopify.dev/docs/api/functions/latest#limitations" target="_blank" rel="noopener noreferrer">Shopify's Functions reference</a>:</p>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Limit</th><th scope="col">What it means for you</th></tr></thead>
+      <tbody>
+      <tr><td>25 active discount Functions per store</td><td data-label="What it means for you">Delivery, payment and validation Functions each have their own limit of 25</td></tr>
+      <tr><td>Query cost of 30</td><td data-label="What it means for you">Each metaobject costs 1 and each of its fields costs 3. The example above costs 9 in total</td></tr>
+      <tr><td>11 million instructions per run, for carts of up to 200 lines</td><td data-label="What it means for you">Simple rules fit easily. Shopify strongly recommends the Rust language over JavaScript so that large carts do not fail</td></tr>
+      <tr><td>No clock and no random numbers</td><td data-label="What it means for you">The code cannot check the time for itself. Use the discount's start and end dates, or ask for the store's local time in the input query</td></tr>
+      <tr><td>Calls to outside systems are restricted</td><td data-label="What it means for you">They are limited to custom apps on enterprise stores, with Shopify's approval. Otherwise, save the data in Shopify first</td></tr>
+      </tbody></table></div>
 
-                        <h2 id="launch">Testing and going live</h2>
-                        <ol>
-                        <li><strong>Build on a development store.</strong> Run <code>shopify app dev</code> and place test orders. <code>shopify app function replay</code> repeats an earlier run while you fix the code.</li>
-                        <li><strong>Test the edges.</strong> Try just under and just over the minimum, an excluded product, a guest customer, a second discount code and a very large cart.</li>
-                        <li><strong>Test every way to pay.</strong> In Shop Pay, payment rules <a href="https://shopify.dev/docs/apps/build/checkout/payments#limitations" target="_blank" rel="noopener noreferrer">only affect the gift card field</a>. They do not run in Point of Sale.</li>
-                        <li><strong>Deploy and switch on.</strong> Discounts are created under Discounts. Delivery rules are under Settings, Shipping and delivery. Payment rules are under Settings, Payments.</li>
-                        <li><strong>Watch the logs.</strong> Production runs appear in the <a href="https://shopify.dev/docs/apps/build/functions/monitoring-and-errors" target="_blank" rel="noopener noreferrer">Dev Dashboard</a> and are kept for 30 days.</li>
-                        </ol>
-                        <div class="post-note is-warning"><h3>A failed Function can be silent</h3><p>If a discount Function fails, Shopify ignores it and checkout carries on without the discount. The customer sees no error, so check the logs after launch and after every change.</p></div>
+      <h2 id="launch">Testing and going live</h2>
+      <ol>
+      <li><strong>Build on a development store.</strong> Run <code>shopify app dev</code> and place test orders. <code>shopify app function replay</code> repeats an earlier run while you fix the code.</li>
+      <li><strong>Test the edges.</strong> Try just under and just over the minimum, an excluded product, a guest customer, a second discount code and a very large cart.</li>
+      <li><strong>Test every way to pay.</strong> In Shop Pay, payment rules <a href="https://shopify.dev/docs/apps/build/checkout/payments#limitations" target="_blank" rel="noopener noreferrer">only affect the gift card field</a>. They do not run in Point of Sale.</li>
+      <li><strong>Deploy and switch on.</strong> Discounts are created under Discounts. Delivery rules are under Settings, Shipping and delivery. Payment rules are under Settings, Payments.</li>
+      <li><strong>Watch the logs.</strong> Production runs appear in the <a href="https://shopify.dev/docs/apps/build/functions/monitoring-and-errors" target="_blank" rel="noopener noreferrer">Dev Dashboard</a> and are kept for 30 days.</li>
+      </ol>
+      <aside class="note"><p><strong>A failed Function can be silent.</strong> If a discount Function fails, Shopify ignores it and checkout carries on without the discount. The customer sees no error, so check the logs after launch and after every change.</p></aside>
 
-                        <h2 id="faq">Common questions</h2>
-                        <h3>Can my old Ruby Script be converted automatically?</h3>
-                        <p>Not by copying it across. Scripts and Functions receive and return data differently, so the rule has to be rewritten. The old code is still useful as a record of what the rule was.</p>
-                        <h3>Do Functions work in Point of Sale?</h3>
-                        <p>It depends on the type. Shopify lists discount Functions as supported in Point of Sale, payment Functions as not supported, and delivery Functions as supported only when shipping to a store.</p>
-                        <h3>Is this the same as the checkout.liquid change?</h3>
-                        <p>No. Functions handle rules such as discounts and delivery options. Changes to what the checkout looks like or shows are a separate job, covered in my <a href="/blog/shopify-checkout-extensibility-guide">checkout extensibility guide</a>.</p>
-                    </div>
+      <h2 id="faq">Common questions</h2>
+      <div class="faq">
+      <details><summary><h3>Can my old Ruby Script be converted automatically?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>Not by copying it across. Scripts and Functions receive and return data differently, so the rule has to be rewritten. The old code is still useful as a record of what the rule was.</p></details>
+      <details><summary><h3>Do Functions work in Point of Sale?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>It depends on the type. Shopify lists discount Functions as supported in Point of Sale, payment Functions as not supported, and delivery Functions as supported only when shipping to a store.</p></details>
+      <details><summary><h3>Is this the same as the checkout.liquid change?</h3><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary><p>No. Functions handle rules such as discounts and delivery options. Changes to what the checkout looks like or shows are a separate job, covered in my <a href="/blog/shopify-checkout-extensibility-guide">checkout extensibility guide</a>.</p></details>
+      </div>
 
-                    <div class="post-cta">
-                        <h2>Not sure what your old Scripts did?</h2>
-                        <p>Book a free 30-minute call. Bring your list of rules, or the old code if you have it, and we will work out which ones need an app, which need custom work and which you can drop.</p>
-                        <a href="/#schedule" class="btn-primary">Book a Call</a>
-                    </div>
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/shopify-immersive-commerce-3d-ar-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>The Future is Immersive: Boosting Conversions with 3D, AR, and Video in 2026</strong>
-                            </a>
-                            <a href="/blog/shopify-metaobjects-complete-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Metaobjects: The Complete 2026 Developer's Guide to Custom Content Architecture</strong>
-                            </a>
-                            <a href="/blog/shopify-checkout-extensibility-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Checkout Customisation: What Each Plan Allows</strong>
-                            </a>
-                            <a href="/blog/shopify-combined-listings-guide-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Combined Listings: The Complete 2026 Guide to Multi-Variant Product Architecture</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+      <div class="article-end"><h2>Work out what your old Scripts did</h2><p>Book a free 30-minute call. Bring your list of rules, or the old code if you have it, and we will work out which ones need an app, which need custom work and which you can drop.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
     </div>
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-app-conflicts-guide"><span><strong>Shopify app audit: find conflicts, cut costs, remove safely</strong><span>Checkout and apps, 10 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-checkout-extensibility-guide"><span><strong>Shopify checkout customisation: what each plan allows</strong><span>Checkout and apps, 8 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-enquiry-pages-group-orders-gifting"><span><strong>Shopify enquiry pages for group orders and gifting</strong><span>Running a store, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/nourya-shopify-storefront"><span class="frame"><img class="shot" src="/work/nourya-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Nourya: a homepage built for a small range</strong><span>Tabbed products, quick add and gift hampers ordered over WhatsApp.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

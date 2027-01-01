@@ -1,0 +1,167 @@
+/* Service pages. Shared parts first, then the pieces only one page uses. */
+.sv-crumbs { display: flex; flex-wrap: wrap; gap: 0 0.5rem; padding-top: 1.1rem; font-size: 0.95rem; line-height: 44px; color: var(--soft); }
+.sv-crumbs a { display: inline-block; min-width: 44px; color: inherit; }
+
+.sv-hero { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.sv-hero-text { display: grid; gap: 1.4rem; justify-items: start; max-width: 50rem; }
+.sv-hero-text .lead { max-width: 38rem; }
+.sv-hero-text .button-row { margin-top: 0.4rem; }
+.sv-hero .sv-figure, .sv-hero .sv-mosaic { margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+
+.sv-list { display: grid; gap: 0.7rem; list-style: none; }
+.sv-list li { display: flex; gap: 0.7rem; line-height: 1.5; }
+.sv-list .icon { margin-top: 0.15em; color: var(--accent); }
+.sv-brief { padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+.sv-brief h2 { margin-bottom: 1rem; font-size: 1.45rem; }
+.sv-brief p { margin-top: 1rem; font-size: 1rem; color: var(--soft); }
+
+/* Screenshots */
+.sv-figure { margin: 0; }
+.sv-figure .shot { object-fit: cover; object-position: top; }
+.sv-figure figcaption { margin-top: 0.8rem; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.sv-project { display: block; color: var(--ink); text-decoration: none; }
+.sv-project:hover { color: var(--ink); }
+.sv-project .frame { display: block; }
+.sv-project .shot { aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+.sv-project h3 { margin-top: 1.3rem; }
+.sv-project p { margin-top: 0.45rem; color: var(--soft); }
+.sv-project .text-link { margin-top: 0.3rem; color: var(--accent); text-decoration: underline; }
+.sv-work { display: grid; gap: 3rem; }
+
+/* What you get */
+.sv-get { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.sv-get > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.sv-get dt { font: 700 1.2rem/1.3 var(--display); }
+.sv-get dd { margin: 0.35rem 0 0; color: var(--soft); }
+
+/* How it runs */
+.sv-steps { list-style: none; counter-reset: step; }
+.sv-steps li { display: grid; gap: 0.6rem; padding: 1.6rem 0; border-top: 1px solid var(--line); counter-increment: step; }
+.sv-steps li:last-child { border-bottom: 1px solid var(--line); }
+.sv-steps h3::before { content: counter(step) '. '; color: var(--accent); }
+.sv-steps p { color: var(--soft); }
+.sv-steps .sv-receive { color: var(--ink); }
+.sv-receive strong { display: block; }
+
+/* Price */
+.sv-price { display: grid; gap: 2rem; }
+.sv-price .section-head { margin: 0; align-content: start; }
+.sv-price-text { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+.sv-factors { display: grid; gap: 1.75rem; }
+.sv-factors h3 { padding-bottom: 0.8rem; border-bottom: 2px solid var(--ink); }
+.sv-factors ul { list-style: none; }
+.sv-factors li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+
+/* Who you will work with */
+.sv-who { display: grid; gap: 1.5rem; align-items: center; }
+.sv-face { width: 148px; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--wash); }
+.sv-face img { display: block; width: 200%; max-width: none; margin: -52% 0 0 -46%; }
+.sv-who h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.sv-who p { max-width: 42rem; margin-top: 0.7rem; }
+
+.sv-quote { display: grid; gap: 1.2rem; max-width: 56rem; margin: 0; }
+.sv-quote blockquote { margin: 0; font: 500 clamp(1.3rem, 2.3vw, 1.85rem)/1.35 var(--display); letter-spacing: -0.012em; text-wrap: pretty; }
+.sv-quote figcaption { color: var(--soft); }
+.sv-quote figcaption strong { color: var(--ink); }
+
+/* Questions beside their heading */
+.sv-ask { display: grid; gap: 1.75rem; }
+.sv-ask .section-head { margin: 0; align-content: start; }
+
+.sv-next { list-style: none; border-top: 1px solid var(--line); }
+.sv-next a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0.8rem 0; border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.4; }
+
+.sv-end { display: grid; gap: 1.2rem; justify-items: start; padding-top: clamp(2rem, 4vw, 3.25rem); border-top: 2px solid var(--ink); }
+.sv-end .lead { max-width: 42rem; }
+
+/* Figma page: a design part, and what it becomes */
+.sv-turn { display: grid; gap: 1.5rem; padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 1px solid var(--line); }
+.sv-turn:first-of-type { padding-top: 0; border-top: 0; }
+.sv-turn-text { display: grid; gap: 0.6rem; }
+.sv-turn-text p { color: var(--soft); }
+.sv-side { margin: 0; min-width: 0; }
+.sv-side figcaption { margin-bottom: 0.9rem; font-weight: 600; }
+.sv-design { position: relative; padding: 5px; }
+.sv-design .shot { object-fit: cover; object-position: top; }
+.sv-mark { position: absolute; }
+.sv-mark-all { inset: 5px; }
+.sv-crop { display: block; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; }
+.sv-crop img { display: block; width: 200%; max-width: none; margin: -26% 0 0 -70%; }
+.sv-mark-person { inset: 2.5% 30.5%; }
+.sv-design-product .shot { aspect-ratio: 1400 / 590; }
+.sv-mark-product { left: 48.5%; top: 37%; width: 42.5%; height: 31.5%; }
+.sv-editor { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 1rem; line-height: 1.4; }
+.sv-editor > p { padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); background: var(--wash); font-weight: 600; }
+.sv-editor ul { padding: 0.5rem; list-style: none; }
+.sv-editor li { padding: 0.55rem 0.7rem; border-radius: 4px; }
+.sv-editor li.is-picked { background: var(--accent-wash); box-shadow: inset 0 0 0 2px var(--accent); font-weight: 600; }
+.sv-editor dl { display: grid; gap: 0.8rem; margin: 0; padding: 1rem; }
+.sv-editor dt { margin-bottom: 0.25rem; color: var(--soft); }
+.sv-editor dd { margin: 0; padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-radius: 4px; }
+.sv-note { margin-top: 1.5rem; max-width: 46rem; color: var(--soft); }
+
+/* Sections page: the two projects, told differently */
+.sv-story { display: grid; gap: 1.75rem; }
+.sv-story + .sv-story { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.sv-story-text { display: grid; gap: 0.9rem; align-content: start; justify-items: start; }
+.sv-story-text p { color: var(--soft); }
+.sv-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.sv-pair { display: grid; gap: 1.5rem; }
+
+
+/* Migration page */
+.sv-shop { display: grid; gap: 1.75rem; margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+.sv-shop .sv-figure { margin: 0; }
+.sv-shop-text { display: grid; gap: 1rem; align-content: end; }
+.sv-shop-text h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.sv-answer { display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--wash); }
+.sv-answer-grid { display: grid; gap: 1.5rem; }
+.sv-answer-text { display: grid; gap: 1rem; }
+.sv-move { white-space: nowrap; }
+.sv-move .icon { vertical-align: -0.25em; margin-right: 0.35rem; color: var(--good); }
+.sv-move-no .icon { color: var(--warn); }
+
+/* Agency page */
+.sv-mosaic { display: grid; gap: 2.25rem; }
+.sv-duties { display: grid; gap: 2.25rem; }
+.sv-duties h3 { padding-bottom: 0.8rem; border-bottom: 2px solid var(--ink); }
+.sv-duties ul { list-style: none; }
+.sv-duties li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+
+@media (min-width: 640px) {
+  .sv-who { grid-template-columns: auto 1fr; gap: 2.25rem; }
+  .sv-face { width: 200px; }
+  .sv-get { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .sv-factors, .sv-pair, .sv-duties { grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+  .sv-pair { gap: 1.5rem; }
+  .sv-pair-level { grid-template-columns: 2.286fr 1.637fr; }
+  .sv-mosaic { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.75rem; }
+}
+@media (min-width: 820px) {
+  .sv-work { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .sv-turn { grid-template-columns: 1.2fr 1fr; gap: 1.75rem 3rem; }
+  .sv-turn-text { grid-column: 1 / -1; grid-template-columns: 1.2fr 1fr; gap: 0.6rem 3rem; align-items: baseline; }
+  .sv-steps li { grid-template-columns: 1fr 1.5fr 1fr; gap: 2.5rem; }
+}
+@media (min-width: 960px) {
+  .sv-hero-split { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4rem; align-items: end; }
+  .sv-hero-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  .sv-hero-wide .sv-figure { margin-top: 0; }
+  .sv-hero-wide h1 { font-size: clamp(2.9rem, 4.7vw, 4rem); }
+  .sv-shop { grid-template-columns: 2.1fr 1fr; gap: 3rem; }
+  .sv-price { grid-template-columns: 1fr 1.25fr; gap: 5rem; }
+  .sv-ask { grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .sv-answer-grid { grid-template-columns: 1fr 1.5fr; gap: 4rem; }
+  .sv-story { grid-template-columns: 1fr 1.9fr; gap: 3.5rem; }
+  .sv-story-stack { grid-template-columns: 1fr; gap: 2rem; }
+  .sv-story-stack .sv-story-text { grid-template-columns: 1fr 1.9fr; gap: 0.9rem 3.5rem; }
+  .sv-story-stack .sv-links { grid-column: 2; }
+  .sv-work-uneven { grid-template-columns: 1.45fr 1fr; align-items: start; }
+  .sv-get-three { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 959px) { .sv-hero-split .sv-brief { margin-top: 2.75rem; } }
+@media (max-width: 680px) {
+  .sv-moves.stack tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline; }
+  .sv-moves.stack td:last-child { grid-column: 1 / -1; color: var(--soft); }
+  .sv-moves.stack td[data-label]:not(:first-child)::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

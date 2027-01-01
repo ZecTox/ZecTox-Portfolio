@@ -1,643 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify CRO Playbook: Double Your Conversion Rate</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Stuck at a 1% conversion rate? The exact CRO process I use to double sales for Shopify brands: UX audits, speed work, trust signals and checkout fixes.">
-    <meta name="keywords"
-        content="shopify conversion rate optimization, shopify cro expert, increase shopify sales, shopify audit, improve conversion rate shopify, ecommerce optimization">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-cro-playbook">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify CRO Playbook: Double Your Conversion Rate">
-                                    <meta property="og:description" content="Stuck at a 1% conversion rate? The exact CRO process I use to double sales for Shopify brands: UX audits, speed work, trust signals and checkout fixes.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp">
-
-        <script type="application/ld+json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify CRO playbook: what to fix, in what order</title>
+<meta name="description" content="A practical order for improving your Shopify conversion rate: find where shoppers leave, fix faults, answer doubts, tidy the product page, then test.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-cro-playbook">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify CRO playbook: what to fix, in what order">
+<meta property="og:description" content="A practical order for improving your Shopify conversion rate: find where shoppers leave, fix faults, answer doubts, tidy the product page, then test.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-cro-playbook">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify CRO playbook: what to fix, in what order">
+<meta name="twitter:description" content="A practical order for improving your Shopify conversion rate: find where shoppers leave, fix faults, answer doubts, tidy the product page, then test.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp">
+<meta property="article:published_time" content="2026-01-02">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "CRO Playbook",
-        "item": "https://zectox.is-a.dev/blog/shopify-cro-playbook"
-      }]
-    }
-    </script>
-        <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp",
-      "datePublished": "2026-01-02",
-      "dateModified": "2026-01-02",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 1394,
-      "description": "Stuck at a 1% conversion rate? The exact CRO process I use to double sales for Shopify brands: UX audits, speed work, trust signals and checkout fixes.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-cro-playbook"
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify CRO playbook: what to fix, in what order",
+      "item": "https://zectox.is-a.dev/blog/shopify-cro-playbook"
     }
-    </script>
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-cro-playbook">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify CRO Playbook: Double Your Conversion Rate">
-                                <meta name="twitter:description" content="Stuck at a 1% conversion rate? The exact CRO process I use to double sales for Shopify brands: UX audits, speed work, trust signals and checkout fixes.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp">
-                                <meta property="article:published_time" content="2026-01-02">
-                                <meta property="article:modified_time" content="2026-01-02">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-
-    <style>
-        .audit-step {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding: 16px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            border-left: 4px solid #008060;
-        }
-
-        .audit-number {
-            background: #008060;
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-    </style>
-    <link rel="preload" as="image" href="/blog/images/shopify_cro_playbook_banner.webp" fetchpriority="high">
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify CRO playbook: what to fix, in what order",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_cro_playbook_banner.webp",
+  "datePublished": "2026-01-02",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
+    }
+  },
+  "wordCount": 1228,
+  "description": "A practical order for improving your Shopify conversion rate: find where shoppers leave, fix faults, answer doubts, tidy the product page, then test.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-cro-playbook"
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_cro_playbook_banner.webp" alt="Shopify CRO Playbook" width="1200" height="630" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <span class="tag" style="background: #008060; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; text-transform: uppercase; margin-bottom: 12px; display: inline-block;">Growth Strategy</span>
-                        <h1>Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: Jan 2, 2026</span> • <span>25 min read</span>
-                        </div>
-                    </div>
-
-                    <p class="lead">Most merchants spend more on ads when they want more sales. Smart merchants fix their bucket before pouring more water in.</p>
-
-                    <p>If you're doing $50k/month at a 1% conversion rate, getting to 2% means you just hit $100k/month without spending a penny more on Facebook ads. This is the highest ROI activity you can do.</p>
-
-                    <h2>The "Layered" CRO Audit</h2>
-
-                    <p>I audit stores looking for friction in three layers:</p>
-
-                    <div class="audit-step">
-                        <div class="audit-number">1</div>
-                        <div>
-                            <strong>Technical Friction:</strong> Is the site slow? Are buttons broken? Does it work on Samsung Internet browser? (Bugs kill conversion faster than bad copy).
-                        </div>
-                    </div>
-
-                    <div class="audit-step">
-                        <div class="audit-number">2</div>
-                        <div>
-                            <strong>Trust Friction:</strong> Does the user believe you are real? Do they trust their credit card data with you?
-                        </div>
-                    </div>
-
-                    <div class="audit-step">
-                        <div class="audit-number">3</div>
-                        <div>
-                            <strong>UX/UI Friction:</strong> Is it hard to find the size chart? Is the checkout button hidden? Is the navigation confusing?
-                        </div>
-                    </div>
-
-                    <h2>5 Quick Wins You Can Implement Today</h2>
-
-                    <h3>1. The "Sticky" Add to Cart (Mobile)</h3>
-                    <p>On mobile, your product page is long. Users scroll. If they want to buy, don't make them scroll back up. Add a sticky "Add to Cart" bar at the bottom of the screen.</p>
-                    <p><strong>Impact:</strong> +10-15% Add to Cart rate.</p>
-
-                    <h3>2. Clearer Shipping Policies</h3>
-                    <p>Hidden shipping costs are the #1 reason for cart abandonment. Put "Free Shipping over $50" right above the Add to Cart button or in the announcement bar.</p>
-                    <p><strong>Impact:</strong> Reducing cart abandonment by 15-25%.</p>
-
-                    <h3>3. Speed Optimization</h3>
-                    <p>As mentioned in my <a class="text-brand-strong" href="/blog/shopify-speed-optimization-guide">performance guide</a>, every second of delay drops conversion by 7%. A store loading in 2 seconds vs 5 seconds will convert 21% better—all other things being equal.</p>
-
-                    <h3>4. Social Proof Above the Fold</h3>
-                    <p>Don't hide reviews at the bottom. Put stars right under the product title. "4.9/5 stars based on 500 reviews". Baymard Institute research shows that 95% of shoppers read online reviews before making a purchase.</p>
-
-                    <h3>5. Simplified Checkout</h3>
-                    <p>If you have Shopify Plus, customize your checkout. Remove navigation links. Keep the user focused on paying. Every distraction in checkout is a leak in your funnel.</p>
-
-                    <h2>The Product Page Conversion Killers</h2>
-
-                    <p>These are common product page problems to look for first:</p>
-
-                    <h3>1. Poor Image Quality and Quantity</h3>
-                    <p>If your product images look like they were shot on a phone in dim lighting, you've lost the sale before the customer reads a single word. Top-converting stores have:</p>
-                    <ul>
-                        <li>8-12 high-resolution product photos (not 2-3)</li>
-                        <li>At least one lifestyle/in-context photo</li>
-                        <li>A zoom feature that works on mobile</li>
-                        <li>Video showing the product in use</li>
-                    </ul>
-
-                    <h3>2. Missing or Weak Product Descriptions</h3>
-                    <p>A one-line description like "Beautiful handmade candle" tells the customer nothing. High-converting product pages include:</p>
-                    <ul>
-                        <li><strong>Benefits first, features second:</strong> "Burn time of 60 hours" > "Made with soy wax"</li>
-                        <li><strong>Size/weight/material details</strong> in a scannable format</li>
-                        <li><strong>Ingredient/material sourcing</strong> story for premium brands</li>
-                        <li><strong>Comparison to competitors</strong> (subtle but effective)</li>
-                    </ul>
-
-                    <h3>3. Confusing Variant Selection</h3>
-                    <p>If your product has 8 sizes and 5 colors, and the variant selector is a tiny dropdown, mobile users will struggle. Use visual swatches for colors and clearly labeled size buttons. Mark unavailable combinations as "Sold Out" rather than hiding them.</p>
-
-                    <h2>The Trust Signal Checklist</h2>
-
-                    <p>If a first-time visitor doesn't trust your store, no amount of discounting will save the sale. Here's the complete trust architecture I implement:</p>
-
-                    <div class="scroll-x">
-                        <table class="data-table">
-                            <thead>
-                                <tr class="badge-brand">
-                                    <th class="cell cell-left">Trust Signal</th>
-                                    <th class="cell cell-left">Where to Place</th>
-                                    <th class="cell cell-left">Impact</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="cell">Star ratings under product title</td>
-                                    <td class="cell">Product page, above fold</td>
-                                    <td class="cell text-brand">+15-25% conversion</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Secure checkout badges</td>
-                                    <td class="cell">Below Add to Cart button</td>
-                                    <td class="cell text-brand">+5-10% checkout completion</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Money-back guarantee</td>
-                                    <td class="cell">Product page + footer</td>
-                                    <td class="cell text-brand">+8-12% first-time buyer rate</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Real customer photos in reviews</td>
-                                    <td class="cell">Review section</td>
-                                    <td class="cell text-brand">+20-30% review engagement</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">"As seen in" press logos</td>
-                                    <td class="cell">Homepage, below hero</td>
-                                    <td class="cell text-brand">+10-15% perceived legitimacy</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2>Mobile-Specific CRO (Where 70%+ of Your Traffic Is)</h2>
-
-                    <p>Most Shopify stores get 65-80% of their traffic from mobile. Yet most store owners design and test on desktop. Here are mobile-specific optimizations:</p>
-
-                    <ul>
-                        <li><strong>Thumb-friendly buttons:</strong> The "Add to Cart" button should be at least 48px tall and full-width on mobile. Many themes make it too small.</li>
-                        <li><strong>Sticky Add to Cart bar:</strong> As mentioned above, this single change can boost mobile ATC rates by 10-15%.</li>
-                        <li><strong>Collapsible product details:</strong> Use accordions for descriptions, shipping info, and size guides. Long scrolling pages lose mobile users.</li>
-                        <li><strong>Quick-add from collection pages:</strong> Don't force users to visit the product page for simple items. Let them add to cart directly from collection grids.</li>
-                        <li><strong>Eliminate pop-ups on mobile:</strong> That newsletter popup covering the entire screen on a phone? It's killing your bounce rate. Use a slide-in instead, and delay it by at least 30 seconds.</li>
-                    </ul>
-
-                    <aside class="post-service">
-                        <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
-                    </aside>
-
-                    <h2>Checkout Optimization Deep-Dive</h2>
-
-                    <p>The checkout is where money is made or lost. Here's what I focus on for Shopify Plus stores using <a class="text-brand-strong" href="/blog/shopify-checkout-extensibility-guide">Checkout Extensibility</a>:</p>
-
-                    <h3>Pre-Checkout (Cart Page)</h3>
-                    <ul>
-                        <li>Show order savings prominently ("You're saving $24!")</li>
-                        <li>Add cross-sell recommendations ("Customers also bought...")</li>
-                        <li>Display estimated delivery dates</li>
-                        <li>Show trust badges: Secure checkout, free returns, satisfaction guarantee</li>
-                    </ul>
-
-                    <h3>During Checkout</h3>
-                    <ul>
-                        <li>Remove all navigation links (keep users in the funnel)</li>
-                        <li>Auto-detect address with Google Places API</li>
-                        <li>Offer express payment options (Shop Pay, Apple Pay, Google Pay) prominently</li>
-                        <li>Show real-time shipping costs and delivery estimates</li>
-                    </ul>
-
-                    <h3>Post-Purchase</h3>
-                    <ul>
-                        <li>Add a post-purchase upsell offer (10-15% of customers accept)</li>
-                        <li>Include a thank-you page with referral program invitation</li>
-                        <li>Send order confirmation with cross-sell recommendations</li>
-                    </ul>
-
-                    <h2>Advanced CRO: A/B Testing</h2>
-
-                    <p>Once you fix the basics, start testing. I use tools like VWO or Intelligems to test:</p>
-
-                    <ul>
-                        <li><strong>Pricing:</strong> $49 vs $50 vs $49.99</li>
-                        <li><strong>Offer Structure:</strong> "Buy 2 Get 1 Free" vs "30% Off Bundle"</li>
-                        <li><strong>Hero Images:</strong> Lifestyle vs Product focus</li>
-                        <li><strong>CTA Button Color:</strong> Matching brand vs high-contrast</li>
-                        <li><strong>Product Page Layout:</strong> Gallery left vs full-width hero</li>
-                    </ul>
-
-                    <p><strong>Important:</strong> Only run one test at a time. You need statistically significant data (usually 1,000+ visitors per variant) before drawing conclusions. Most stores don't have enough traffic to test multiple things simultaneously.</p>
-
-                    <h2>Conversion Rate Benchmarks by Industry</h2>
-
-                    <p>Before panicking about your conversion rate, know what "good" looks like for your vertical:</p>
-
-                    <div class="scroll-x">
-                        <table class="data-table">
-                            <thead>
-                                <tr class="badge-brand">
-                                    <th class="cell cell-left">Industry</th>
-                                    <th class="cell cell-left">Average CR</th>
-                                    <th class="cell cell-left">Top 10%</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="cell">Fashion & Apparel</td>
-                                    <td class="cell">1.5-2.5%</td>
-                                    <td class="cell text-brand">4-5%</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Health & Beauty</td>
-                                    <td class="cell">2.0-3.0%</td>
-                                    <td class="cell text-brand">5-7%</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Home & Garden</td>
-                                    <td class="cell">1.0-2.0%</td>
-                                    <td class="cell text-brand">3-4%</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Food & Beverage</td>
-                                    <td class="cell">2.5-4.0%</td>
-                                    <td class="cell text-brand">6-8%</td>
-                                </tr>
-                                <tr>
-                                    <td class="cell">Electronics</td>
-                                    <td class="cell">0.8-1.5%</td>
-                                    <td class="cell text-brand">2-3%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div style="background: var(--card-bg); padding: 32px; border-radius: 12px; margin: 40px 0; border: 2px solid #008060;">
-                        <h3 class="mt-0 text-brand">Want a Free CRO Audit?</h3>
-                        <p class="text-lg">I will record a 5-minute video tearing down your product page and checkout flow, highlighting exactly where you're losing money.</p>
-                        <a href="/#contact" class="btn-primary mt-16">Get My Free Audit</a>
-                    </div>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <h3>How long does it take to see CRO results?</h3>
-                    <p>Quick wins (sticky ATC, trust badges, shipping messaging) show results within 1-2 weeks. Deeper changes like checkout optimization or A/B testing require 4-8 weeks to gather statistically significant data.</p>
-
-                    <h3>Do I need Shopify Plus for CRO?</h3>
-                    <p>No. 80% of CRO improvements can be done on any Shopify plan. Shopify Plus unlocks checkout customization and advanced scripting, but the fundamentals (speed, trust, UX) apply to everyone.</p>
-
-                    <h3>What tools do you recommend for CRO?</h3>
-                    <p>For heatmaps: Hotjar or Microsoft Clarity (free). For A/B testing: VWO or Intelligems. For session recording: Lucky Orange. For analytics: Google Analytics 4 paired with Shopify's native analytics.</p>
-
-                    <h3>How much can CRO actually improve my revenue?</h3>
-                    <p>Doubling your conversion rate from 1% to 2% literally doubles your revenue from the same traffic. For a store doing $50K/month, that's an extra $600K/year—without spending a single additional dollar on ads.</p>
-
-                    <h2>Conclusion</h2>
-                    <p>CRO is not magic. It's empathy. It's understanding your user's frustration and removing it. Start with the basics: fix the bugs, speed up the site, add trust signals, and optimize for mobile. Then test your way to millions.</p>
-                    <p>The highest-leveraged thing you can do for your Shopify store isn't running more ads—it's making sure the traffic you already have actually converts.</p>
-
-                    <hr style="margin: 60px 0;">
-
-                    <div style="text-align: center; padding: 40px 20px;">
-                        <h3>Double Your Sales?</h3>
-                        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-                            <a href="/#schedule" class="btn-primary">
-                                <i class="fas fa-calendar"></i> Book Strategy Call
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="related-articles-card">
-                        <h3 class="mt-0">Related Articles</h3>
-                        <ul class="list-plain">
-                            <li class="mb-12"><a class="link-brand" href="/blog/shopify-speed-optimization-guide">Why Is My Shopify Store Slow? The Complete Performance Guide</a></li>
-                            <li class="mb-12"><a class="link-brand" href="/blog/shopify-technical-audit-guide">The Complete Shopify Technical Audit Guide</a></li>
-                            <li class="mb-12"><a class="link-brand" href="/blog/shopify-app-conflicts-guide">Shopify App Conflicts: The Silent Killer of Your Conversion Rate</a></li>
-                            <li class="mb-0"><a class="link-brand" href="/blog/shopify-theme-vs-custom-development">Why Your Brand Needs a Custom Shopify Theme</a></li>
-                        </ul>
-                    </div>
-                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/common-shopify-issues-and-fixes" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)</strong>
-                            </a>
-                            <a href="/blog/shopify-speed-optimization-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Why Is My Shopify Store Slow? Find the Cause and Fix It</strong>
-                            </a>
-                            <a href="/blog/shopify-technical-seo-checklist-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Technical SEO Checklist: 17 Checks With Fixes</strong>
-                            </a>
-                            <a href="/blog/shopify-customer-accounts-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Legacy Customer Accounts Are Deprecated: How to Upgrade Without Surprises</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+<header class="wrap article-head">
+  <p class="article-topic"><a href="/blog?topic=speed-seo">Speed and SEO</a></p>
+  <h1>Shopify CRO playbook: what to fix, in what order</h1>
+  <p class="lead">Find the step where most shoppers leave, fix anything broken there, then answer the questions that stop people buying. Testing button colours comes last, and most small stores never need it.</p>
+  <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 6 min read</span></p></div>
+</header>
+<div class="wrap article-grid">
+<aside class="article-side">
+  <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+    <li><a href="#maths">What a small change is worth</a></li>
+    <li><a href="#find">Step 1: Find where people leave</a></li>
+    <li><a href="#faults">Step 2: Fix what is broken</a></li>
+    <li><a href="#delivery">Step 3: Show the full cost early</a></li>
+    <li><a href="#product">Step 4: Improve the product page</a></li>
+    <li><a href="#trust">Step 5: Answer the doubt</a></li>
+    <li><a href="#cart">Step 6: Keep the cart simple</a></li>
+    <li><a href="#phone">Step 7: Test the phone version by itself</a></li>
+    <li><a href="#testing">When to run an A/B test</a></li>
+    <li><a href="#plan">A simple monthly routine</a></li>
+  </ol></nav></details>
+  <div class="article-offer"><p><strong>I build the changes.</strong> Product pages, cart drawers and custom sections for the store you have.</p><a class="text-link" href="/shopify-theme-developer">See theme development <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+</aside>
+<div class="prose">
+<p>CRO stands for conversion rate optimisation. It means helping more of your current visitors to buy. I do not quote typical gains in this guide, because they depend on your products, prices and visitors. Anyone who promises a figure before seeing your store is guessing.</p>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+<h2 id="maths">What a small change is worth</h2>
+<p>This is an example calculation, so replace the figures with your own.</p>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Input</th><th scope="col">Today</th><th scope="col">After a small gain</th></tr></thead>
+  <tbody>
+    <tr><td>Visitors a month</td><td data-label="Today">20,000</td><td data-label="After a small gain">20,000</td></tr>
+    <tr><td>Conversion rate</td><td data-label="Today">1.5%</td><td data-label="After a small gain">1.8%</td></tr>
+    <tr><td>Orders</td><td data-label="Today">300</td><td data-label="After a small gain">360</td></tr>
+    <tr><td>Average order</td><td data-label="Today">$50</td><td data-label="After a small gain">$50</td></tr>
+    <tr><td>Sales</td><td data-label="Today">$15,000</td><td data-label="After a small gain">$18,000</td></tr>
+  </tbody>
+</table></div>
+<p>It shows two things. A modest gain can be worth having, and the same change means little on a store with 500 visitors a month. If you have very few visitors, work on traffic and on talking to customers first.</p>
+<p>Do not worry much about industry averages. They mix different countries, prices and types of visitor. Compare your store with itself, month by month, and keep phone and desktop apart.</p>
 
+<h2 id="find">Step 1: Find where people leave</h2>
+<p>In Shopify, open Analytics and look at the conversion figures for sessions, added to cart, reached checkout and completed.</p>
+<div class="table-box"><table class="table stack">
+  <thead><tr><th scope="col">Where the biggest drop is</th><th scope="col">Where to look first</th></tr></thead>
+  <tbody>
+    <tr><td>Visitors leave before viewing a product</td><td data-label="Where to look first">Homepage, menu, collection pages, or adverts that promise something else</td></tr>
+    <tr><td>They view products but do not add to cart</td><td data-label="Where to look first">Price, photos, product information, delivery cost</td></tr>
+    <tr><td>They add to cart but do not reach checkout</td><td data-label="Where to look first">Cart layout, surprise costs, discount box</td></tr>
+    <tr><td>They reach checkout but do not finish</td><td data-label="Where to look first">Delivery price, payment options, errors</td></tr>
+  </tbody>
+</table></div>
+<p>Then watch what people do. <a href="https://clarity.microsoft.com/">Microsoft Clarity</a> records visits for free. Watch twenty phone visits that ended on your weakest step, and write down each moment of hesitation. Update your privacy and cookie notices before you turn on recording.</p>
+<p>Last, ask. Read a month of support messages and note each question asked before buying. Those questions are missing from your product pages.</p>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+<h2 id="faults">Step 2: Fix what is broken</h2>
+<p>A fault costs more than an imperfect design. Place a real order on a phone, using mobile data, and try the awkward paths:</p>
+<ul class="checklist">
+  <li>Choose a sold-out variant, then an available one</li>
+  <li>Add two different products and change the quantity</li>
+  <li>Use a discount code, including one that has expired</li>
+  <li>Enter an address in each region you deliver to</li>
+  <li>Close every pop-up with your thumb</li>
+  <li>Use the back button from the cart</li>
+</ul>
+<p>If pages are slow, start with the <a href="/blog/shopify-speed-optimization-guide">speed guide</a>. If something does not work, <a href="/blog/common-shopify-issues-and-fixes">common Shopify issues</a> shows how to find the cause.</p>
+
+<h2 id="delivery">Step 3: Show the full cost early</h2>
+<p>In Baymard's research, <a href="https://baymard.com/lists/cart-abandonment-rate">extra costs such as shipping, tax and fees</a> are the most common reason shoppers give for abandoning a checkout, apart from just browsing. It was named by 40% of them. Slow delivery was named by 20%, and not trusting the site with card details by 19%.</p>
+<p>So put these near the Add to Cart button:</p>
+<ul>
+  <li>the delivery price, or the order value where it becomes free</li>
+  <li>when it should arrive</li>
+  <li>how returns work, in one line with a link</li>
+</ul>
+<p>If you offer free delivery over a set amount, show how much is left in the cart. Work out the amount from your margins and not from what other stores do. The <a href="/blog/shopify-custom-shipping-rates-guide">shipping guide</a> covers the setup.</p>
+
+<h2 id="product">Step 4: Improve the product page</h2>
+<p>Work from the top of the page on a phone, because that is where most people decide whether to keep reading.</p>
+<h3>Photos</h3>
+<p>Show the product clearly, then its scale, its texture and how it is used. Add a photo that answers the most common question. A bag needs a picture with something inside it, and a rug needs one in a room.</p>
+<h3>Description</h3>
+<p>Start with what the buyer wants to know. "Burns for about 60 hours" helps more than "made with care". Put sizes, materials and care in a short list. Keep claims you can prove.</p>
+<h3>Options</h3>
+<p>Use visible buttons for sizes, as <a href="https://baymard.com/blog/use-buttons-for-size-selection">Baymard recommends</a>, because a dropdown hides what is available. Show colours as swatches with their names. Mark sold-out choices clearly and do not remove them.</p>
+<h3>Add to Cart</h3>
+<p>Make the button easy to find and large enough for a thumb. On a long page, a bar that stays on screen can save scrolling. Check that it does not cover the cookie notice, the chat button or the option picker.</p>
+
+<h2 id="trust">Step 5: Answer the doubt</h2>
+<p>People buying from a store for the first time want to know that it is real. Useful proof is specific:</p>
+<ul>
+  <li>reviews with details, including some that are less than perfect</li>
+  <li>customer photos, used with permission</li>
+  <li>a contact page with a real address, email or phone number</li>
+  <li>a returns policy written in normal language</li>
+  <li>names of certificates or tests, with a way to check them</li>
+</ul>
+<p>Be careful with the rest. A row of security badges, a countdown that restarts and a note that "12 people are looking at this" can make a careful buyer more suspicious. Fake urgency and fake reviews are also against the law in many countries.</p>
+
+<h2 id="cart">Step 6: Keep the cart simple</h2>
+<p>The cart has one job, which is to confirm the order and lead to checkout. Show the photo, the chosen options, the quantity, the delivery information and the total. Keep suggestions to one or two items that truly go with what was chosen.</p>
+<p>Turn on the payment methods your customers already use. Express buttons such as Shop Pay, Apple Pay and Google Pay can shorten the process on a phone.</p>
+<p>On most plans you can set the logo, colours and fonts of the checkout. Adding apps to the information, shipping and payment steps <a href="https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-extensibility">needs Shopify Plus</a>. You do not need Plus for anything else in this guide. The <a href="/blog/shopify-checkout-extensibility-guide">checkout guide</a> lists what each plan allows.</p>
+
+<h2 id="phone">Step 7: Test the phone version by itself</h2>
+<p>Do not treat the phone as a smaller desktop. Check these separately:</p>
+<ul>
+  <li>the first screen shows the product, its name and its price</li>
+  <li>filters are easy to open, apply and clear</li>
+  <li>text is readable without zooming</li>
+  <li>pop-ups wait, close easily and do not cover the whole screen</li>
+  <li>long details sit in sections that open when tapped, with delivery information left visible</li>
+</ul>
+
+<h2 id="testing">When to run an A/B test</h2>
+<p>A split test shows two versions to different visitors at the same time. It gives a useful answer only with enough orders, and the smaller the change, the more you need.</p>
+<p>Using the example above, a calculator with common settings (95% confidence and 80% power) asks for roughly 28,000 visitors in each group to detect a move from 1.5% to 1.8%. That is almost three months of traffic for that store.</p>
+<p>If you cannot reach that, make changes you have good reason for, one at a time. Note the date and compare the same step before and after. It is weaker evidence, because seasons and adverts also change, so be honest with yourself about small movements.</p>
+<p>Test large things first: the offer, the price, the main photo or the order of the page.</p>
+
+<h2 id="plan">A simple monthly routine</h2>
+<ol>
+  <li>Pick the weakest step from your figures.</li>
+  <li>Watch visits and read messages about that step.</li>
+  <li>Write one change and why you expect it to help.</li>
+  <li>Build it on a copy of the theme and test it on a phone.</li>
+  <li>Publish it, note the date and leave it alone for a few weeks.</li>
+  <li>Keep it, change it or remove it, then pick the next step.</li>
+</ol>
+<p>Keep the notes. After six months, they will tell you more about your customers than a list of tips can.</p>
+
+<div class="article-end"><h2>Know what you want to change?</h2><p>Send the page and the change you have in mind. I can build it into your current theme.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
+</div>
+</div>
+<!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-speed-optimization-guide"><span><strong>Why is my Shopify store slow? Find the cause and fix it</strong><span>Speed and SEO, 10 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-technical-audit-guide"><span><strong>Shopify technical audit checklist: speed, SEO and apps</strong><span>Speed and SEO, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-functions-vs-scripts-migration-guide"><span><strong>Shopify Scripts stopped working? Move to Functions</strong><span>Checkout and apps, 9 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/nourya-shopify-storefront"><span class="frame"><img class="shot" src="/work/nourya-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>Nourya: a homepage built for a small range</strong><span>Tabbed products, quick add and gift hampers ordered over WhatsApp.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>
-

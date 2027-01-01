@@ -1,42 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Figma to Shopify Cost Estimator (Free, No Sign-Up)</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
-    <link rel="canonical" href="https://zectox.is-a.dev/figma-to-shopify-estimator">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="website">
-                                    <meta property="og:title" content="Figma to Shopify Cost Estimator (Free, No Sign-Up)">
-                                    <meta property="og:description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Figma to Shopify Cost Estimator (Free, No Sign-Up)</title>
+<meta name="description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
+<link rel="canonical" href="https://zectox.is-a.dev/figma-to-shopify-estimator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Figma to Shopify Cost Estimator (Free, No Sign-Up)">
+<meta property="og:description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
+<meta property="og:url" content="https://zectox.is-a.dev/figma-to-shopify-estimator">
+<meta property="og:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Figma to Shopify Cost Estimator (Free, No Sign-Up)">
+<meta name="twitter:description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -80,279 +84,272 @@
   ]
 }
     </script>
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/figma-to-shopify-estimator">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Figma to Shopify Cost Estimator (Free, No Sign-Up)">
-                                <meta name="twitter:description" content="Count the new sections in your Figma design, answer a few questions, and get a market price range plus a written scope you can send to any developer.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/social/figma-to-shopify.webp">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
-<link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
 </head>
-
-<body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div class="shopify-dashboard">
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <main id="swup" class="main-content transition-fade">
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper service-page">
-            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cost estimator</span></nav>
-            <div class="study">
-              <h1>Figma to Shopify Cost Estimator</h1>
-              <p class="study-lead">Open your design, count the sections, and get a market price range with a written scope you can send to any developer. There is no sign-up, and nothing you enter is stored.</p>
-            </div>
-            <div class="est" data-estimator>
-              <form class="est-form">
-                <div class="est-field"><label for="est-pages">Different page designs</label><p id="est-pages-h">Homepage, product page and collection page would be 3.</p><input id="est-pages" name="est-pages" type="number" inputmode="numeric" min="0" max="40" value="3" aria-describedby="est-pages-h"></div>
-                <div class="est-field"><label for="est-new">New sections</label><p id="est-new-h">Full-width bands that look different from every other band. Count each one once.</p><input id="est-new" name="est-new" type="number" inputmode="numeric" min="0" max="80" value="8" aria-describedby="est-new-h"></div>
-                <div class="est-field"><label for="est-repeat">Repeated sections</label><p id="est-repeat-h">Bands that appear again on another page with new content.</p><input id="est-repeat" name="est-repeat" type="number" inputmode="numeric" min="0" max="200" value="4" aria-describedby="est-repeat-h"></div>
-                <fieldset class="est-field"><legend>Does the design include phone layouts?</legend>
-                  <label class="est-check"><input type="radio" name="phone" value="all" checked> <span>Yes, for every page</span></label>
-                  <label class="est-check"><input type="radio" name="phone" value="some"> <span>For some pages</span></label>
-                  <label class="est-check"><input type="radio" name="phone" value="none"> <span>No, desktop only</span></label>
-                </fieldset>
-                <fieldset class="est-field"><legend>Does it need any of these?</legend>
-                  <label class="est-check"><input type="checkbox" name="extra" value="Product options beyond size and colour, such as bundles or engraving"> <span>Unusual product options, such as bundles or engraving</span></label>
-                  <label class="est-check"><input type="checkbox" name="extra" value="Scroll or page animation"> <span>Scroll or page animation</span></label>
-                  <label class="est-check"><input type="checkbox" name="extra" value="App integrations that must match the design"> <span>Apps that must match the design, such as reviews or subscriptions</span></label>
-                  <label class="est-check"><input type="checkbox" name="extra" value="Products and content loaded by the developer"> <span>Products and content loaded for you</span></label>
-                  <label class="est-check"><input type="checkbox" name="extra" value="Migration from another platform"> <span>A move from another platform</span></label>
-                </fieldset>
-              </form>
-              <div class="est-result">
-                <h2>Typical market range</h2>
-                <p class="est-price"><output id="est-range" for="est-new">$4,000 to $16,000</output></p>
-                <p>New sections multiplied by $500 to $2,000, the usual freelance price for one custom section. This is a market guide, not my quote.</p>
-                <h3>What could move it</h3>
-                <ul id="est-notes" aria-live="polite"><li>Nothing unusual so far.</li></ul>
-                <h3>Your scope</h3>
-                <pre id="est-scope" tabindex="0" aria-label="Written scope"></pre>
-                <div class="est-actions">
-                  <a class="intro-btn" id="est-mail" href="mailto:tejaskedare.22@gmail.com">Email This Scope to Tejas</a>
-                  <button type="button" class="intro-btn is-quiet" id="est-copy">Copy Scope</button>
-                </div>
-              </div>
-            </div>
-            <section class="content-section">
-              <div class="section-title"><h2>How the Estimate Works</h2></div>
-              <div class="service-answer">
-                <p><strong>Price follows the number of new sections, not the number of pages.</strong> A section built once can be reused almost for free, so repeated sections are left out of the sum.</p>
-                <p>The range uses published freelance prices for a single custom section. Agencies usually charge more. Setup, testing and phone layouts take time even on small projects, so very small designs often cost more per section than this suggests. The <a href="/blog/figma-to-shopify-cost">cost guide</a> lists the sources.</p>
-                <p>Want to see what a section count looks like in practice? <a href="/aarshaveda-figma-to-shopify">The Aarshaveda case study</a> has a homepage with 13 bands, several of them shared with other pages.</p>
-              </div>
-            </section>
-          </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<body data-no-action-bar>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator" aria-current="true">Estimator</a>
+      <a href="/blog" data-nav="blog">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator" aria-current="true">Cost estimator</a>
+    <a href="/blog" data-nav="blog">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+  <div class="wrap est-top">
+    <nav class="est-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cost estimator</span></nav>
+    <h1>Figma to Shopify cost estimator</h1>
+    <p class="lead">Count the sections in your design and see what freelancers usually charge to build them. You also get a written scope you can send to any developer. No sign-up, and nothing you enter is stored.</p>
 
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+    <div class="est" data-estimator>
+      <form class="est-form" aria-labelledby="est-form-title">
+        <div class="est-start">
+          <h2 id="est-form-title">Count your design</h2>
+          <p class="soft" id="est-start-hint">Start from an example and change the numbers, or type your own below.</p>
+          <div class="est-examples" role="group" aria-label="Example projects" aria-describedby="est-start-hint">
+            <button type="button" data-example="1,1,0" aria-pressed="false"><b>One section</b><span>1 new section</span></button>
+            <button type="button" data-example="1,6,0" aria-pressed="false"><b>One page</b><span>6 new sections</span></button>
+            <button type="button" data-example="4,14,8" aria-pressed="false"><b>Full theme</b><span>4 pages, 14 new sections</span></button>
+          </div>
+        </div>
 
+        <div class="est-counts">
+          <div class="est-count">
+            <div class="est-count-text">
+              <label for="est-new">New sections</label>
+              <p id="est-new-hint">Full-width bands that look different from every other band. Count each design once. <a href="#count-guide">See how to count</a></p>
+            </div>
+            <div class="est-stepper">
+              <button type="button" data-step="-1" aria-label="One new section fewer"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"></use></svg></button>
+              <input id="est-new" type="number" inputmode="numeric" min="0" max="80" step="1" value="0" autocomplete="off" aria-describedby="est-new-hint est-new-limit">
+              <button type="button" data-step="1" aria-label="One new section more"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></button>
+            </div>
+            <p class="est-limit" id="est-new-limit" role="status"></p>
+          </div>
+          <div class="est-count">
+            <div class="est-count-text">
+              <label for="est-repeat">Repeated sections</label>
+              <p id="est-repeat-hint">Bands that appear again on another page with new content. They do not change the price here.</p>
+            </div>
+            <div class="est-stepper">
+              <button type="button" data-step="-1" aria-label="One repeated section fewer"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"></use></svg></button>
+              <input id="est-repeat" type="number" inputmode="numeric" min="0" max="200" step="1" value="0" autocomplete="off" aria-describedby="est-repeat-hint est-repeat-limit">
+              <button type="button" data-step="1" aria-label="One repeated section more"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></button>
+            </div>
+            <p class="est-limit" id="est-repeat-limit" role="status"></p>
+          </div>
+          <div class="est-count">
+            <div class="est-count-text">
+              <label for="est-pages">Page designs</label>
+              <p id="est-pages-hint">A homepage, product page and collection page would be 3.</p>
+            </div>
+            <div class="est-stepper">
+              <button type="button" data-step="-1" aria-label="One page design fewer"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"></use></svg></button>
+              <input id="est-pages" type="number" inputmode="numeric" min="0" max="40" step="1" value="0" autocomplete="off" aria-describedby="est-pages-hint est-pages-limit">
+              <button type="button" data-step="1" aria-label="One page design more"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></button>
+            </div>
+            <p class="est-limit" id="est-pages-limit" role="status"></p>
+          </div>
+        </div>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+        <fieldset class="est-group">
+          <legend>Does the design include phone layouts?</legend>
+          <div class="est-row">
+            <label class="est-choice"><input type="radio" name="phone" value="all"> <span><b>Every page</b></span></label>
+            <label class="est-choice"><input type="radio" name="phone" value="some"> <span><b>Some pages</b></span></label>
+            <label class="est-choice"><input type="radio" name="phone" value="none"> <span><b>Desktop only</b></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="est-group">
+          <legend>Does it need any of these?</legend>
+          <p class="soft">They are not in the sum, because the price depends on the details. Tick them so they are written into your scope and quoted separately.</p>
+          <div>
+            <label class="est-choice"><input type="checkbox" name="extra" value="Unusual product options"> <span><b>Unusual product options</b><small>Choices beyond size and colour, such as bundles or engraving.</small></span></label>
+            <label class="est-choice"><input type="checkbox" name="extra" value="Scroll or page animation"> <span><b>Scroll or page animation</b><small>Movement that is part of the design, beyond simple hover effects.</small></span></label>
+            <label class="est-choice"><input type="checkbox" name="extra" value="Apps styled to match the design"> <span><b>Apps that must match the design</b><small>Reviews, subscriptions or similar. Some apps limit how far they can be restyled.</small></span></label>
+            <label class="est-choice"><input type="checkbox" name="extra" value="Products and content loaded"> <span><b>Products and content loaded for you</b><small>Adding products, pictures and text, if you do not want to do it yourself.</small></span></label>
+            <label class="est-choice"><input type="checkbox" name="extra" value="Move from another platform"> <span><b>A move from another platform</b><small>Bringing over products, customers, orders and old web addresses.</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="est-bar" id="est-bar" hidden>
+          <p><b id="est-bar-range"></b><span id="est-bar-sum"></span></p>
+          <a class="button button-small" href="#est-result">See Result</a>
+        </div>
+      </form>
+
+      <section class="est-result" id="est-result" aria-labelledby="est-result-title">
+        <h2 id="est-result-title">Typical market range</h2>
+        <div id="est-empty">
+          <p>Add at least one new section, or pick an example, and the range appears here.</p>
+          <noscript><p>The calculator needs JavaScript. You can do the sum by hand: multiply your new sections by $500 for the low end and by $2,000 for the high end.</p></noscript>
+        </div>
+        <div id="est-full" hidden>
+          <p class="est-example" id="est-example" hidden></p>
+          <p class="est-price" id="est-range"></p>
+          <p class="est-sum" id="est-sum"></p>
+          <p class="soft">US dollars. A guide to freelance prices, not a quote from me.</p>
+          <div id="est-notes-box" hidden>
+            <h3>Worth knowing</h3>
+            <ul id="est-notes"></ul>
+          </div>
+          <div class="est-actions">
+            <a class="button" id="est-send" href="/contact?type=figma">Send This Scope to Tejas</a>
+            <a class="button button-quiet" href="/contact#call">Book a Call</a>
+          </div>
+          <div class="est-scope-head">
+            <h3>Your scope</h3>
+            <button type="button" class="est-copy" data-copy-from="#est-scope"><svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"></use></svg><span data-copy-label aria-live="polite">Copy Scope</span></button>
+          </div>
+          <pre id="est-scope"></pre>
+        </div>
+        <p class="est-help">Not sure how to count? <a href="/contact?type=figma">Send me the design</a> instead.</p>
+        <p class="sr-only" id="est-live" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="section" id="count-guide" aria-labelledby="guide-title">
+    <div class="wrap est-guide" data-guide>
+      <div class="est-guide-text">
+        <h2 id="guide-title">How to count sections</h2>
+        <p class="lead">Scroll down your design. Each time the background or layout changes across the full width, a new section starts.</p>
+        <p>This is the Aarshaveda homepage, which I built from a Figma design. It has 13 sections between the header and the footer. Scroll the picture or pick a number.</p>
+        <ol class="est-numbers">
+          <li><a href="#band-1" data-band="1" aria-label="Section 1, Opening banner">1</a></li>
+          <li><a href="#band-2" data-band="2" aria-label="Section 2, Shop by category">2</a></li>
+          <li><a href="#band-3" data-band="3" aria-label="Section 3, Best sellers">3</a></li>
+          <li><a href="#band-4" data-band="4" aria-label="Section 4, Brand story">4</a></li>
+          <li><a href="#band-5" data-band="5" aria-label="Section 5, Shop by concern">5</a></li>
+          <li><a href="#band-6" data-band="6" aria-label="Section 6, Certificates">6</a></li>
+          <li><a href="#band-7" data-band="7" aria-label="Section 7, Why these products">7</a></li>
+          <li><a href="#band-8" data-band="8" aria-label="Section 8, Shop by brand">8</a></li>
+          <li><a href="#band-9" data-band="9" aria-label="Section 9, Customer reviews">9</a></li>
+          <li><a href="#band-10" data-band="10" aria-label="Section 10, Retreat banner">10</a></li>
+          <li><a href="#band-11" data-band="11" aria-label="Section 11, Doctor profiles">11</a></li>
+          <li><a href="#band-12" data-band="12" aria-label="Section 12, Articles">12</a></li>
+          <li><a href="#band-13" data-band="13" aria-label="Section 13, Moving strip">13</a></li>
+        </ol>
+        <p class="est-caption" id="est-caption"><strong>1. Opening banner</strong> The first screen counts as one section.</p>
+        <p class="soft">The header and footer are not in the 13. If yours have a custom design, say so in your message.</p>
+      </div>
+      <div class="est-page" id="est-page" tabindex="0" role="region" aria-label="Aarshaveda homepage with 13 numbered sections">
+        <div class="est-page-inner">
+          <img src="/work/aarshaveda-home-desktop.webp" alt="Full Aarshaveda homepage, from the opening banner down to the footer" width="1400" height="10393" loading="lazy" decoding="async">
+          <span class="est-band" id="band-1" data-name="Opening banner" data-note="The first screen counts as one section."><b>1</b></span>
+          <span class="est-band" id="band-2" data-name="Shop by category" data-note="Eight round links in two rows. One grid is one section, however many items it holds."><b>2</b></span>
+          <span class="est-band" id="band-3" data-name="Best sellers" data-note="Four product cards, arrows and a button belong together, so this is one section."><b>3</b></span>
+          <span class="est-band" id="band-4" data-name="Brand story" data-note="Words on a dark photograph. A new layout, so a new section."><b>4</b></span>
+          <span class="est-band" id="band-5" data-name="Shop by concern" data-note="Picture cards with arrows. They look different from the product cards, so count them."><b>5</b></span>
+          <span class="est-band" id="band-6" data-name="Certificates" data-note="A heading and a row of logos. Small bands count too."><b>6</b></span>
+          <span class="est-band" id="band-7" data-name="Why these products" data-note="Eight labels placed around a picture. One section, and one of the slower kinds to build."><b>7</b></span>
+          <span class="est-band" id="band-8" data-name="Shop by brand" data-note="Product cards again, now with brand tabs. A clear change in how it works counts as new."><b>8</b></span>
+          <span class="est-band" id="band-9" data-name="Customer reviews" data-note="It comes back on other pages. Count it as new once, then as repeated."><b>9</b></span>
+          <span class="est-band" id="band-10" data-name="Retreat banner" data-note="It comes back on other pages. Count it as new once, then as repeated."><b>10</b></span>
+          <span class="est-band" id="band-11" data-name="Doctor profiles" data-note="It comes back on other pages. Count it as new once, then as repeated."><b>11</b></span>
+          <span class="est-band" id="band-12" data-name="Articles" data-note="Three article cards with arrows. One section."><b>12</b></span>
+          <span class="est-band" id="band-13" data-name="Moving strip" data-note="A thin line of promises. It is still a band of its own."><b>13</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="narrow est-how">
+        <h2 id="how-title">How the estimate works</h2>
+        <p><strong>Price follows the number of new sections, not the number of pages.</strong> The sum is your new sections multiplied by $500 to $2,000, the usual freelance price for one custom section. A section built once can be reused almost for free, so repeated sections are left out.</p>
+        <p>The range uses published freelance prices for a single custom section. Agencies usually charge more. Setup, testing and phone layouts take time even on small projects, so very small designs often cost more per section than this suggests. The <a href="/blog/figma-to-shopify-cost">cost guide</a> lists the sources.</p>
+        <p>For a finished example, see <a href="/aarshaveda-figma-to-shopify">the Aarshaveda case study</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>

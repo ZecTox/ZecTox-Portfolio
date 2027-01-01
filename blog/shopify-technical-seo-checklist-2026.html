@@ -1,569 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>Shopify Technical SEO Checklist: 17 Checks With Fixes</title>
-    <link href="/styles.css" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-                                    <meta name="author" content="Tejas Kedare">
-                                <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
-    <meta name="keywords"
-        content="Shopify SEO Checklist 2026, Technical SEO Shopify, Shopify Canonical URL, Shopify Sitemap Optimization, Ecommerce SEO Guide, Site Speed Optimization, Core Web Vitals Shopify, JSON-LD Schema, Shopify Meta Tags, Shopify SEO Best Practices">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026">
-
-    <!-- Open Graph -->
-                                    <meta property="og:type" content="article">
-                                    <meta property="og:title" content="Shopify Technical SEO Checklist: 17 Checks With Fixes">
-                                    <meta property="og:description" content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
-                                    <meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp">
-
-    <!-- JSON-LD Structured Data -->
-                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Shopify Technical SEO Checklist: 17 Checks With Fixes",
-      "image": "https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp",
-      "datePublished": "2025-12-25",
-      "dateModified": "2027-01-01",
-      "author": {
-        "@type": "Person",
-        "name": "Tejas Kedare",
-        "url": "https://zectox.is-a.dev/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tejas Kedare Portfolio",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
-        }
-      },
-      "wordCount": 2245,
-      "description": "A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.",
-      "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026"
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify technical SEO checklist: 17 checks with fixes</title>
+<meta name="description" content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify technical SEO checklist: 17 checks with fixes">
+<meta property="og:description" content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026">
+<meta property="og:image" content="https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify technical SEO checklist: 17 checks with fixes">
+<meta name="twitter:description" content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp">
+<meta property="article:published_time" content="2025-12-25">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify technical SEO checklist: 17 checks with fixes",
+  "image": "https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp",
+  "datePublished": "2025-12-25",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Tejas Kedare",
+    "url": "https://zectox.is-a.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tejas Kedare Portfolio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
     }
-    </script>
-    <script type="application/ld+json">
+  },
+  "wordCount": 2163,
+  "description": "A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.",
+  "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zectox.is-a.dev/"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zectox.is-a.dev/blog"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Technical SEO Checklist",
-        "item": "https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026"
-      }]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zectox.is-a.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://zectox.is-a.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify technical SEO checklist: 17 checks with fixes",
+      "item": "https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026"
     }
-    </script>
-
-    <!-- Google Tag Manager -->
-                                    <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-technical-seo-checklist-2026">
-                                <meta property="og:site_name" content="Tejas Kedare Portfolio">
-                                <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="Shopify Technical SEO Checklist: 17 Checks With Fixes">
-                                <meta name="twitter:description" content="A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.">
-                                <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/shopify_technical_seo_checklist_banner.webp">
-                                <meta property="article:published_time" content="2025-12-25">
-                                <meta property="article:modified_time" content="2027-01-01">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
+  ]
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<article class="article" data-article>
+  <header class="wrap article-head">
+    <p class="article-topic"><a href="/blog?topic=speed-seo">Speed and SEO</a></p>
+    <h1>Shopify technical SEO checklist: 17 checks with fixes</h1>
+    <p class="lead">Technical SEO on Shopify means making sure Google can find your pages, pick the right version of each one, and understand what you sell. Shopify handles much of this for you, so most of the work is checking that your theme, apps and past edits have not broken it.</p>
+    <div class="article-by"><img src="/project_images/tejas_120.webp" alt="" width="44" height="44"><p><a href="/about">Tejas Kedare</a>, freelance Shopify developer<br><span>Updated 1 January 2027, 11 min read</span></p></div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-side" aria-label="Contents and services">
+      <details class="toc" open><summary>In this article</summary><nav aria-label="In this article"><ol>
+          <li><a href="#indexing">Can Google find your pages?</a></li>
+          <li><a href="#duplicates">Duplicate addresses</a></li>
+          <li><a href="#links">Redirects and links</a></li>
+          <li><a href="#structured-data">Structured data</a></li>
+          <li><a href="#titles">Titles and images</a></li>
+          <li><a href="#speed">Speed and mobile</a></li>
+          <li><a href="#ai">Google's AI results</a></li>
+          <li><a href="#skip">What you can skip</a></li>
+          <li><a href="#when">When to run the checklist</a></li>
+      </ol></nav></details>
+      <div class="article-offer"><p><strong>Need this built?</strong> I add sections, pages and features to the theme you already have.</p><a class="text-link" href="/shopify-theme-developer">Custom sections and pages <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></div>
+    </aside>
+    <div class="prose">
+      <p>Each check below says why it matters, how to check it, and how to fix it. Most need only a browser and a free Google Search Console account. Before changing theme code, duplicate the theme and work on the copy.</p>
+      <aside class="note"><p><strong>Short on time?</strong> Do checks 1, 5, 8 and 10 first. They cover indexing, duplicates, broken addresses and product details.</p></aside>
 
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
+      <h2 id="indexing">Can Google find your pages?</h2>
+      <h3>1. Read the Page indexing report</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> A page that is not indexed (stored by Google) cannot appear in search.</li>
+      <li><strong>How to check:</strong> In Search Console, open Indexing, then Pages. Look up your main products with the URL Inspection tool.</li>
+      <li><strong>How to fix:</strong> Work from the reason Google gives, using the table below.</li>
+      </ul>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Reason shown</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+      <tr><td>Alternate page with proper canonical tag</td><td data-label="What it means">Google found a duplicate and indexed the main version</td><td data-label="What to do">Nothing</td></tr>
+      <tr><td>Duplicate, Google chose different canonical than user</td><td data-label="What it means">Google prefers another address to the one you named</td><td data-label="What to do">Inspect the page, then see checks 5 and 6</td></tr>
+      <tr><td>Crawled, currently not indexed</td><td data-label="What it means">Google read the page and left it out</td><td data-label="What to do">If the page matters, improve its content and link to it</td></tr>
+      <tr><td>Not found (404)</td><td data-label="What it means">The address no longer works</td><td data-label="What to do">Redirect it if the page moved. Otherwise leave it</td></tr>
+      </tbody></table></div>
+      <p>Google explains every status in its <a href="https://support.google.com/webmasters/answer/7440203" target="_blank" rel="noopener noreferrer">Page indexing help page</a>. Not every address needs to be indexed.</p>
+      <h3>2. Submit your sitemap</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> A sitemap is a list of your pages that helps Google discover them. Shopify <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map" target="_blank" rel="noopener noreferrer">creates and updates it automatically</a>, with products, collections, pages and blog posts.</li>
+      <li><strong>How to check:</strong> Open <code>yourstore.com/sitemap.xml</code>. Then look under Indexing, then Sitemaps in Search Console to see whether Google has read it.</li>
+      <li><strong>How to fix:</strong> Submit <code>sitemap.xml</code> in that same screen. If your store is still private, Google cannot read the sitemap until you open it.</li>
+      </ul>
+      <h3>3. Leave robots.txt alone unless you have a reason</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> This file tells search engines which addresses not to visit. One wrong line can block your products.</li>
+      <li><strong>How to check:</strong> Open <code>yourstore.com/robots.txt</code>. Then look in your theme's <code>templates</code> folder for <code>robots.txt.liquid</code>. Themes <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/robots-txt-liquid" target="_blank" rel="noopener noreferrer">do not include that file by default</a>, so if it is there, someone added it.</li>
+      <li><strong>How to fix:</strong> If nobody can explain the custom file, compare it with Shopify's default rules and consider removing it.</li>
+      </ul>
+      <p>If you do need a rule, Shopify has <a href="https://shopify.dev/docs/storefronts/themes/seo/robots-txt" target="_blank" rel="noopener noreferrer">an example</a> that keeps the default rules and adds one of your own. Save a copy of your current <code>/robots.txt</code> before you publish, then compare the two.</p>
+      <h3>4. Hide pages the right way</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Blocking a page in robots.txt does not reliably remove it from Google. To remove a page you need a <code>noindex</code> tag, and Google <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener noreferrer">must be able to visit the page to see that tag</a>.</li>
+      <li><strong>How to check:</strong> Inspect an important page in Search Console and confirm it is not excluded by <code>noindex</code>. Then search <code>layout/theme.liquid</code> for the word "noindex" and read any rule around it.</li>
+      <li><strong>How to fix:</strong> Remove rules that catch pages you want found. To hide a product, page or blog post, set its <code>seo.hidden</code> metafield (an extra data field) to <code>1</code>. See Shopify's guide to <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines" target="_blank" rel="noopener noreferrer">hiding pages from search engines</a>. This also hides the item from your own store search.</li>
+      </ul>
 
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <article class="article-content">
-                    <div class="article-banner">
-                        <img class="img-fluid" src="/blog/images/shopify_technical_seo_checklist_banner.webp" alt="Shopify Technical SEO Checklist 2026" width="1024" height="1024" decoding="async"
-                            fetchpriority="high"
-                           >
-                    </div>
-
-                    <div class="article-header">
-                        <h1>Shopify Technical SEO Checklist: 17 Checks With Fixes</h1>
-                        <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: January 1, 2027</span> • <span>11 min read</span>
-                        </div>
-                    </div>
-
-                    <div class="post-prose">
-                        <p class="lead">Technical SEO on Shopify means making sure Google can find your pages, pick the right version of each one, and understand what you sell. Shopify handles much of this for you, so most of the work is checking that your theme, apps and past edits have not broken it.</p>
-                        <p>Each check below says why it matters, how to check it, and how to fix it. Most need only a browser and a free Google Search Console account. Before changing theme code, duplicate the theme and work on the copy.</p>
-
-                        <nav class="post-toc" aria-label="Table of contents">
-                        <h2>In this checklist</h2>
-                        <ol>
-                        <li><a href="#indexing">Can Google find your pages?</a></li>
-                        <li><a href="#duplicates">Duplicate addresses</a></li>
-                        <li><a href="#links">Redirects and links</a></li>
-                        <li><a href="#structured-data">Structured data</a></li>
-                        <li><a href="#titles">Titles and images</a></li>
-                        <li><a href="#speed">Speed and mobile</a></li>
-                        <li><a href="#ai">Google's AI results</a></li>
-                        <li><a href="#skip">What you can skip</a></li>
-                        <li><a href="#when">When to run the checklist</a></li>
-                        </ol>
-                        </nav>
-
-                        <div class="post-note"><h3>Short on time?</h3><p>Do checks 1, 5, 8 and 10 first. They cover indexing, duplicates, broken addresses and product details.</p></div>
-
-                        <h2 id="indexing">Can Google find your pages?</h2>
-
-                        <h3>1. Read the Page indexing report</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> A page that is not indexed (stored by Google) cannot appear in search.</li>
-                        <li><strong>How to check:</strong> In Search Console, open Indexing, then Pages. Look up your main products with the URL Inspection tool.</li>
-                        <li><strong>How to fix:</strong> Work from the reason Google gives, using the table below.</li>
-                        </ul>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Reason shown</th><th>What it means</th><th>What to do</th></tr></thead>
-                        <tbody>
-                        <tr><td>Alternate page with proper canonical tag</td><td>Google found a duplicate and indexed the main version</td><td>Nothing</td></tr>
-                        <tr><td>Duplicate, Google chose different canonical than user</td><td>Google prefers another address to the one you named</td><td>Inspect the page, then see checks 5 and 6</td></tr>
-                        <tr><td>Crawled, currently not indexed</td><td>Google read the page and left it out</td><td>If the page matters, improve its content and link to it</td></tr>
-                        <tr><td>Not found (404)</td><td>The address no longer works</td><td>Redirect it if the page moved. Otherwise leave it</td></tr>
-                        </tbody></table></div>
-                        <p>Google explains every status in its <a href="https://support.google.com/webmasters/answer/7440203" target="_blank" rel="noopener noreferrer">Page indexing help page</a>. Not every address needs to be indexed.</p>
-
-                        <h3>2. Submit your sitemap</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> A sitemap is a list of your pages that helps Google discover them. Shopify <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map" target="_blank" rel="noopener noreferrer">creates and updates it automatically</a>, with products, collections, pages and blog posts.</li>
-                        <li><strong>How to check:</strong> Open <code>yourstore.com/sitemap.xml</code>. Then look under Indexing, then Sitemaps in Search Console to see whether Google has read it.</li>
-                        <li><strong>How to fix:</strong> Submit <code>sitemap.xml</code> in that same screen. If your store is still private, Google cannot read the sitemap until you open it.</li>
-                        </ul>
-
-                        <h3>3. Leave robots.txt alone unless you have a reason</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> This file tells search engines which addresses not to visit. One wrong line can block your products.</li>
-                        <li><strong>How to check:</strong> Open <code>yourstore.com/robots.txt</code>. Then look in your theme's <code>templates</code> folder for <code>robots.txt.liquid</code>. Themes <a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/robots-txt-liquid" target="_blank" rel="noopener noreferrer">do not include that file by default</a>, so if it is there, someone added it.</li>
-                        <li><strong>How to fix:</strong> If nobody can explain the custom file, compare it with Shopify's default rules and consider removing it.</li>
-                        </ul>
-                        <p>If you do need a rule, Shopify has <a href="https://shopify.dev/docs/storefronts/themes/seo/robots-txt" target="_blank" rel="noopener noreferrer">an example</a> that keeps the default rules and adds one of your own. Save a copy of your current <code>/robots.txt</code> before you publish, then compare the two.</p>
-
-                        <h3>4. Hide pages the right way</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Blocking a page in robots.txt does not reliably remove it from Google. To remove a page you need a <code>noindex</code> tag, and Google <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener noreferrer">must be able to visit the page to see that tag</a>.</li>
-                        <li><strong>How to check:</strong> Inspect an important page in Search Console and confirm it is not excluded by <code>noindex</code>. Then search <code>layout/theme.liquid</code> for the word "noindex" and read any rule around it.</li>
-                        <li><strong>How to fix:</strong> Remove rules that catch pages you want found. To hide a product, page or blog post, set its <code>seo.hidden</code> metafield (an extra data field) to <code>1</code>. See Shopify's guide to <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines" target="_blank" rel="noopener noreferrer">hiding pages from search engines</a>. This also hides the item from your own store search.</li>
-                        </ul>
-
-                        <h2 id="duplicates">Duplicate addresses</h2>
-
-                        <h3>5. Check the canonical tag</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> One Shopify product can open at several addresses, such as <code>/products/blue-shirt</code> and <code>/collections/mens/products/blue-shirt</code>. The canonical tag tells Google which one is the main version. Google treats it as <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener noreferrer">a strong signal</a>, though it makes the final choice.</li>
-                        <li><strong>How to check:</strong> Open a product from inside a collection, view the page source and search for "canonical". There should be one tag, showing the plain <code>/products/</code> address on your main domain.</li>
-                        <li><strong>How to fix:</strong> The line below belongs inside <code>&lt;head&gt;</code> in <code>layout/theme.liquid</code>. Remove any second canonical tag added by an app or an old edit.</li>
-                        </ul>
-                        <div class="post-code" role="region" aria-label="Canonical tag for layout/theme.liquid"><pre><code>&lt;link rel="canonical" href="{{ canonical_url }}"&gt;</code></pre></div>
-                        <p>Shopify fills in <a href="https://shopify.dev/docs/storefronts/themes/seo/metadata" target="_blank" rel="noopener noreferrer">the right address for each page</a>. Never type a fixed address here.</p>
-
-                        <h3>6. Link straight to the main product address</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> If your collection pages link to the longer address, your own links disagree with your canonical tag.</li>
-                        <li><strong>How to check:</strong> On a collection page, hover over a product. The link should start with <code>/products/</code>, not <code>/collections/</code>.</li>
-                        <li><strong>How to fix:</strong> Find the product card file, often in the <code>snippets</code> folder, and remove the <code>within</code> filter. Shopify's documentation <a href="https://shopify.dev/docs/api/liquid/filters/within" target="_blank" rel="noopener noreferrer">warns about this duplication</a>.</li>
-                        </ul>
-                        <div class="post-code" role="region" aria-label="Product link before and after, in the product card snippet"><pre><code>{% comment %} Before: links to the collection version {% endcomment %}
+      <h2 id="duplicates">Duplicate addresses</h2>
+      <h3>5. Check the canonical tag</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> One Shopify product can open at several addresses, such as <code>/products/blue-shirt</code> and <code>/collections/mens/products/blue-shirt</code>. The canonical tag tells Google which one is the main version. Google treats it as <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener noreferrer">a strong signal</a>, though it makes the final choice.</li>
+      <li><strong>How to check:</strong> Open a product from inside a collection, view the page source and search for "canonical". There should be one tag, showing the plain <code>/products/</code> address on your main domain.</li>
+      <li><strong>How to fix:</strong> The line below belongs inside <code>&lt;head&gt;</code> in <code>layout/theme.liquid</code>. Remove any second canonical tag added by an app or an old edit.</li>
+      </ul>
+      <div class="code" data-lang="HTML"><pre><code>&lt;link rel="canonical" href="{{ canonical_url }}"&gt;</code></pre></div>
+      <p>Shopify fills in <a href="https://shopify.dev/docs/storefronts/themes/seo/metadata" target="_blank" rel="noopener noreferrer">the right address for each page</a>. Never type a fixed address here.</p>
+      <h3>6. Link straight to the main product address</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> If your collection pages link to the longer address, your own links disagree with your canonical tag.</li>
+      <li><strong>How to check:</strong> On a collection page, hover over a product. The link should start with <code>/products/</code>, not <code>/collections/</code>.</li>
+      <li><strong>How to fix:</strong> Find the product card file, often in the <code>snippets</code> folder, and remove the <code>within</code> filter. Shopify's documentation <a href="https://shopify.dev/docs/api/liquid/filters/within" target="_blank" rel="noopener noreferrer">warns about this duplication</a>.</li>
+      </ul>
+      <div class="code" data-lang="Liquid"><pre><code>{% comment %} Before: links to the collection version {% endcomment %}
 &lt;a href="{{ product.url | within: collection }}"&gt;{{ product.title }}&lt;/a&gt;
 
 {% comment %} After: links to the main version {% endcomment %}
 &lt;a href="{{ product.url }}"&gt;{{ product.title }}&lt;/a&gt;</code></pre></div>
-                        <p>Check your breadcrumbs and "next product" links after this change. Some themes use the collection in the address to build them.</p>
+      <p>Check your breadcrumbs and "next product" links after this change. Some themes use the collection in the address to build them.</p>
+      <h3>7. Check filters and page numbers</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Sorting and filtering create many addresses for the same list. Products on page 2 and beyond still need to be found.</li>
+      <li><strong>How to check:</strong> Go to page 2 of a large collection. It should have its own address, such as <code>?page=2</code>, and its canonical tag should point to itself. If you use "load more" or endless scrolling, check that the page source still contains a normal link to the next page.</li>
+      <li><strong>How to fix:</strong> Ask for real links behind the button. Google <a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" target="_blank" rel="noopener noreferrer">does not click buttons</a>, and it advises against naming page 1 as the main version of every page. For sorted lists, check your <code>/robots.txt</code> for a <code>sort_by</code> rule before adding your own.</li>
+      </ul>
 
-                        <h3>7. Check filters and page numbers</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Sorting and filtering create many addresses for the same list. Products on page 2 and beyond still need to be found.</li>
-                        <li><strong>How to check:</strong> Go to page 2 of a large collection. It should have its own address, such as <code>?page=2</code>, and its canonical tag should point to itself. If you use "load more" or endless scrolling, check that the page source still contains a normal link to the next page.</li>
-                        <li><strong>How to fix:</strong> Ask for real links behind the button. Google <a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" target="_blank" rel="noopener noreferrer">does not click buttons</a>, and it advises against naming page 1 as the main version of every page. For sorted lists, check your <code>/robots.txt</code> for a <code>sort_by</code> rule before adding your own.</li>
-                        </ul>
+      <h2 id="links">Redirects and links</h2>
+      <h3>8. Redirect old addresses</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> When an address changes, visitors and Google need to be sent to the new one.</li>
+      <li><strong>How to check:</strong> Look at "Not found (404)" in the Page indexing report.</li>
+      <li><strong>How to fix:</strong> Go to Content, then Menus, then URL redirects. Send each old address to its closest match, not to the homepage. You can import many at once from a spreadsheet file (CSV).</li>
+      </ul>
+      <p>Shopify only redirects an address that no longer loads, and a few paths such as <code>/collections/all</code> cannot be redirected. See the <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect" target="_blank" rel="noopener noreferrer">redirect guide</a>. When you edit the address of a page, keep <a href="https://help.shopify.com/en/manual/online-store/add-edit-pages" target="_blank" rel="noopener noreferrer">Create a URL redirect</a> ticked.</p>
+      <p>I moved SpiceZen, an Australian store with more than 300 products, from BigCommerce to Shopify. On a move that size, build the list of old and new addresses before launch day. My <a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce migration guide</a> covers the order of work.</p>
+      <h3>9. Make sure every important page has a link</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Google finds pages by following links. It recommends that every page you care about has <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener noreferrer">at least one link from another page</a> on your site.</li>
+      <li><strong>How to check:</strong> Start at the homepage and try to reach each main collection and a few less popular products by clicking.</li>
+      <li><strong>How to fix:</strong> Add key collections to your menu, link guides to the products they mention, and put every product in at least one collection that shoppers can reach. Use words that describe the page, such as "linen shirts", instead of "click here".</li>
+      </ul>
 
-                        <h2 id="links">Redirects and links</h2>
-
-                        <h3>8. Redirect old addresses</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> When an address changes, visitors and Google need to be sent to the new one.</li>
-                        <li><strong>How to check:</strong> Look at "Not found (404)" in the Page indexing report.</li>
-                        <li><strong>How to fix:</strong> Go to Content, then Menus, then URL redirects. Send each old address to its closest match, not to the homepage. You can import many at once from a spreadsheet file (CSV).</li>
-                        </ul>
-                        <p>Shopify only redirects an address that no longer loads, and a few paths such as <code>/collections/all</code> cannot be redirected. See the <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect" target="_blank" rel="noopener noreferrer">redirect guide</a>. When you edit the address of a page, keep <a href="https://help.shopify.com/en/manual/online-store/add-edit-pages" target="_blank" rel="noopener noreferrer">Create a URL redirect</a> ticked.</p>
-                        <p>I moved SpiceZen, an Australian store with more than 300 products, from BigCommerce to Shopify. On a move that size, build the list of old and new addresses before launch day. My <a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce migration guide</a> covers the order of work.</p>
-
-                        <h3>9. Make sure every important page has a link</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Google finds pages by following links. It recommends that every page you care about has <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener noreferrer">at least one link from another page</a> on your site.</li>
-                        <li><strong>How to check:</strong> Start at the homepage and try to reach each main collection and a few less popular products by clicking.</li>
-                        <li><strong>How to fix:</strong> Add key collections to your menu, link guides to the products they mention, and put every product in at least one collection that shoppers can reach. Use words that describe the page, such as "linen shirts", instead of "click here".</li>
-                        </ul>
-
-                        <h2 id="structured-data">Structured data</h2>
-                        <p>Structured data is a block of code that states facts about a page, such as price and stock, in a format Google can read. It can earn richer search listings, but does not guarantee them.</p>
-
-                        <h3>10. Check your product data</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> For a page that sells a product, Google requires <a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing" target="_blank" rel="noopener noreferrer">a name, an image, a price and a currency</a>. Stock, brand, barcode, delivery and returns details are recommended.</li>
-                        <li><strong>How to check:</strong> Put a product address into Google's <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Rich Results Test</a>. Compare the price and stock with what the page shows.</li>
-                        <li><strong>How to fix:</strong> Fill in missing details on the product in Shopify first. If the theme outputs nothing, add the code below to the main product section, in the <code>sections</code> folder.</li>
-                        </ul>
-                        <div class="post-code" role="region" aria-label="Product structured data for the main product section"><pre><code>&lt;script type="application/ld+json"&gt;
+      <h2 id="structured-data">Structured data</h2>
+      <p>Structured data is a block of code that states facts about a page, such as price and stock, in a format Google can read. It can earn richer search listings, but does not guarantee them.</p>
+      <h3>10. Check your product data</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> For a page that sells a product, Google requires <a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing" target="_blank" rel="noopener noreferrer">a name, an image, a price and a currency</a>. Stock, brand, barcode, delivery and returns details are recommended.</li>
+      <li><strong>How to check:</strong> Put a product address into Google's <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Rich Results Test</a>. Compare the price and stock with what the page shows.</li>
+      <li><strong>How to fix:</strong> Fill in missing details on the product in Shopify first. If the theme outputs nothing, add the code below to the main product section, in the <code>sections</code> folder.</li>
+      </ul>
+      <div class="code" data-lang="Liquid"><pre><code>&lt;script type="application/ld+json"&gt;
   {{ product | structured_data }}
 &lt;/script&gt;</code></pre></div>
-                        <p>Shopify's <a href="https://shopify.dev/docs/api/liquid/filters/structured_data" target="_blank" rel="noopener noreferrer">structured_data filter</a> builds this from your product, including its variants. Dawn and Horizon, two of Shopify's free themes, already use it. Test any custom product templates too.</p>
+      <p>Shopify's <a href="https://shopify.dev/docs/api/liquid/filters/structured_data" target="_blank" rel="noopener noreferrer">structured_data filter</a> builds this from your product, including its variants. Dawn and Horizon, two of Shopify's free themes, already use it. Test any custom product templates too.</p>
+      <h3>11. Remove duplicate data and check your reviews</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> A theme, a review app and an SEO app can each describe the same product. If they disagree on price or rating, Google gets mixed facts.</li>
+      <li><strong>How to check:</strong> In the Rich Results Test, see whether the same product appears more than once with different details.</li>
+      <li><strong>How to fix:</strong> Choose one source for price and stock, and switch the others off in their app settings. Only mark up genuine reviews that shoppers can see on the page. Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/review-snippet" target="_blank" rel="noopener noreferrer">review rules</a> also require you to disclose reviews given in return for a reward.</li>
+      </ul>
+      <h3>12. Add business and breadcrumb data</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Organization data tells Google your name, logo and social profiles. Breadcrumb data shows where a page sits in your store.</li>
+      <li><strong>How to check:</strong> View the page source of your homepage and search for "Organization". On a product page, search for "BreadcrumbList".</li>
+      <li><strong>How to fix:</strong> Check your theme's header section for organization data, and fill in your logo and social links in the theme settings. For breadcrumbs, ask a developer to match the data to the trail shoppers see. Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/breadcrumb" target="_blank" rel="noopener noreferrer">breadcrumb page</a> has the format.</li>
+      </ul>
 
-                        <h3>11. Remove duplicate data and check your reviews</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> A theme, a review app and an SEO app can each describe the same product. If they disagree on price or rating, Google gets mixed facts.</li>
-                        <li><strong>How to check:</strong> In the Rich Results Test, see whether the same product appears more than once with different details.</li>
-                        <li><strong>How to fix:</strong> Choose one source for price and stock, and switch the others off in their app settings. Only mark up genuine reviews that shoppers can see on the page. Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/review-snippet" target="_blank" rel="noopener noreferrer">review rules</a> also require you to disclose reviews given in return for a reward.</li>
-                        </ul>
+      <h2 id="titles">Titles and images</h2>
+      <h3>13. Write clear titles and descriptions</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> They help people decide whether to click your result.</li>
+      <li><strong>How to check:</strong> Look for titles that are missing, repeated or just a product code. Start with your best sellers.</li>
+      <li><strong>How to fix:</strong> Edit the search engine listing on each product, collection or page. Shopify <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords" target="_blank" rel="noopener noreferrer">suggests 60 characters or fewer for titles</a>. Name the product and the detail that sets it apart. Google has <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer">no fixed length for descriptions</a> and often shows text from the page instead, so put the useful facts there too.</li>
+      </ul>
+      <h3>14. Describe your images</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Alt text is a short written description of an image. Screen readers read it aloud, and Google uses it to understand the picture.</li>
+      <li><strong>How to check:</strong> Open your top products in Shopify, click each image and look at its alt text.</li>
+      <li><strong>How to fix:</strong> Write what the image shows, such as "Blue cotton crew neck t-shirt, front view". Do not fill it with search terms. For new photos, use a <a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener noreferrer">short, descriptive file name</a>.</li>
+      </ul>
 
-                        <h3>12. Add business and breadcrumb data</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Organization data tells Google your name, logo and social profiles. Breadcrumb data shows where a page sits in your store.</li>
-                        <li><strong>How to check:</strong> View the page source of your homepage and search for "Organization". On a product page, search for "BreadcrumbList".</li>
-                        <li><strong>How to fix:</strong> Check your theme's header section for organization data, and fill in your logo and social links in the theme settings. For breadcrumbs, ask a developer to match the data to the trail shoppers see. Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/breadcrumb" target="_blank" rel="noopener noreferrer">breadcrumb page</a> has the format.</li>
-                        </ul>
+      <h2 id="speed">Speed and mobile</h2>
+      <h3>15. Check Core Web Vitals</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> These are Google's three measures of how a page feels to real visitors. Google <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener noreferrer">recommends good scores</a>.</li>
+      <li><strong>How to check:</strong> Open the Core Web Vitals report in Search Console, or test a page in <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a>.</li>
+      <li><strong>How to fix:</strong> Use the table to find the likely cause.</li>
+      </ul>
+      <div class="table-box"><table class="table stack">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Good score</th><th scope="col">Where to look first</th></tr></thead>
+      <tbody>
+      <tr><td>LCP: when the largest item appears</td><td data-label="Good score">Within 2.5 seconds</td><td data-label="Where to look first">Oversized or lazy-loaded main image</td></tr>
+      <tr><td>INP: how fast the page reacts to a tap</td><td data-label="Good score">Under 200 milliseconds</td><td data-label="Where to look first">Scripts from apps, chat and tracking</td></tr>
+      <tr><td>CLS: how much the page jumps</td><td data-label="Good score">Under 0.1</td><td data-label="Where to look first">Images without set sizes, late banners</td></tr>
+      </tbody></table></div>
+      <p>In theme code, load images with <a href="https://shopify.dev/docs/api/liquid/filters/image_tag" target="_blank" rel="noopener noreferrer">image_url and image_tag</a>. Together they set the width and height, offer several sizes, and let Shopify choose a suitable file format. My <a href="/blog/shopify-speed-optimization-guide">speed guide</a> goes further.</p>
+      <h3>16. Compare mobile with desktop</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> Google <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing" target="_blank" rel="noopener noreferrer">indexes the mobile version</a> of your site. Text that exists only on desktop may be missed.</li>
+      <li><strong>How to check:</strong> Open a product on your phone and on a computer. Compare the description, headings, reviews and links.</li>
+      <li><strong>How to fix:</strong> Put the same content on both. Tabs and accordions are fine, as long as the text is already in the page and not fetched after a tap.</li>
+      </ul>
 
-                        <h2 id="titles">Titles and images</h2>
+      <h2 id="ai">Google's AI results</h2>
+      <h3>17. Confirm you are included in AI features</h3>
+      <ul>
+      <li><strong>Why it matters:</strong> AI Overviews and AI Mode can show product listings. Your pages need to be indexed and allowed to show a text preview in search. There is no special markup to add, according to <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">Google's AI guide</a>.</li>
+      <li><strong>How to check:</strong> In Search Console, open Settings, then Search generative AI. Sites are <a href="https://support.google.com/webmasters/answer/16908024" target="_blank" rel="noopener noreferrer">included by default</a>.</li>
+      <li><strong>How to fix:</strong> Choose Include if someone switched it off. Then keep product details accurate and consider a Google Merchant Center feed, which Google says can help products appear.</li>
+      </ul>
 
-                        <h3>13. Write clear titles and descriptions</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> They help people decide whether to click your result.</li>
-                        <li><strong>How to check:</strong> Look for titles that are missing, repeated or just a product code. Start with your best sellers.</li>
-                        <li><strong>How to fix:</strong> Edit the search engine listing on each product, collection or page. Shopify <a href="https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords" target="_blank" rel="noopener noreferrer">suggests 60 characters or fewer for titles</a>. Name the product and the detail that sets it apart. Google has <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer">no fixed length for descriptions</a> and often shows text from the page instead, so put the useful facts there too.</li>
-                        </ul>
+      <h2 id="skip">What you can skip</h2>
+      <ul>
+      <li><strong>FAQ markup for Google.</strong> Google <a href="https://developers.google.com/search/updates" target="_blank" rel="noopener noreferrer">stopped showing FAQ rich results on 7 May 2026</a>. Keep answers that help shoppers.</li>
+      <li><strong>An llms.txt file for Google.</strong> Google Search <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">does not use it</a>. It neither helps nor harms you there.</li>
+      <li><strong>Sitemap priority values.</strong> Google <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener noreferrer">ignores them</a>.</li>
+      <li><strong>Crawl budget, for most stores.</strong> Google's advice is aimed at <a href="https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget" target="_blank" rel="noopener noreferrer">very large or fast-changing sites</a>.</li>
+      </ul>
 
-                        <h3>14. Describe your images</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Alt text is a short written description of an image. Screen readers read it aloud, and Google uses it to understand the picture.</li>
-                        <li><strong>How to check:</strong> Open your top products in Shopify, click each image and look at its alt text.</li>
-                        <li><strong>How to fix:</strong> Write what the image shows, such as "Blue cotton crew neck t-shirt, front view". Do not fill it with search terms. For new photos, use a <a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener noreferrer">short, descriptive file name</a>.</li>
-                        </ul>
+      <h2 id="when">When to run the checklist</h2>
+      <ul>
+      <li><strong>Once a month:</strong> checks 1 and 15.</li>
+      <li><strong>After a theme change or a new SEO or review app:</strong> checks 3 to 7 and 10 to 12.</li>
+      <li><strong>Before and after a platform or domain move:</strong> the whole list, starting with redirects.</li>
+      </ul>
+      <p>Write down the date and what you changed.</p>
 
-                        <h2 id="speed">Speed and mobile</h2>
-
-                        <h3>15. Check Core Web Vitals</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> These are Google's three measures of how a page feels to real visitors. Google <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener noreferrer">recommends good scores</a>.</li>
-                        <li><strong>How to check:</strong> Open the Core Web Vitals report in Search Console, or test a page in <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a>.</li>
-                        <li><strong>How to fix:</strong> Use the table to find the likely cause.</li>
-                        </ul>
-                        <div class="post-table"><table>
-                        <thead><tr><th>Measure</th><th>Good score</th><th>Where to look first</th></tr></thead>
-                        <tbody>
-                        <tr><td>LCP: when the largest item appears</td><td>Within 2.5 seconds</td><td>Oversized or lazy-loaded main image</td></tr>
-                        <tr><td>INP: how fast the page reacts to a tap</td><td>Under 200 milliseconds</td><td>Scripts from apps, chat and tracking</td></tr>
-                        <tr><td>CLS: how much the page jumps</td><td>Under 0.1</td><td>Images without set sizes, late banners</td></tr>
-                        </tbody></table></div>
-                        <p>In theme code, load images with <a href="https://shopify.dev/docs/api/liquid/filters/image_tag" target="_blank" rel="noopener noreferrer">image_url and image_tag</a>. Together they set the width and height, offer several sizes, and let Shopify choose a suitable file format. My <a href="/blog/shopify-speed-optimization-guide">speed guide</a> goes further.</p>
-
-                        <h3>16. Compare mobile with desktop</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> Google <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing" target="_blank" rel="noopener noreferrer">indexes the mobile version</a> of your site. Text that exists only on desktop may be missed.</li>
-                        <li><strong>How to check:</strong> Open a product on your phone and on a computer. Compare the description, headings, reviews and links.</li>
-                        <li><strong>How to fix:</strong> Put the same content on both. Tabs and accordions are fine, as long as the text is already in the page and not fetched after a tap.</li>
-                        </ul>
-
-                        <h2 id="ai">Google's AI results</h2>
-
-                        <h3>17. Confirm you are included in AI features</h3>
-                        <ul>
-                        <li><strong>Why it matters:</strong> AI Overviews and AI Mode can show product listings. Your pages need to be indexed and allowed to show a text preview in search. There is no special markup to add, according to <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">Google's AI guide</a>.</li>
-                        <li><strong>How to check:</strong> In Search Console, open Settings, then Search generative AI. Sites are <a href="https://support.google.com/webmasters/answer/16908024" target="_blank" rel="noopener noreferrer">included by default</a>.</li>
-                        <li><strong>How to fix:</strong> Choose Include if someone switched it off. Then keep product details accurate and consider a Google Merchant Center feed, which Google says can help products appear.</li>
-                        </ul>
-
-                        <h2 id="skip">What you can skip</h2>
-                        <ul>
-                        <li><strong>FAQ markup for Google.</strong> Google <a href="https://developers.google.com/search/updates" target="_blank" rel="noopener noreferrer">stopped showing FAQ rich results on 7 May 2026</a>. Keep answers that help shoppers.</li>
-                        <li><strong>An llms.txt file for Google.</strong> Google Search <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">does not use it</a>. It neither helps nor harms you there.</li>
-                        <li><strong>Sitemap priority values.</strong> Google <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener noreferrer">ignores them</a>.</li>
-                        <li><strong>Crawl budget, for most stores.</strong> Google's advice is aimed at <a href="https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget" target="_blank" rel="noopener noreferrer">very large or fast-changing sites</a>.</li>
-                        </ul>
-
-                        <h2 id="when">When to run the checklist</h2>
-                        <ul>
-                        <li><strong>Once a month:</strong> checks 1 and 15.</li>
-                        <li><strong>After a theme change or a new SEO or review app:</strong> checks 3 to 7 and 10 to 12.</li>
-                        <li><strong>Before and after a platform or domain move:</strong> the whole list, starting with redirects.</li>
-                        </ul>
-                        <p>Write down the date and what you changed.</p>
-                    </div>
-
-                    <div class="post-cta">
-                        <h2>Found something you cannot fix yourself?</h2>
-                        <p>Book a free 30-minute call. We will look at your store together and you will leave knowing what needs doing, and what does not.</p>
-                        <a href="/#schedule" class="btn-primary">Book a Call</a>
-                    </div>
-
-                                                            <section class="related-reading" aria-labelledby="related-reading-title">
-                        <div class="related-reading-header">
-                            <p class="related-reading-kicker">Continue reading</p>
-                            <h2 id="related-reading-title">Related Shopify Guides</h2>
-                            <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
-                        </div>
-                        <div class="related-reading-grid">
-                            <a href="/blog/common-shopify-issues-and-fixes" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>5 Critical Shopify Issues That Are Killing Your Sales (And How a Developer Fixes Them)</strong>
-                            </a>
-                            <a href="/blog/shopify-cro-playbook" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify CRO Playbook: How to Double Your Conversion Rate (1% to 2%+)</strong>
-                            </a>
-                            <a href="/blog/shopify-speed-optimization-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Why Is My Shopify Store Slow? Find the Cause and Fix It</strong>
-                            </a>
-                            <a href="/blog/bigcommerce-to-shopify-migration-guide" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>BigCommerce to Shopify Migration: The Complete 2026 Guide</strong>
-                            </a>
-                        </div>
-                    </section>
-                </article>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+      <div class="article-end"><h2>Get help with what you cannot fix yourself</h2><p>Book a free 30-minute call. We will look at your store together and you will leave knowing what needs doing, and what does not.</p><div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div></div>
     </div>
-
-    <!-- Reusing the main project script -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+  <!-- related:start -->
+  <section class="wrap related" aria-label="Related guides and work">
+    <div>
+      <h2>Read next</h2>
+      <ul class="related-list">
+        <li><a href="/blog/shopify-speed-optimization-guide"><span><strong>Why is my Shopify store slow? Find the cause and fix it</strong><span>Speed and SEO, 10 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-technical-audit-guide"><span><strong>Shopify technical audit checklist: speed, SEO and apps</strong><span>Speed and SEO, 6 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/blog/shopify-customer-accounts-migration-guide"><span><strong>Shopify customer accounts: how to leave the legacy version</strong><span>Checkout and apps, 5 min read</span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>See a real project</h2>
+      <a class="related-case" href="/spicezen-bigcommerce-to-shopify"><span class="frame"><img class="shot" src="/work/spicezen-cover.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><strong>SpiceZen: from BigCommerce to Shopify</strong><span>More than 300 products and 10,000 customer records moved, with order history.</span></a>
+    </div>
+  </section>
+  <!-- related:end -->
+</article>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
 </html>

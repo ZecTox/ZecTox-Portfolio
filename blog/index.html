@@ -1,1284 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin>
-    <title>Shopify Blog: Technical Guides and Growth Insights</title>
-    <link href="/styles.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome is icon-only: load it without blocking first paint -->
-    <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-solid-900.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/webfonts/fa-brands-400.woff2" crossorigin>
-    <noscript><link rel="stylesheet" href="/css/all.min.css"></noscript>
-    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/src/tejas_website_image.webp" sizes="any" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Deep-dive Shopify guides on performance, migrations, checkout extensibility, SEO and conversion, written from real client work by Tejas Kedare.">
-    <meta name="keywords"
-        content="Shopify Blog, E-commerce Tips, Shopify Development Guide, Speed Optimization, Liquid Programming">
-    <link rel="canonical" href="https://zectox.is-a.dev/blog">
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Tejas Kedare — Shopify Developer">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://zectox.is-a.dev/blog">
-    <meta property="og:title" content="Shopify Blog: Technical Guides and Growth Insights">
-    <meta property="og:description"
-        content="Deep-dive Shopify guides on performance, migrations, checkout extensibility, SEO and conversion, written from real client work by Tejas Kedare.">
-    <meta property="og:image" content="https://zectox.is-a.dev/og-image.jpg">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://zectox.is-a.dev/blog">
-    <meta name="twitter:title" content="Shopify Blog: Technical Guides and Growth Insights">
-    <meta name="twitter:description"
-        content="Deep-dive Shopify guides on performance, migrations, checkout extensibility, SEO and conversion, written from real client work by Tejas Kedare.">
-    <meta name="twitter:image" content="https://zectox.is-a.dev/og-image.jpg">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://zectox.is-a.dev/blog#collection",
-      "isPartOf": { "@id": "https://zectox.is-a.dev/#website" },
-      "name": "Shopify Blog: Technical Guides and Growth Insights",
-      "url": "https://zectox.is-a.dev/blog",
-      "description": "Deep-dive Shopify guides on performance, migrations, checkout extensibility, SEO and conversion, written from real client work by Tejas Kedare."
-    }
-    </script>
-    
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
-    <!-- End Google Tag Manager -->
+<!-- shell:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Apply the saved theme before first paint, so dark-mode visitors never see a white flash. */
+  (function () {
+    var dark;
+    try { dark = localStorage.getItem('nightMode'); } catch (e) { dark = null; }
+    if (dark === null) dark = String(matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark === 'true' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/ui/main.js"></script>
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<meta name="author" content="Tejas Kedare">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N8KD9MB7');</script>
+<!-- /shell:head -->
+<title>Shopify Guides: Figma Builds, Costs, Speed and Migration</title>
+<meta name="description" content="Plain-English Shopify guides on hiring and costs, Figma to Shopify builds, migration, speed, checkout and AI, written by a freelance Shopify developer.">
+<link rel="canonical" href="https://zectox.is-a.dev/blog">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shopify Guides: Figma Builds, Costs, Speed and Migration">
+<meta property="og:description" content="Plain-English Shopify guides on hiring and costs, Figma to Shopify builds, migration, speed, checkout and AI, written by a freelance Shopify developer.">
+<meta property="og:url" content="https://zectox.is-a.dev/blog">
+<meta property="og:image" content="https://zectox.is-a.dev/og-image.jpg">
+<meta property="og:site_name" content="Tejas Kedare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Guides: Figma Builds, Costs, Speed and Migration">
+<meta name="twitter:description" content="Plain-English Shopify guides on hiring and costs, Figma to Shopify builds, migration, speed, checkout and AI, written by a freelance Shopify developer.">
+<meta name="twitter:image" content="https://zectox.is-a.dev/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://zectox.is-a.dev/blog#collection",
+  "isPartOf": {
+    "@id": "https://zectox.is-a.dev/#website"
+  },
+  "name": "Shopify guides",
+  "url": "https://zectox.is-a.dev/blog",
+  "description": "Plain-English Shopify guides on hiring and costs, Figma to Shopify builds, migration, speed, checkout and AI, written by a freelance Shopify developer."
+}
+</script>
 </head>
-
 <body>
-    <script>
-      /* Apply the saved colour scheme before first paint, so dark-mode visitors
-         never see a flash of the light theme. Runs before the page is painted
-         because the parser has not reached any visible markup yet. */
-      (function () {
-        try {
-          var saved = localStorage.getItem("nightMode");
-          var dark =
-            saved === null
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              : saved === "true";
-          if (dark) document.body.classList.add("night-mode");
-        } catch (e) {}
-      })();
-    </script>
-
-    <div class="page-transition-curtain"></div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <div class="shopify-dashboard">
-        <!-- Mobile Overlay -->
-        <div class="mobile-overlay" id="mobileOverlay"></div>
-
-        <!-- Sidebar -->
-                                <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="night-mode-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="nightModeToggle" aria-label="Toggle Night Mode">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">Night Mode</span>
-                </div>
-            </div>
-
-            <div class="nav-section">
-                <a href="/" class="nav-item">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="/#experience" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Experience</span>
-                </a>
-                <a href="/#projects" class="nav-item">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Stores</span>
-                </a>
-                <a href="/figma-to-shopify" class="nav-item">
-                    <i class="fas fa-code"></i>
-                    <span>Figma to Shopify</span>
-                </a>
-                <a href="/#services" class="nav-item">
-                    <i class="fas fa-route"></i>
-                    <span>Services</span>
-                </a>
-                <a href="/blog" class="nav-item active">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="/#contact" class="nav-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="swup" class="main-content transition-fade">
-            <!-- Header -->
-                                                <header class="header">
-          <!-- Mobile Hamburger Menu -->
-          <button
-            class="mobile-menu-toggle"
-            id="mobileMenuToggle"
-            aria-label="Toggle mobile menu"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <div class="header-left">
-            <a href="/#overview" class="brand-lockup">
-              <span id="page-title" class="brand-title">Tejas Kedare</span>
-              <span class="brand-subtitle">Shopify Developer Portfolio</span>
-            </a>
-            <nav class="desktop-nav" aria-label="Primary">
-              <a
-                href="/#overview"
-                class="nav-item desktop-nav-link"
-                data-section="overview"
-                >Overview</a
-              >
-              <a
-                href="/#projects"
-                class="nav-item desktop-nav-link"
-                data-section="projects"
-                >Work</a
-              >
-              <a
-                href="/#services"
-                class="nav-item desktop-nav-link"
-                data-section="services"
-                >Services</a
-              >
-              <a
-                href="/#process"
-                class="nav-item desktop-nav-link"
-                data-section="process"
-                >How I Work</a
-              >
-              <a
-                href="/#testimonials"
-                class="nav-item desktop-nav-link"
-                data-section="testimonials"
-                >Testimonials</a
-              >
-              <a href="/blog" class="nav-item desktop-nav-link active" aria-current="true">Blog</a>
-              <a
-                href="/#contact"
-                class="nav-item desktop-nav-link"
-                data-section="contact"
-                >Contact</a
-              >
-            </nav>
-          </div>
-          <div class="header-right">
-            <button
-              class="theme-toggle-button"
-              id="themeToggleButton"
-              type="button"
-              aria-label="Toggle Night Mode"
-              aria-pressed="false"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <a class="btn-primary header-cta" href="/#schedule">
-              <i class="fas fa-calendar-check"></i>
-              Book a Call
-            </a>
-          </div>
-        </header>
-
-            <div class="content-wrapper">
-                <section class="content-section">
-                    <!-- Blog Hero -->
-                    <div class="blog-hero">
-                        <h1>Insights & Guides</h1>
-                        <p>Current Shopify updates, technical implementation guides, and practical e-commerce growth strategies</p>
-                    </div>
-
-                    <div class="section-title">
-                        <h2>Latest Articles</h2>
-                    </div>
-
-                    <div class="search-container blog-search" role="search">
-                        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Search articles..." aria-label="Search articles" autocomplete="off">
-                        <button type="button" id="blogSearchBtn" class="btn-primary blog-search-btn">
-                            <i class="fas fa-search" aria-hidden="true"></i> Search
-                        </button>
-                    </div>
-                    <div class="blog-topics" role="group" aria-label="Browse articles by topic">
-                        <button type="button" class="filter-chip is-active" data-blog-topic="" aria-pressed="true">All</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Figma" aria-pressed="false">Figma</button>
-                        <button type="button" class="filter-chip" data-blog-topic="AI" aria-pressed="false">AI</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Migration" aria-pressed="false">Migration</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Checkout" aria-pressed="false">Checkout</button>
-                        <button type="button" class="filter-chip" data-blog-topic="SEO" aria-pressed="false">SEO</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Speed" aria-pressed="false">Speed</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Apps" aria-pressed="false">Apps</button>
-                        <button type="button" class="filter-chip" data-blog-topic="Theme" aria-pressed="false">Themes</button>
-                    </div>
-                    <p class="blog-search-status" id="blogSearchStatus" role="status"></p>
-
-                    <div class="projects-grid" id="blogGrid">
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/figma-to-shopify-cost">
-                            <div class="project-image">
-                                <img src="/blog/images/figma_to_shopify_cost_banner.webp" alt="Illustration of a Figma to Shopify quote broken into sections" width="1200" height="630" fetchpriority="high" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Figma to Shopify Cost: Real Prices and What Drives Them</h3>
-                                    <span class="project-status active badge-brand">Pricing</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Published prices from $500 to $25,000, why the gap is so wide, and a checklist for comparing two quotes.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Figma</span>
-                                    <span class="tag">Pricing</span>
-                                    <span class="tag">Custom Themes</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    See the Prices
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/figma-to-shopify-guide">
-                            <div class="project-image">
-                                <img src="/blog/images/figma_to_shopify_guide_banner.webp" alt="Figma frames turning into Shopify theme sections" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>How to Convert Figma to Shopify: A Step-by-Step Guide</h3>
-                                    <span class="project-status active badge-brand">Step by Step</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>The process I use on real builds: a file checklist, how frames become sections, and a complete section you can copy.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Figma</span>
-                                    <span class="tag">Liquid</span>
-                                    <span class="tag">Custom Themes</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read the Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-menu-sparkle-animation">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_menu_sparkle_animation_banner.webp" alt="A Shopify menu with stars twinkling around one link" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Add a Sparkle Animation to a Shopify Menu Link (No App)</h3>
-                                    <span class="project-status active badge-brand">Tutorial</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Draw attention to one seasonal link with a few lines of CSS. Live demo, full code and a theme editor setting.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Themes</span>
-                                    <span class="tag">CSS</span>
-                                    <span class="tag">Navigation</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Get the Code
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-deadlines-2027-checklist">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_deadlines_2027_checklist_banner.webp" alt="Calendar of Shopify platform deadlines for early 2027" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Deadlines 2027: What to Fix Before March</h3>
-                                    <span class="project-status active badge-brand">Time-sensitive</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Apps can be removed from your store on January 15 and script tags stop on March 1. The dates that matter and what to check.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Platform Updates</span>
-                                    <span class="tag">Apps</span>
-                                    <span class="tag">2027</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    See the Deadlines
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-customer-accounts-migration-guide">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_customer_accounts_migration_guide_banner.webp" alt="Passwordless Shopify customer account sign-in with a one-time code" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Customer Accounts: Legacy Upgrade Guide</h3>
-                                    <span class="project-status active badge-brand">Migration</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Find what depends on the old login pages, test the new accounts safely, and switch with a 30-day fallback.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Customer Accounts</span>
-                                    <span class="tag">Migration</span>
-                                    <span class="tag">Checkout</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Upgrade Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-horizon-vs-dawn-2027">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_horizon_vs_dawn_2027_banner.webp" alt="Diagram comparing Dawn sections with Horizon nested theme blocks" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Horizon vs Dawn: Should You Migrate in 2027?</h3>
-                                    <span class="project-status active badge-brand">Comparison</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>A comparison based on the current source code of both themes, with clear reasons to stay or to move.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Themes</span>
-                                    <span class="tag">Horizon</span>
-                                    <span class="tag">Dawn</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Comparison
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-enquiry-pages-group-orders-gifting">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_enquiry_pages_group_orders_gifting_banner.webp" alt="Enquiry form and chat conversation side by side" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Enquiry Pages for Group Orders and Gifting</h3>
-                                    <span class="project-status active badge-brand">Case Study</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Two real stores, two opposite ways to win large custom orders: a five-step form and a prepared WhatsApp chat.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Conversion</span>
-                                    <span class="tag">Forms</span>
-                                    <span class="tag">Case Study</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Case Study
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-scripttag-deprecation-migration-guide-2026">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_scripttag_deprecation_2026_banner.webp" alt="Shopify Script Tag deprecation 2026" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Script Tags Stop on March 1, 2027: Migration Guide</h3>
-                                    <span class="project-status active badge-red">Urgent</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>New script tags are already blocked and existing ones stop loading on March 1, 2027. How to move to Web Pixels and app embeds, with code examples.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Script Tags</span>
-                                    <span class="tag">Web Pixels</span>
-                                    <span class="tag">Migration</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Migration Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-sidekick-ai-guide-2026">
-                            <div class="project-image">
-                                <img src="/blog/images/shopify_sidekick_ai_2026_banner.webp" alt="Shopify Sidekick AI in 2026" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Sidekick and Magic: Which AI Tools Are Worth Using</h3>
-                                    <span class="project-status active badge-brand">New Guide</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Which Shopify AI tools to use for copy, images, reports, theme blocks and bulk edits, what plan and language you need, and what to check before you publish.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Sidekick AI</span>
-                                    <span class="tag">Store Management</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Full Review
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-agentic-storefronts-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_agentic_storefronts_2026_banner.webp" alt="Shopify Agentic Storefronts in 2026" loading="lazy" width="1024" height="1024" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>How to Sell in ChatGPT, Gemini and Copilot With Shopify</h3>
-                                    <span class="project-status active badge-brand">Shopify News</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>What Shopify does automatically in ChatGPT, Gemini, Copilot and Meta, what you must set up, plus countries, fees and a product data checklist.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">AI Commerce</span>
-                                    <span class="tag">Shopify News</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Analysis
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: BigCommerce to Shopify Migration Guide -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/bigcommerce-to-shopify-migration-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/bigcommerce_to_shopify_migration_banner.webp" alt="BigCommerce to Shopify Migration Guide 2026" width="640" height="640" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>BigCommerce to Shopify Migration: Complete 2026 Guide</h3>
-                                    <span class="project-status active badge-brand">Case Study</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>How I migrated 300+ products, 10k+ customers, and complex pincode-based shipping from BigCommerce. The complete playbook.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Migration</span>
-                                    <span class="tag">BigCommerce</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Case Study
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Speed Score Dropped 2026 -->
-
-                        <!-- NEW: Custom Shipping Rates Guide -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-custom-shipping-rates-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_custom_shipping_rates_banner.webp" alt="Shopify Custom Shipping Rates Setup" width="640" height="640" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Custom Shipping Rates: Pincode, Weight & Zone Guide</h3>
-                                    <span class="project-status active badge-teal">Practical</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>From flat rates to pincode-level pricing. Step-by-step setup for Indian and Australian Shopify stores with real examples.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Shipping</span>
-                                    <span class="tag">Setup</span>
-                                    <span class="tag">India/AU</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Setup Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Shopify Checkbox Compliance 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_checkbox_compliance_banner.webp" alt="Shopify Pre-Checked Checkbox Removal 2026" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Pre-Checked Checkbox Removal: 2026 Deadline</h3>
-                                    <span class="project-status active badge-red">Critical</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>2026 is the deadline. Learn why US state laws and Google Consent Mode v2 make opt-in mandatory for all Shopify stores.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Compliance</span>
-                                    <span class="tag">Privacy</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Alert
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- NEW: Shopify Metaobjects Guide 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-metaobjects-complete-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_metaobjects_banner.webp" alt="Shopify Metaobjects Complete Developer Guide" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Metaobjects: Complete Developer's Guide</h3>
-                                    <span class="project-status active badge-purple">Deep Dive</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Build size guides, store locators, team pages, and complex content without apps. The definitive Metaobjects guide.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Metaobjects</span>
-                                    <span class="tag">CMS</span>
-                                    <span class="tag">Development</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- NEW: Shopify Functions vs Scripts 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-functions-vs-scripts-migration-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_functions_vs_scripts_banner.webp" alt="Shopify Functions vs Legacy Scripts Migration" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Scripts Stopped Working? Move to Functions</h3>
-                                    <span class="project-status active badge-orange">Technical</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Shopify Scripts stopped running on June 30, 2026. See what replaces each type, which plans can use Functions, and when an existing app is enough.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Migration</span>
-                                    <span class="tag">Functions</span>
-                                    <span class="tag">Plus</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Shopify Combined Listings 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-combined-listings-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_combined_listings_banner.webp" alt="Shopify Combined Listings Guide" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Combined Listings: End of Variant Bloat</h3>
-                                    <span class="project-status active badge-blue">New Feature</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Finally, a native solution for "Separate Colors as Products". How to clean up your catalog architecture in 2026.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Architecture</span>
-                                    <span class="tag">Combined Listings</span>
-                                    <span class="tag">SEO</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- NEW: Shopify Markets vs Multi-Store 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-markets-vs-multistore-architecture-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_markets_vs_multistore_banner.webp" alt="Shopify Markets vs Expansion Stores Architecture" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Markets vs Expansion Stores: Which to Choose</h3>
-                                    <span class="project-status active badge-blue">Architecture</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>One Shopify store with Markets, or a separate store for each country? A clear decision table, current fees, Managed Markets rules and the SEO side.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Strategy</span>
-                                    <span class="tag">Global</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- NEW: Subscription Apps Comparison 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-subscription-apps-comparison-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_subscription_apps_banner.webp" alt="Shopify Subscription Apps Comparison Banner" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Subscription Apps: Recharge vs Bold vs Skio vs Loop</h3>
-                                    <span class="project-status active badge-purple">App Comparison</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Choosing a Shopify subscription app? This comparison covers pricing, checkout integration, migration complexity, and when to use each platform.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Subscriptions</span>
-                                    <span class="tag">App Comparison</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Comparison
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Shopify vs WooCommerce TCO 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-woocommerce-tco-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_woocommerce_tco_banner.webp" alt="Shopify vs WooCommerce TCO 2026 Comparison" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify vs WooCommerce: Real TCO 2026</h3>
-                                    <span class="project-status active badge-green">TCO Analysis</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Beyond "$39 vs free": A 5000-word deep dive into the real Total Cost of Ownership including hosting, plugins, dev time, and hidden costs.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Platform Comparison</span>
-                                    <span class="tag">Cost Analysis</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read TCO Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Shopify vs BigCommerce vs Wix 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-bigcommerce-vs-wix-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_bigcommerce_wix_banner.webp" alt="Shopify vs BigCommerce vs Wix Growth Stage Guide" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify vs BigCommerce vs Wix by Growth Stage</h3>
-                                    <span class="project-status active badge-blue">Platform Selection</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Not which is "best," but which fits YOUR growth stage. From starter MVP to scaling enterprise—the practical decision guide.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Platform Comparison</span>
-                                    <span class="tag">Growth Stage</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Comparison
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- NEW: Shopify vs Magento Ops Reality 2026 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-vs-magento-ops-reality-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_magento_ops_banner_NEW.webp" alt="Shopify vs Magento Operations Reality" width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify vs Magento: The Ops Reality</h3>
-                                    <span class="project-status active badge-orange">Enterprise</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Security patches, maintenance burden, team costs—the real operational comparison for mid-market brands considering replatforming.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Adobe Commerce</span>
-                                    <span class="tag">Replatform</span>
-                                    <span class="tag">Security</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Ops Analysis
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Shop is Slow -->
-
-                        <!-- Article: Theme vs Custom -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-theme-vs-custom-development">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/theme_vs_custom_banner.webp" alt="Theme vs Custom Development"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Theme vs Custom Theme: Which Should You Pay For?</h3>
-                                    <span class="project-status active badge-brand">Strategy</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Free theme, paid theme, page builder, custom sections or a full custom theme? Compare real costs, monthly fees, and what you keep if you leave.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Investment</span>
-                                    <span class="tag">Scaling</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Analysis
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: App Conflicts -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-app-conflicts-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_app_conflicts_banner.webp" alt="Shopify App Conflicts"
-                                    width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify App Audit: Find Conflicts, Cut Costs, Remove Safely</h3>
-                                    <span class="project-status active badge-red">Troubleshooting</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>List every Shopify app and its cost, find the one causing a fault on a copy of your theme, and remove it properly, including leftover code.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Bugs</span>
-                                    <span class="tag">Apps</span>
-                                    <span class="tag">Fixes</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Diagnose Now
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Plus Migration -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-plus-migration-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_plus_migration_banner.webp" alt="Shopify Plus Migration Guide"
-                                    width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Plus Migration: ROI & Checklist</h3>
-                                    <span class="project-status active badge-purple">Enterprise</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Is the $2,500/month fee worth it? Use my ROI calculator and follow the technical migration checklist.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Shopify Plus</span>
-                                    <span class="tag">Enterprise</span>
-                                    <span class="tag">Migration</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    View Checklist
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: CRO Playbook -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-cro-playbook">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_cro_playbook_banner.webp" alt="Shopify CRO Playbook"
-                                    width="1200" height="630" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify CRO Playbook: Double Your Conversion</h3>
-                                    <span class="project-status active badge-brand">Growth</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>From 1% to 2%+. A comprehensive guide to frictionless UX, mobile optimization, and A/B testing strategies.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">CRO</span>
-                                    <span class="tag">Conversion</span>
-                                    <span class="tag">Design</span>
-                                </div>
-                                <div class="btn-secondary btn-block">
-                                    Read Playbook
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- Article: Ultimate Mega Guide (5000+ Words) -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-ultimate-ecommerce-development-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_ultimate_guide_2026_banner.webp" alt="Ultimate Shopify Guide 2026"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Ultimate Shopify Dev Handbook 2026</h3>
-                                    <span class="project-status active badge-teal">Masterclass</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>The definitive 5000+ word guide to scaling on Shopify. Architecture, Speed, AI, and Enterprise Strategy.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Strategy</span>
-                                    <span class="tag">Architecture</span>
-                                    <span class="tag">Scale</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Read Handbook
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Technical SEO Checklist -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-technical-seo-checklist-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_technical_seo_checklist_banner.webp" alt="Shopify Technical SEO Checklist"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Technical SEO Checklist: 17 Checks With Fixes</h3>
-                                    <span class="project-status active badge-teal">SEO</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>A practical Shopify technical SEO checklist: 17 checks for indexing, duplicate URLs, redirects, structured data and speed, each with how to check and fix it.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Google</span>
-                                    <span class="tag">Ranking</span>
-                                    <span class="tag">Technical</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Get Checklist
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Store Launch Checklist -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-store-launch-checklist-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_store_launch_checklist_banner.webp" alt="Shopify Store Launch Checklist"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Fail-Proof Store Launch Checklist</h3>
-                                    <span class="project-status active badge-orange">Launch</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Going live? Don't make rookie mistakes. Verify your payments, shipping, and legal pages before day one.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Beginner</span>
-                                    <span class="tag">Setup</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    View Checklist
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- Article: POS Unified Commerce (Featured 2026) -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-unified-commerce-pos-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_unified_commerce_pos_2026_banner.webp" alt="Shopify Unified Commerce Guide"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Unified Commerce 2026: Shopify POS</h3>
-                                    <span class="project-status active badge-teal">Retail Tech</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Stop saying "Omnichannel". Learn how to merge online and offline into a single source of truth with Shopify POS in 2026.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">POS</span>
-                                    <span class="tag">Retail</span>
-                                    <span class="tag">2026</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Read Article
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Headless (Hydrogen) -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-headless-hydrogen-guide-2026">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_headless_hydrogen_2026_banner.webp" alt="Shopify Headless Hydrogen Guide"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Is Headless Right for You? (2026 Guide)</h3>
-                                    <span class="project-status active badge-teal">Hydrogen</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Sub-second liquid? React-based storefronts? A deep dive into whether you need Shopify Hydrogen's complexity.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Headless</span>
-                                    <span class="tag">React</span>
-                                    <span class="tag">Scale</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Immersive Commerce (AR/3D) -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-immersive-commerce-3d-ar-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_immersive_commerce_ar_3d_banner.webp" alt="Shopify Immersive Commerce Guide"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>The Future is Immersive: 3D & AR</h3>
-                                    <span class="project-status active badge-orange">Future</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Reduce returns by 40% with Augmented Reality. How to use 3D models and Shoppable Video in 2026.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">AR/VR</span>
-                                    <span class="tag">3D</span>
-                                    <span class="tag">Video</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Read Article
-                                </div>
-                            </div>
-                        </a></article>
-                        <!-- Article: AI (Featured) -->
-
-                        <!-- Article: B2B -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-b2b-wholesale-guide-2025">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_b2b_2025_banner.webp" alt="Shopify B2B Wholesale"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify B2B in 2025: Ready for Enterprise?</h3>
-                                    <span class="project-status active badge-brand">Wholesale</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Forget Magento. Discover why enterprise wholesalers are moving to Shopify. A deep dive into Company Profiles and Quantity Breaks.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">B2B</span>
-                                    <span class="tag">Enterprise</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                                <div  class="btn-secondary btn-block"
-                                   >
-                                    Read Article
-                                </div>
-                            </div>
-                        </a></article>
-
-                         <!-- Article: Global Markets -->
-
-                        <!-- Article: How to Hire (Featured) -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/how-to-hire-shopify-developer-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/how-to-hire-shopify-developer-guide.webp"
-                                    alt="How to Hire Shopify Developer" width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>How to Hire an Expert Shopify Developer in 2025</h3>
-                                    <span class="project-status active">Guide</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Don't waste money on bad code. Learn how to identify and hire a top-tier Shopify
-                                        developer. Includes skill checklist and cost guide.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Hiring</span>
-                                    <span class="tag">Guide</span>
-                                    <span class="tag">2025</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Technical Audit -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-technical-audit-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify-technical-audit-guide.webp" alt="Shopify Technical Audit"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>The Comprehensive Shopify Technical Audit Checklist</h3>
-                                    <span class="project-status active">New</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Is your store losing sales due to hidden bugs? Complete this 2025 technical audit
-                                        checklist to fix speed, SEO, and functionality issues.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Audit</span>
-                                    <span class="tag">Technical</span>
-                                    <span class="tag">Checklist</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Start Audit
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article 1 (Featured) -->
-
-                        <!-- Article 2 -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-admin-down-login-issues">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_down_banner.webp" alt="Shopify Admin Down"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Is Shopify Down? Admin Login Issues Reported (Live Updates)</h3>
-                                    <span class="project-status active badge-red">Breaking</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Merchants are reporting admin login issues and 500 errors today. Check live
-                                        status, troubleshooting steps, and fixes here.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Outage</span>
-                                    <span class="tag">Status</span>
-                                    <span class="tag">Fixes</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Read Updates
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Checkout Extensibility -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-checkout-extensibility-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/checkout_extensibility_banner.webp" alt="Shopify Checkout Extensibility"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Shopify Checkout Customisation: What Each Plan Allows</h3>
-                                    <span class="project-status active">New</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>See which Shopify checkout changes work on standard plans, which need Shopify Plus, and whether to use the checkout editor, an app, Functions or a web pixel.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Checkout</span>
-                                    <span class="tag">Plus</span>
-                                    <span class="tag">Migration</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Read Guide
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Shopify Issues and Fixes -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/common-shopify-issues-and-fixes">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_issues_banner.webp" alt="Shopify Issues and Fixes"
-                                    width="1024" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>5 Critical Shopify Issues That Are Killing Your Sales</h3>
-                                    <span class="project-status active">New</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Is your store losing money? Discover 5 common technical issues like slow speed
-                                        and mobile failures, and learn how an expert Shopify Developer fixes them.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Technical</span>
-                                    <span class="tag">Fixes</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Speed Optimization -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/shopify-speed-optimization-guide">
-                            <div class="project-image">
-                                <img class="img-cover" src="/blog/images/shopify_speed_optimization_banner.webp"
-                                    alt="Shopify Speed Optimization" width="1536" height="1024" loading="lazy"decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>Why Is My Shopify Store Slow? Find the Cause and Fix It</h3>
-                                    <span class="project-status active">New</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Find out why your Shopify store feels slow or its speed score dropped: what to measure, the usual causes in order, and what you can fix without a developer.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Performance</span>
-                                    <span class="tag">SEO</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Read Article
-                                </div>
-                            </div>
-                        </a></article>
-
-                        <!-- Article: Custom Theme -->
-
-                        <!-- Article: Accessibilty & WooCommerce -->
-                        <article class="project-card blog-card"><a class="card-link" href="/blog/woocommerce-to-shopify-migration-guide">
-                            <div class="project-image">
-                                <img src="/blog/images/woocommerce_to_shopify_migration_banner.webp" alt="WooCommerce to Shopify migration" width="1200" height="630" loading="lazy" decoding="async">
-                            </div>
-                            <div class="project-content">
-                                <div class="project-header">
-                                    <h3>The Complete Guide to Migrating from WooCommerce to Shopify</h3>
-                                    <span class="project-status active">New</span>
-                                </div>
-                                <div class="project-description">
-                                    <p>Thinking of moving from WooCommerce to Shopify? This guide covers everything you
-                                        need to know about a seamless migration, preserving SEO, and data transfer.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="tag">Migration</span>
-                                    <span class="tag">WooCommerce</span>
-                                    <span class="tag">Guide</span>
-                                </div>
-                                <div class="btn-secondary btn-block"
-                                   >
-                                    Read Article
-                                </div>
-                            </div>
-                        </a></article>
-
-
-                    </div>
-                </section>
-            </div>
-            <footer class="premium-footer">
-            <div class="footer-social">
-              <a
-                href="mailto:tejaskedare.22@gmail.com"
-                class="footer-social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/zectox/"
-                target="_blank"
-                class="footer-social-link"
-                title="LinkedIn" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/ZecTox"
-                target="_blank"
-                class="footer-social-link"
-                title="GitHub" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://zectox.is-a.dev/"
-                target="_blank"
-                class="footer-social-link"
-                title="Website" rel="noopener noreferrer">
-                <i class="fas fa-globe"></i>
-              </a>
-            </div>
-            <nav class="footer-links" aria-label="Services and guides">
-              <a href="/figma-to-shopify">Figma to Shopify</a>
-            <a href="/figma-to-shopify-estimator">Cost estimator</a>
-            <a href="/white-label-shopify-developer">For agencies</a>
-              <a href="/shopify-theme-developer">Shopify theme development</a>
-              <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
-              <a href="/blog">Shopify guides</a>
-            </nav>
-            <p class="footer-brand">Tejas Kedare</p>
-            <p class="footer-tagline">
-              Building high-performance ecommerce solutions that drive revenue
-            </p>
-            <p class="footer-copyright">© 2027 All rights reserved</p>
-          </footer>
-        </main>
+<!-- shell:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="site-name" href="/">
+      <img src="/project_images/tejas_120.webp" alt="" width="36" height="36">
+      <span>Tejas Kedare<small>Shopify developer</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
+      <details class="nav-group" data-nav="services">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></summary>
+        <div class="nav-panel">
+          <a href="/figma-to-shopify"><strong>Figma to Shopify</strong><span>Your finished design, built as a theme</span></a>
+          <a href="/shopify-theme-developer"><strong>Custom sections and pages</strong><span>New layouts for the store you have</span></a>
+          <a href="/bigcommerce-to-shopify-migration"><strong>Move to Shopify</strong><span>Products, customers, orders and links</span></a>
+          <a href="/white-label-shopify-developer"><strong>For design agencies</strong><span>Shopify builds under your name</span></a>
+        </div>
+      </details>
+      <a href="/figma-to-shopify-estimator" data-nav="estimator">Estimator</a>
+      <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+      <a href="/about" data-nav="about">About</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-button header-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg>
+      </button>
+      <a class="button button-small" href="/contact">Contact</a>
+      <button class="icon-button menu-button" type="button" data-menu-open aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><span class="sr-only">Menu</span>
+      </button>
     </div>
-
-    <!-- Reusing the main script but we need to adjust paths or add inline script for blog specific behavior -->
-    
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-ring"></div>
-    <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
-
-
-    <script defer src="https://cdn.jsdelivr.net/npm/swup@4.10.0/dist/Swup.umd.js" integrity="sha384-rHeYt38qWf9UmFaUXj3OKA3CqUD0E5hbtwK0lTQQ/YXHyP8t4BvujfDAZKUagHz7" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/scripts-plugin@2.1.0/dist/index.umd.js" integrity="sha384-0OOd/P3xw2RWbA6Dv7vjhsqkMf5b+ak1ekw6K+JNstuXFnzUio9JORhTVZD+xcWH" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@swup/head-plugin@2.3.1/dist/index.umd.js" integrity="sha384-6Ai7SRlZ50QYQ/dc9y6MRZwhlK74Cwab40Sb63ZxrVuoJL9DG9eNpi70b4zL+qvP" crossorigin="anonymous"></script>
-    <script defer src="/script.js"></script>
+  </div>
+</header>
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu-top">
+    <strong>Menu</strong>
+    <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+  </div>
+  <nav aria-label="Main, phone">
+    <a href="/work" data-nav="work">Work</a>
+    <a href="/figma-to-shopify">Figma to Shopify</a>
+    <a href="/shopify-theme-developer">Custom sections and pages</a>
+    <a href="/bigcommerce-to-shopify-migration">Move to Shopify</a>
+    <a href="/white-label-shopify-developer">For design agencies</a>
+    <a href="/figma-to-shopify-estimator" data-nav="estimator">Cost estimator</a>
+    <a href="/blog" data-nav="blog" aria-current="true">Guides</a>
+    <a href="/about" data-nav="about">About</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button class="button button-quiet" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#theme"></use></svg> Dark mode</button>
+    <a class="button" href="/contact">Send Your Project</a>
+    <a class="button button-quiet" href="/contact#call">Book a Call</a>
+  </div>
+</dialog>
+<!-- /shell:top -->
+<main id="main">
+<div class="wrap guides" data-guides>
+  <header class="guides-head">
+    <h1>Shopify guides</h1>
+    <p class="lead">Practical answers on costs, Figma builds, migration and running a store, written by the developer who does the work.</p>
+  </header>
+  <div class="guides-tools">
+    <form class="guides-search" role="search" action="/blog" data-guides-search>
+      <label class="sr-only" for="guides-q">Search guides</label>
+      <input class="input" id="guides-q" name="q" type="search" placeholder="Try “figma cost”" autocomplete="off" enterkeyhint="search">
+      <button class="button" type="submit">Search</button>
+    </form>
+    <nav aria-label="Guide topics">
+      <ul class="guides-topics">
+        <li><a href="/blog" data-topic="" aria-current="true">All guides</a></li>
+        <li><a href="#hiring" data-topic="hiring">Hiring and costs</a></li>
+        <li><a href="#figma" data-topic="figma">Figma and themes</a></li>
+        <li><a href="#migration" data-topic="migration">Migration</a></li>
+        <li><a href="#speed-seo" data-topic="speed-seo">Speed and SEO</a></li>
+        <li><a href="#checkout" data-topic="checkout">Checkout and apps</a></li>
+        <li><a href="#ai" data-topic="ai">AI and new channels</a></li>
+        <li><a href="#operations" data-topic="operations">Running a store</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="guides-status" role="status" data-guides-status>39 guides</p>
+    <section class="guides-group" id="hiring" data-group="hiring" aria-labelledby="hiring-title">
+      <h2 id="hiring-title">Hiring and costs</h2>
+      <ul class="guides-list">
+        <li data-words="pricing budget quote rates estimate"><h3><a href="/blog/figma-to-shopify-cost">Figma to Shopify cost: real prices and what drives them</a></h3><p>Published prices from $500 to $25,000, why the gap is so wide, and a checklist for comparing two quotes.</p></li>
+        <li data-words="freelancer agency rates cost interview"><h3><a href="/blog/how-to-hire-shopify-developer-guide">How to hire a Shopify developer: questions, rates, red flags</a></h3><p>Which skills to look for, what to ask, and the warning signs to watch for before you pay anyone.</p></li>
+        <li data-words="hire developer pricing price pagefly gempages"><h3><a href="/blog/shopify-theme-vs-custom-development">Shopify theme vs custom theme: which should you pay for?</a></h3><p>Free theme, paid theme, page builder, custom sections or a full custom theme: what each one costs and when it is enough.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="figma" data-group="figma" aria-labelledby="figma-title">
+      <h2 id="figma-title">Figma and themes</h2>
+      <ul class="guides-list">
+        <li data-words="design convert import liquid"><h3><a href="/blog/figma-to-shopify-guide">How to convert Figma to Shopify, step by step</a></h3><p>The process I use on real builds: a file checklist, how frames become sections, and a complete section you can copy.</p></li>
+        <li data-words="blocks upgrade os 2.0"><h3><a href="/blog/shopify-horizon-vs-dawn-2027">Shopify Horizon vs Dawn: should you migrate in 2027?</a></h3><p>Both themes compared from their current source code, with clear reasons to stay or to move.</p></li>
+        <li data-words="metafields custom content cms"><h3><a href="/blog/shopify-metaobjects-complete-guide-2026">Shopify metaobjects: when to use them, with Liquid code</a></h3><p>How to store size guides, store locations, team pages and other repeated content without an app.</p></li>
+        <li data-words="navigation header stars tutorial"><h3><a href="/blog/shopify-menu-sparkle-animation">Add a sparkle animation to a Shopify menu link (no app)</a></h3><p>Draw attention to one seasonal link with a few lines of CSS. Live demo, full code and a theme editor setting.</p></li>
+        <li data-words="oxygen react"><h3><a href="/blog/shopify-headless-hydrogen-guide-2026">Shopify Hydrogen or a Liquid Theme: How to Choose</a></h3><p>What a separate storefront built with Hydrogen involves, and when a normal theme is the better choice.</p></li>
+        <li data-words="variants swatches colours plus"><h3><a href="/blog/shopify-combined-listings-guide-2026">Shopify Combined Listings: setup, limits and SEO</a></h3><p>Show each colour as its own product in collections while shoppers still choose between them on one page.</p></li>
+        <li data-words="handbook architecture"><h3><a href="/blog/shopify-ultimate-ecommerce-development-guide-2026">How a Shopify Store Is Built: A Plain Guide for Owners</a></h3><p>How themes, apps, data and speed fit together, for anyone planning a larger Shopify build.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="migration" data-group="migration" aria-labelledby="migration-title">
+      <h2 id="migration-title">Migration</h2>
+      <ul class="guides-list">
+        <li data-words="replatform redirects"><h3><a href="/blog/bigcommerce-to-shopify-migration-guide">BigCommerce to Shopify migration: a step-by-step guide</a></h3><p>What to move, in which order, and how to keep your links working. Based on moving SpiceZen, a store with 300+ products.</p></li>
+        <li data-words="wordpress replatform redirects"><h3><a href="/blog/woocommerce-to-shopify-migration-guide">WooCommerce to Shopify migration: steps, data and URLs</a></h3><p>Moving products, customers, orders and addresses from WordPress without losing search visitors.</p></li>
+        <li data-words="upgrade enterprise price fee"><h3><a href="/blog/shopify-plus-migration-guide">Shopify Plus migration: when it pays and what to check</a></h3><p>What Plus adds, what it costs, and how to work out whether your store needs it.</p></li>
+        <li data-words="wordpress price pricing comparison"><h3><a href="/blog/shopify-vs-woocommerce-tco-2026">Shopify vs WooCommerce: total cost of ownership</a></h3><p>Hosting, plugins, payment fees and maintenance, so you can compare the full cost of each.</p></li>
+        <li data-words="comparison platform choose"><h3><a href="/blog/shopify-vs-bigcommerce-vs-wix-2026">Shopify vs BigCommerce vs Wix: costs and best fit</a></h3><p>Three hosted platforms compared by the kind of store each one suits.</p></li>
+        <li data-words="adobe commerce comparison"><h3><a href="/blog/shopify-vs-magento-ops-reality-2026">Shopify vs Magento: running costs and upkeep</a></h3><p>Updates, security, hosting and staffing compared for stores thinking of leaving Magento.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="speed-seo" data-group="speed-seo" aria-labelledby="speed-seo-title">
+      <h2 id="speed-seo-title">Speed and SEO</h2>
+      <ul class="guides-list">
+        <li data-words="performance theme apps images google pagespeed lighthouse core web vitals fast slow lcp"><h3><a href="/blog/shopify-speed-optimization-guide">Why is my Shopify store slow? Find the cause and fix it</a></h3><p>What to measure, the usual causes in order, and what you can fix without a developer.</p></li>
+        <li data-words="google ranking search sitemap schema"><h3><a href="/blog/shopify-technical-seo-checklist-2026">Shopify technical SEO checklist: 17 checks with fixes</a></h3><p>Checks for indexing, duplicate addresses, redirects, structured data and speed, each with how to fix it.</p></li>
+        <li data-words="bugs errors broken mobile"><h3><a href="/blog/common-shopify-issues-and-fixes">Common Shopify issues and how to fix them</a></h3><p>Slow pages, phone layout faults and app clashes: how to recognise them and what to do.</p></li>
+        <li data-words="review bugs"><h3><a href="/blog/shopify-technical-audit-guide">Shopify technical audit checklist: speed, SEO and apps</a></h3><p>A working order for checking speed, search, tracking and features across your store.</p></li>
+        <li data-words="cro sales ux testing"><h3><a href="/blog/shopify-cro-playbook">Shopify CRO playbook: what to fix, in what order</a></h3><p>Where shoppers drop out, what to fix first, and how to tell whether a change helped.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="checkout" data-group="checkout" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Checkout and apps</h2>
+      <ul class="guides-list">
+        <li data-words="customize customization checkout.liquid ui extensions"><h3><a href="/blog/shopify-checkout-extensibility-guide">Shopify checkout customisation: what each plan allows</a></h3><p>Which checkout changes work on standard plans, which need Shopify Plus, and which tool to use.</p></li>
+        <li data-words="discounts ruby plus"><h3><a href="/blog/shopify-functions-vs-scripts-migration-guide">Shopify Scripts stopped working? Move to Functions</a></h3><p>What replaces each type of Script, which plans can use Functions, and when an existing app is enough.</p></li>
+        <li data-words="scripttag web pixels app embeds tracking deadline"><h3><a href="/blog/shopify-scripttag-deprecation-migration-guide-2026">Shopify Script Tags Stop on 1 March 2027: What to Do</a></h3><p>How to find out whether your apps still use script tags, and what should replace them.</p></li>
+        <li data-words="delete uninstall slow bugs"><h3><a href="/blog/shopify-app-conflicts-guide">Shopify app audit: find conflicts, cut costs, remove safely</a></h3><p>List every app and its cost, find the one causing a fault, and remove it properly, including leftover code.</p></li>
+        <li data-words="login deprecated upgrade"><h3><a href="/blog/shopify-customer-accounts-migration-guide">Shopify customer accounts: how to leave the legacy version</a></h3><p>Find what depends on the old login pages, test the new accounts safely, and switch with a 30-day fallback.</p></li>
+        <li data-words="pincode delivery carrier"><h3><a href="/blog/shopify-custom-shipping-rates-guide">Custom Shopify shipping rates by pincode, weight and zone</a></h3><p>Setting up rates by weight, price, zone or postcode, with examples for India and Australia.</p></li>
+        <li data-words="recurring"><h3><a href="/blog/shopify-subscription-apps-comparison-2026">Shopify subscription apps: Recharge, Bold, Skio and Loop</a></h3><p>Recharge, Bold, Skio and Loop: how they differ and how to choose one.</p></li>
+        <li data-words="consent gdpr privacy compliance prechecked email"><h3><a href="/blog/shopify-pre-checked-checkbox-removal-due-date-2026">Shopify pre-checked checkbox removal: due date and setup</a></h3><p>Why a marketing tick box should start empty, and how to change yours.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="ai" data-group="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI and new channels</h2>
+      <ul class="guides-list">
+        <li data-words="agents.md ucp openai perplexity meta"><h3><a href="/blog/shopify-agentic-storefronts-guide-2026">How to sell in ChatGPT, Gemini and Copilot with Shopify</a></h3><p>What Shopify does automatically, what you must set up, plus countries, fees and a product data checklist.</p></li>
+        <li data-words="artificial intelligence canvas"><h3><a href="/blog/shopify-sidekick-ai-guide-2026">Shopify Sidekick and Magic: which AI tools are worth using</a></h3><p>Which tools to use for copy, images, reports and bulk edits, and what to check before you publish.</p></li>
+        <li data-words="augmented reality"><h3><a href="/blog/shopify-immersive-commerce-3d-ar-guide">3D Models and Video on Shopify Product Pages</a></h3><p>What you can add to a product page, and what it takes to make the files.</p></li>
+      </ul>
+    </section>
+    <section class="guides-group" id="operations" data-group="operations" aria-labelledby="operations-title">
+      <h2 id="operations-title">Running a store</h2>
+      <ul class="guides-list">
+        <li data-words="calendar dates deprecation"><h3><a href="/blog/shopify-deadlines-2027-checklist">Shopify deadlines in early 2027: what to fix before March</a></h3><p>App removals on January 15, script tags off on March 1, and the other dates to check, with a two-hour plan.</p></li>
+        <li data-words="go live new store"><h3><a href="/blog/shopify-store-launch-checklist-2026">Shopify Store Launch Checklist: What to Test First</a></h3><p>Domain, payments, shipping, legal pages, emails and a final test order, in the order to do them.</p></li>
+        <li data-words="international multi currency language global"><h3><a href="/blog/shopify-markets-vs-multistore-architecture-2026">Shopify Markets vs expansion stores: which to choose</a></h3><p>One store with Markets, or a separate store for each country: a decision table, current fees and the SEO side.</p></li>
+        <li data-words="trade business"><h3><a href="/blog/shopify-b2b-wholesale-guide-2025">Shopify B2B for Wholesale: Plans, Catalogs and Setup</a></h3><p>Company accounts, catalogs and payment terms, and whether to run wholesale in the same store.</p></li>
+        <li data-words="inquiry catering hampers forms bulk"><h3><a href="/blog/shopify-enquiry-pages-group-orders-gifting">Shopify enquiry pages for group orders and gifting</a></h3><p>Two real stores, two ways to win large custom orders: a five-step form and a prepared WhatsApp chat.</p></li>
+        <li data-words="point of sale retail"><h3><a href="/blog/shopify-unified-commerce-pos-guide-2026">Shopify POS: Running a Shop and an Online Store</a></h3><p>How stock, orders and customers stay in step between your shop and your website.</p></li>
+        <li data-words="outage status 500 error"><h3><a href="/blog/shopify-admin-down-login-issues">Cannot Log In to Shopify? What to Check First</a></h3><p>How to tell whether Shopify is down or the problem is on your side, and what to try.</p></li>
+      </ul>
+    </section>
+  <div class="guides-empty" data-guides-empty hidden>
+    <h2 data-guides-empty-title>No guides found</h2>
+    <p>Try one word, such as “speed” or “checkout”. If I have not written about it yet, <a href="/contact">ask me directly</a>.</p>
+    <a class="button button-quiet" href="/blog" data-guides-reset>Show All Guides</a>
+    <h3>Popular guides</h3>
+    <ul class="guides-list">
+      <li><strong><a href="/blog/figma-to-shopify-cost">Figma to Shopify cost: real prices and what drives them</a></strong></li>
+      <li><strong><a href="/blog/figma-to-shopify-guide">How to convert Figma to Shopify, step by step</a></strong></li>
+      <li><strong><a href="/blog/shopify-speed-optimization-guide">Why is my Shopify store slow? Find the cause and fix it</a></strong></li>
+    </ul>
+  </div>
+  <section class="guides-ask">
+    <div>
+      <h2>Ask me directly</h2>
+      <p>Tell me what you are trying to do with your store, and share a link to your design if you have one.</p>
+    </div>
+    <div class="button-row"><a class="button" href="/contact">Send Your Project</a><a class="button button-quiet" href="/contact#call">Book a Call</a></div>
+  </section>
+</div>
+</main>
+<!-- shell:end -->
+<footer class="site-footer">
+  <div class="wrap site-footer-grid">
+    <div class="site-footer-lead">
+      <p class="site-footer-title">Have a store to build?</p>
+      <p>Send a Figma link or your store address and a sentence about what you need.</p>
+      <a class="button" href="/contact">Send Your Project</a>
+    </div>
+    <nav aria-label="Services">
+      <p>Services</p>
+      <a href="/figma-to-shopify">Figma to Shopify</a>
+      <a href="/shopify-theme-developer">Custom sections and pages</a>
+      <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify</a>
+      <a href="/white-label-shopify-developer">For design agencies</a>
+      <a href="/figma-to-shopify-estimator">Cost estimator</a>
+    </nav>
+    <nav aria-label="More pages">
+      <p>More</p>
+      <a href="/work">All work</a>
+      <a href="/blog">Guides</a>
+      <a href="/about">About Tejas</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p>Elsewhere</p>
+      <a href="mailto:tejaskedare.22@gmail.com">tejaskedare.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zectox/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ZecTox" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer-end">© 2027 Tejas Kedare. Freelance Shopify developer in India, working worldwide.</p>
+</footer>
+<div class="action-bar" data-action-bar>
+  <a class="button" href="/contact">Send Your Project</a>
+  <a class="button button-quiet" href="/contact#call">Book a Call</a>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8KD9MB7" height="0" width="0" hidden title="Tag Manager"></iframe></noscript>
+<!-- /shell:end -->
 </body>
-
 </html>
