@@ -117,3 +117,8 @@
   .est-examples, .est-start > p, .est-stepper button { display: none; }
   .est-stepper input { border-radius: 8px; }
 }
+
+.est-currency { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0 0 1.75rem; padding: 0; border: 0; }
+.est-currency legend { padding: 0; font-weight: 600; }
+.est-currency label { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; cursor: pointer; }
+.est-currency input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent); }

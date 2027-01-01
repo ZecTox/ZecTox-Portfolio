@@ -150,6 +150,10 @@
 
     <div class="est" data-estimator>
       <form class="est-form" aria-labelledby="est-form-title">
+        <fieldset class="est-currency"><legend>Show prices in</legend>
+          <label><input type="radio" name="currency" value="USD" checked> <span>US dollars ($)</span></label>
+          <label><input type="radio" name="currency" value="INR"> <span>Indian rupees (₹)</span></label>
+        </fieldset>
         <div class="est-start">
           <h2 id="est-form-title">Count your design</h2>
           <p class="soft" id="est-start-hint">Start from an example and change the numbers, or type your own below.</p>
@@ -227,16 +231,16 @@
       </form>
 
       <section class="est-result" id="est-result" aria-labelledby="est-result-title">
-        <h2 id="est-result-title">Typical market range</h2>
+        <h2 id="est-result-title">Typical price range</h2>
         <div id="est-empty">
           <p>Add at least one new section, or pick an example, and the range appears here.</p>
-          <noscript><p>The calculator needs JavaScript. You can do the sum by hand: multiply your new sections by $500 for the low end and by $2,000 for the high end.</p></noscript>
+          <noscript><p>The calculator needs JavaScript. You can do the sum by hand: multiply your new sections by $60 to $300, or by ₹2,500 to ₹8,000 for clients in India.</p></noscript>
         </div>
         <div id="est-full" hidden>
           <p class="est-example" id="est-example" hidden></p>
           <p class="est-price" id="est-range"></p>
           <p class="est-sum" id="est-sum"></p>
-          <p class="soft">US dollars. A guide to freelance prices, not a quote from me.</p>
+          <p class="soft" id="est-basis">US dollars. A guide to freelance prices, not a quote from me.</p>
           <div id="est-notes-box" hidden>
             <h3>Worth knowing</h3>
             <ul id="est-notes"></ul>
@@ -306,8 +310,8 @@
     <div class="wrap">
       <div class="narrow est-how">
         <h2 id="how-title">How the estimate works</h2>
-        <p><strong>Price follows the number of new sections, not the number of pages.</strong> The sum is your new sections multiplied by $500 to $2,000, the usual freelance price for one custom section. A section built once can be reused almost for free, so repeated sections are left out.</p>
-        <p>The range uses published freelance prices for a single custom section. Agencies usually charge more. Setup, testing and phone layouts take time even on small projects, so very small designs often cost more per section than this suggests. The <a href="/blog/figma-to-shopify-cost">cost guide</a> lists the sources.</p>
+        <p><strong>Price follows the number of new sections, not the number of pages.</strong> The sum is your new sections multiplied by $60 to $300, or by ₹2,500 to ₹8,000 for clients in India. A section built once can be reused almost for free, so repeated sections are left out.</p>
+        <p>The dollar range follows published listings: <a href="https://www.fiverr.com/phpdev/create-custom-shopify-sections" target="_blank" rel="noopener noreferrer">one Fiverr seller</a> asks about $60 to $130, and <a href="https://shopexperts.com/help/pricing/shopify-custom-development-cost" target="_blank" rel="noopener noreferrer">packages on ShopExperts</a> have a median of $280 for one section. The rupee range is my own guide price for clients in India. Agencies usually charge more. Setup, testing and phone layouts take time even on small projects, so very small designs often cost more per section than this suggests. The <a href="/blog/figma-to-shopify-cost">cost guide</a> lists the sources.</p>
         <p>For a finished example, see <a href="/aarshaveda-figma-to-shopify">the Aarshaveda case study</a>.</p>
       </div>
     </div>

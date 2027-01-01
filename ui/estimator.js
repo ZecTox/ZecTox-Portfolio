@@ -1,5 +1,6 @@
 /*
- * Cost estimator: new sections x the published freelance price of one section.
+ * Cost estimator: new sections x a guide price for one section. USD follows
+ * published freelance listings; INR is Tejas's own guide for clients in India.
  * Nothing is sent. The scope is handed to /contact through sessionStorage, only
  * when the visitor presses the button, and that page removes it.
  */
@@ -8,11 +9,16 @@ const at = (id) => tool.querySelector(`#${id}`);
 const form = tool.querySelector('form');
 const inputs = { pages: at('est-pages'), fresh: at('est-new'), repeat: at('est-repeat') };
 const examples = [...form.querySelectorAll('[data-example]')];
-const LOW = 500;
-const HIGH = 2000;
+const PRICES = {
+  USD: { low: 60, high: 300, locale: 'en-US', label: 'market guide' },
+  INR: { low: 2500, high: 8000, locale: 'en-IN', label: 'guide for clients in India' },
+};
+const currencies = [...form.querySelectorAll('[name="currency"]')];
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta') currencies.find((radio) => radio.value === 'INR').checked = true;
 const phoneText = { all: 'designed for every page', some: 'designed for some pages', none: 'not designed yet' };
 
-const money = (n) => `$${n.toLocaleString('en-US')}`;
+const money = (n, code) => new Intl.NumberFormat(PRICES[code].locale, { style: 'currency', currency: code, maximumFractionDigits: 0 }).format(n);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const clamp = (input) => Math.min(Number(input.max), Math.max(0, Math.floor(Number(input.value) || 0)));
 
@@ -38,7 +44,9 @@ const update = () => {
   const repeat = clamp(inputs.repeat);
   const phone = form.querySelector('[name="phone"]:checked')?.value;
   const extras = [...form.querySelectorAll('[name="extra"]:checked')].map((box) => box.value);
-  const range = fresh ? `${money(fresh * LOW)} to ${money(fresh * HIGH)}` : '';
+  const code = currencies.find((radio) => radio.checked)?.value ?? 'USD';
+  const { low, high, label } = PRICES[code];
+  const range = fresh ? `${money(fresh * low, code)} to ${money(fresh * high, code)}` : '';
   const example = examples.find((button) => button.dataset.example === `${pages},${fresh},${repeat}`);
 
   for (const button of examples) button.setAttribute('aria-pressed', String(button === example));
@@ -61,8 +69,9 @@ const update = () => {
   at('est-example').textContent = example ? `Example: ${example.querySelector('b').textContent.toLowerCase()}` : '';
   at('est-range').textContent = range;
   at('est-bar-range').textContent = range;
-  at('est-sum').textContent = `${plural(fresh, 'new section')} × ${money(LOW)} to ${money(HIGH)} each.`;
-  at('est-bar-sum').textContent = `${plural(fresh, 'new section')}, market guide`;
+  at('est-sum').textContent = `${plural(fresh, 'new section')} × ${money(low, code)} to ${money(high, code)} each.`;
+  at('est-basis').textContent = code === 'INR' ? 'Indian rupees, before any tax. My guide price for clients in India, not a final quote.' : 'US dollars. A guide to freelance prices, not a quote from me.';
+  at('est-bar-sum').textContent = `${plural(fresh, 'new section')}, ${label}`;
   at('est-notes-box').hidden = !notes.length;
   at('est-notes').replaceChildren(...notes.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
 
@@ -73,13 +82,13 @@ const update = () => {
     `Page designs: ${pages || 'not counted'}`,
     `Phone layouts: ${phoneText[phone] ?? 'not said'}`,
     `Quote separately: ${extras.join('; ') || 'nothing extra'}`,
-    `Market guide: ${range} (USD)`,
+    `Guide price: ${range} (${code})`,
   ].join('\n') : '';
   at('est-scope').textContent = scope;
 
   clearTimeout(announce);
   announce = setTimeout(() => {
-    at('est-live').textContent = fresh ? `Market range ${range} for ${plural(fresh, 'new section')}.` : '';
+    at('est-live').textContent = fresh ? `Guide price ${range} for ${plural(fresh, 'new section')}.` : '';
   }, 700);
 };
 
