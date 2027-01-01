@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>The End of checkout.liquid: Checkout Extensibility Guide</title>
+    <title>Shopify Checkout Customisation: What Each Plan Allows</title>
     <link href="/styles.css" rel="stylesheet">
     <!-- Font Awesome is icon-only: load it without blocking first paint -->
     <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'">
@@ -27,15 +27,15 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Shopify is retiring checkout.liquid. Learn what Checkout Extensibility replaces it with, why the upgrade matters, and how to migrate your Plus store in time.">
+        content="See which Shopify checkout changes work on standard plans, which need Shopify Plus, and whether to use the checkout editor, an app, Functions or a web pixel.">
     <meta name="keywords"
         content="Shopify Checkout Extensibility, checkout.liquid deprecation, Shopify Plus Developer, Shopify Functions, Checkout UI Extensions, Shopify Migration">
     <link rel="canonical" href="https://zectox.is-a.dev/blog/shopify-checkout-extensibility-guide">
 
     <!-- Open Graph -->
                                     <meta property="og:type" content="article">
-                                    <meta property="og:title" content="The End of checkout.liquid: Checkout Extensibility Guide">
-                                    <meta property="og:description" content="Shopify is retiring checkout.liquid. Learn what Checkout Extensibility replaces it with, why the upgrade matters, and how to migrate your Plus store in time.">
+                                    <meta property="og:title" content="Shopify Checkout Customisation: What Each Plan Allows">
+                                    <meta property="og:description" content="See which Shopify checkout changes work on standard plans, which need Shopify Plus, and whether to use the checkout editor, an app, Functions or a web pixel.">
     <!-- Image will be updated after generation -->
                                     <meta property="og:image" content="https://zectox.is-a.dev/blog/images/checkout_extensibility_banner.webp">
 
@@ -44,10 +44,10 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "The End of checkout.liquid: The Ultimate Guide to Shopify Checkout Extensibility",
+      "headline": "Shopify Checkout Customisation: What Each Plan Allows",
       "image": "https://zectox.is-a.dev/blog/images/checkout_extensibility_banner.webp",
       "datePublished": "2025-11-20",
-      "dateModified": "2026-04-28",
+      "dateModified": "2027-01-01",
       "author": {
         "@type": "Person",
         "name": "Tejas Kedare",
@@ -61,8 +61,8 @@
           "url": "https://zectox.is-a.dev/src/tejas_website_image.webp"
         }
       },
-      "wordCount": 913,
-      "description": "Shopify is retiring checkout.liquid. Learn what Checkout Extensibility replaces it with, why the upgrade matters, and how to migrate your Plus store in time.",
+      "wordCount": 1796,
+      "description": "See which Shopify checkout changes work on standard plans, which need Shopify Plus, and whether to use the checkout editor, an app, Functions or a web pixel.",
       "mainEntityOfPage": "https://zectox.is-a.dev/blog/shopify-checkout-extensibility-guide"
     }
     </script>
@@ -83,7 +83,7 @@
       },{
         "@type": "ListItem",
         "position": 3,
-        "name": "Checkout Extensibility Guide",
+        "name": "Checkout Customisation by Plan",
         "item": "https://zectox.is-a.dev/blog/shopify-checkout-extensibility-guide"
       }]
     }
@@ -92,11 +92,11 @@
                                     <meta property="og:url" content="https://zectox.is-a.dev/blog/shopify-checkout-extensibility-guide">
                                 <meta property="og:site_name" content="Tejas Kedare Portfolio">
                                 <meta name="twitter:card" content="summary_large_image">
-                                <meta name="twitter:title" content="The End of checkout.liquid: Checkout Extensibility Guide">
-                                <meta name="twitter:description" content="Shopify is retiring checkout.liquid. Learn what Checkout Extensibility replaces it with, why the upgrade matters, and how to migrate your Plus store in time.">
+                                <meta name="twitter:title" content="Shopify Checkout Customisation: What Each Plan Allows">
+                                <meta name="twitter:description" content="See which Shopify checkout changes work on standard plans, which need Shopify Plus, and whether to use the checkout editor, an app, Functions or a web pixel.">
                                 <meta name="twitter:image" content="https://zectox.is-a.dev/blog/images/checkout_extensibility_banner.webp">
                                 <meta property="article:published_time" content="2025-11-20">
-                                <meta property="article:modified_time" content="2026-04-28">
+                                <meta property="article:modified_time" content="2027-01-01">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -260,146 +260,182 @@
                     </div>
 
                     <div class="article-header">
-                        <h1>The End of checkout.liquid: The Ultimate Guide to Shopify Checkout Extensibility</h1>
+                        <h1>Shopify Checkout Customisation: What Each Plan Allows</h1>
                         <div class="article-meta">
-                            <span>By Tejas Kedare</span> • <span>Updated: Apr 28, 2026</span> • <span>12 min read</span>
+                            <span>By Tejas Kedare</span> • <span>Updated: January 1, 2027</span> • <span>8 min read</span>
                         </div>
                     </div>
 
-                    <p class="lead">If you are a Shopify Plus merchant, a major change is coming. Shopify has announced
-                        the deprecation of <code>checkout.liquid</code>, the file that has powered custom checkouts for
-                        years. In its place comes <strong>Checkout Extensibility</strong>—a more secure, faster, and
-                        upgrade-safe way to customize your checkout.</p>
+                    <div class="post-prose">
+                        <p class="lead">On every plan from Basic up, you can change checkout branding and form fields, track sales, and add content to the Thank you and Order status pages. Adding your own content to the information, shipping and payment steps needs Shopify Plus.</p>
+                        <p>Shopify's name for this whole system is Checkout Extensibility. It replaced the old method of editing a theme file called <code>checkout.liquid</code>, which no longer works.</p>
 
-                    <div
-                        style="background: rgba(255, 235, 59, 0.1); border-left: 4px solid #ffeb3b; padding: 16px; margin: 24px 0; border-radius: 4px;">
-                        <p style="margin: 0; color: var(--tone-yellow);"><strong>2026 reality check:</strong> in-checkout <code>checkout.liquid</code> customizations are already legacy. Shopify Scripts were retired on June 30, 2026 and no longer run on any store, so any discount, shipping or payment logic that depended on them now needs a Function or an app.</p>
+                        <nav class="post-toc" aria-label="Table of contents">
+                        <h2>In this article</h2>
+                        <ol>
+                        <li><a href="#plans">What you can change on each plan</a></li>
+                        <li><a href="#tools">The five tools in plain English</a></li>
+                        <li><a href="#without-plus">What to do if you are not on Plus</a></li>
+                        <li><a href="#dates">Old checkout code: the dates that have passed</a></li>
+                        <li><a href="#build">How a custom checkout extension is built</a></li>
+                        <li><a href="#limits">What an extension cannot do</a></li>
+                        <li><a href="#brief">What to prepare before you hire anyone</a></li>
+                        <li><a href="#faq">Common questions</a></li>
+                        </ol>
+                        </nav>
+
+                        <h2 id="plans">What you can change on each plan</h2>
+                        <p>Find the change you want in the first column. "Standard plans" means the regular paid plans from Basic up to Advanced. The cheaper Starter plan is left out, because most of these tools do not support it.</p>
+                        <div class="post-table"><table>
+                        <thead><tr><th>What you want to change</th><th>Standard plans</th><th>Shopify Plus</th><th>Tool</th></tr></thead>
+                        <tbody>
+                        <tr><td>Logo, colours and fonts</td><td>Yes</td><td>Yes, with finer control</td><td>Checkout editor; Plus also has a branding API</td></tr>
+                        <tr><td>Make company name, address line 2 or phone optional or required</td><td>Yes</td><td>Yes</td><td>Checkout settings</td></tr>
+                        <tr><td>Add a banner, custom field or product offer to the information, shipping or payment step</td><td>No</td><td>Yes</td><td>App or custom UI extension</td></tr>
+                        <tr><td>Add content to the Thank you and Order status pages</td><td>Yes</td><td>Yes</td><td>App or custom UI extension</td></tr>
+                        <tr><td>Show an offer between payment and the Thank you page</td><td>Through an App Store app</td><td>App Store app or custom app</td><td>Post-purchase extension (beta)</td></tr>
+                        <tr><td>Rename, reorder or hide delivery and payment options</td><td>Through an App Store app</td><td>App Store app or custom app</td><td>Shopify Functions</td></tr>
+                        <tr><td>Special discount rules, or blocking an order that breaks a rule</td><td>Through an App Store app</td><td>App Store app or custom app</td><td>Shopify Functions</td></tr>
+                        <tr><td>Track purchases for ads and analytics</td><td>Yes</td><td>Yes</td><td>Web pixels</td></tr>
+                        <tr><td>Different checkout settings for different markets</td><td>Advanced only</td><td>Yes</td><td>Checkout editor</td></tr>
+                        </tbody></table></div>
+                        <p>I checked these limits on January 1, 2027 against Shopify's pages on <a href="https://shopify.dev/docs/apps/build/checkout/technologies" target="_blank" rel="noopener noreferrer">checkout technologies</a>, <a href="https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-upgrade-guide" target="_blank" rel="noopener noreferrer">checkout features by plan</a>, <a href="https://shopify.dev/docs/api/functions/latest#api-availability" target="_blank" rel="noopener noreferrer">Functions availability</a> and <a href="https://shopify.dev/docs/apps/build/checkout/product-offers/build-a-post-purchase-offer" target="_blank" rel="noopener noreferrer">post-purchase offers</a>. A few options inside Functions are also limited to Plus, so confirm your exact case with the app's developer.</p>
+
+                        <h2 id="tools">The five tools in plain English</h2>
+                        <h3>Checkout editor</h3>
+                        <p>This is the visual editor in your admin, under Settings, then Checkout, then Customize. You use it to <a href="https://changelog.shopify.com/posts/new-checkout-and-accounts-editor-for-merchants-on-basic-advanced-and-shopify-plans" target="_blank" rel="noopener noreferrer">set logos, colours, fonts and backgrounds</a>, and to place blocks that come from apps. You can save a draft and look at it before customers do.</p>
+                        <p>Field choices sit in the normal checkout settings instead. There you can <a href="https://help.shopify.com/en/manual/checkout-settings/checkout-form-options" target="_blank" rel="noopener noreferrer">hide a field, make it optional or make it required</a>.</p>
+                        <h3>Apps</h3>
+                        <p>An app is the quickest way to get most features. Start with Checkout Blocks, which Shopify makes itself. Stores from Basic up can use its <a href="https://help.shopify.com/en/manual/checkout-settings/checkout-blocks" target="_blank" rel="noopener noreferrer">static and dynamic content blocks on the Thank you and Order status pages</a>. The rest of its features are for Plus.</p>
+                        <h3>Checkout UI extensions</h3>
+                        <p>These are small pieces of interface that an app adds to checkout: a notice, a tick box, a gift message field, a product offer. Apps use them behind the scenes. A developer can also build one just for your store.</p>
+                        <h3>Shopify Functions</h3>
+                        <p>Functions change the rules, not the look. They decide which discount applies, which <a href="https://shopify.dev/docs/api/functions/latest/delivery-customization" target="_blank" rel="noopener noreferrer">delivery options a customer sees</a>, or whether an order may go ahead. Any plan can use an App Store app that contains Functions. Only Plus stores can use a <a href="https://shopify.dev/docs/apps/build/functions" target="_blank" rel="noopener noreferrer">custom app that contains them</a>.</p>
+                        <h3>Web pixels</h3>
+                        <p>A web pixel sends events, such as a completed purchase, to your advertising or analytics service. It runs in a closed-off space and <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status" target="_blank" rel="noopener noreferrer">cannot display anything</a>. Use the official app from your ad platform if there is one. If there is not, a developer can write a <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels" target="_blank" rel="noopener noreferrer">custom pixel</a>.</p>
+
+                        <h2 id="without-plus">What to do if you are not on Plus</h2>
+                        <p>Many checkout requests can be met somewhere else. Try these before you think about changing plan:</p>
+                        <ul>
+                        <li><strong>A gift message or delivery note.</strong> Ask for it on the product page or in the cart. The answer is saved with the order.</li>
+                        <li><strong>A returns or final sale notice.</strong> Put it beside the Add to cart button and in the cart, where people are still deciding.</li>
+                        <li><strong>A product offer.</strong> Show it in the cart, or use a post-purchase app.</li>
+                        <li><strong>A survey or "how did you hear about us".</strong> Put it on the Thank you page.</li>
+                        <li><strong>Different shipping prices by area.</strong> This is a shipping rates job, not a checkout design job. Rates by postcode were part of my work on SpiceZen, an Australian store that moved from BigCommerce. My <a href="/blog/shopify-custom-shipping-rates-guide">shipping rates guide</a> covers the options.</li>
+                        </ul>
+                        <p>I would not move to Plus for a single banner. It makes more sense to look at Plus when you have several needs that only it can meet.</p>
+
+                        <h2 id="dates">Old checkout code: the dates that have passed</h2>
+                        <p>If an older guide tells you to edit <code>checkout.liquid</code> or paste code into the Additional scripts box, it is out of date. These are the dates Shopify published:</p>
+                        <div class="post-table"><table>
+                        <thead><tr><th>Date</th><th>What stopped</th><th>Who it affected</th></tr></thead>
+                        <tbody>
+                        <tr><td>August 13, 2024</td><td><a href="https://changelog.shopify.com/posts/the-checkout-liquid-theme-file-is-being-deprecated" target="_blank" rel="noopener noreferrer"><code>checkout.liquid</code> on the information, shipping and payment steps</a></td><td>Plus</td></tr>
+                        <tr><td>August 28, 2025</td><td><a href="https://changelog.shopify.com/posts/extensibility-is-now-available-for-plus-merchants-on-thank-you-and-order-status-pages" target="_blank" rel="noopener noreferrer"><code>checkout.liquid</code>, script tags and additional scripts on the Thank you and Order status pages</a></td><td>Plus</td></tr>
+                        <tr><td>June 30, 2026</td><td><a href="https://changelog.shopify.com/posts/shopify-scripts-can-no-longer-be-edited-or-published" target="_blank" rel="noopener noreferrer">Shopify Scripts</a>, the older way to write discount, shipping and payment rules</td><td>Plus</td></tr>
+                        <tr><td>August 26, 2026</td><td><a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status" target="_blank" rel="noopener noreferrer">Script tags on the Order status page</a></td><td>All other plans</td></tr>
+                        </tbody></table></div>
+                        <p>A script tag is code that an app loads onto your pages. One more date is close: script tags stop loading on <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront" target="_blank" rel="noopener noreferrer">the rest of the storefront on March 1, 2027</a>. I explain how to check for them in the <a href="/blog/shopify-scripttag-deprecation-migration-guide-2026">script tags guide</a>.</p>
+                        <div class="post-note is-warning"><h3>Check that nothing went missing</h3><p>Old code can stop without an error message. Place a test order and look at the Thank you and Order status pages. Then confirm that the purchase reached your ad and analytics accounts once, not twice. If a discount or shipping rule relied on Shopify Scripts, see <a href="/blog/shopify-functions-vs-scripts-migration-guide">how to move it to Functions</a>.</p></div>
+
+                        <h2 id="build">How a custom checkout extension is built</h2>
+                        <p>You do not need this section to run your store. It will help you understand a quote, or brief a developer.</p>
+                        <ol>
+                        <li><strong>Create an app.</strong> Extensions live inside an app, even when only your store will use it. They are not part of your theme.</li>
+                        <li><strong>Choose the place.</strong> Shopify calls each available spot a <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest/targets" target="_blank" rel="noopener noreferrer">target</a>. A block target lets you move the extension yourself in the checkout editor.</li>
+                        <li><strong>Write the extension.</strong> Current extensions use Preact, a small JavaScript library, and <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest/web-components" target="_blank" rel="noopener noreferrer">Shopify's own web components</a>, whose names start with <code>s-</code>.</li>
+                        <li><strong>Test it.</strong> The developer tries it on a development store, including on a phone and with Shop Pay.</li>
+                        <li><strong>Release and place it.</strong> The app is installed on your store. You add the block in the checkout editor and publish.</li>
+                        </ol>
+                        <p>Here is a complete small example for a Plus store. It shows a notice in checkout, and you can change the wording yourself in the checkout editor. The first file holds the settings. It uses version <code>2026-10</code>, which Shopify's <a href="https://shopify.dev/docs/api/usage/versioning" target="_blank" rel="noopener noreferrer">version list</a> showed as the latest stable release when I checked.</p>
+                        <p><strong>File:</strong> <code>extensions/checkout-notice/shopify.extension.toml</code></p>
+                        <div class="post-code" role="region" aria-label="Checkout extension settings file"><pre><code>api_version = "2026-10"
+
+[[extensions]]
+type = "ui_extension"
+name = "Checkout notice"
+handle = "checkout-notice"
+
+[[extensions.targeting]]
+target = "purchase.checkout.block.render"
+module = "./src/Checkout.jsx"
+
+[extensions.settings]
+
+[[extensions.settings.fields]]
+key = "message"
+type = "single_line_text_field"
+name = "Notice text"</code></pre></div>
+                        <p><strong>File:</strong> <code>extensions/checkout-notice/src/Checkout.jsx</code></p>
+                        <div class="post-code" role="region" aria-label="Checkout extension code"><pre><code>import '@shopify/ui-extensions/preact';
+import {render} from 'preact';
+
+export default function extension() {
+  render(&lt;Extension /&gt;, document.body);
+}
+
+function Extension() {
+  const message = shopify.settings.value.message;
+
+  // Show nothing until the merchant has written a notice
+  if (!message) return null;
+
+  return (
+    &lt;s-banner heading="Before you pay" tone="info"&gt;
+      {message}
+    &lt;/s-banner&gt;
+  );
+}</code></pre></div>
+                        <p>The developer creates the starter files with Shopify's command line tool, which also adds a unique ID to the settings file. To show the same notice on the Thank you page, they add a second target, <code>purchase.thank-you.block.render</code>, with its own code file. Shopify's <a href="https://shopify.dev/docs/apps/build/checkout/fields-banners/add-banner" target="_blank" rel="noopener noreferrer">banner tutorial</a> covers the full process.</p>
+                        <div class="post-note"><h3>A quick test for old tutorials</h3><p>Code that imports <code>BlockStack</code> or <code>reactExtension</code>, or uses a name like <code>Checkout::Dynamic::Render</code>, was written for an older version. Ask for a new build to use the current one.</p></div>
+
+                        <h2 id="limits">What an extension cannot do</h2>
+                        <ul>
+                        <li><strong>Use your own CSS or HTML.</strong> Extensions <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest/web-components" target="_blank" rel="noopener noreferrer">always take on your checkout branding</a>. A design that needs an exact custom layout may have to be simplified.</li>
+                        <li><strong>Read card details.</strong> Each extension is kept apart from the checkout page and has <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest#security" target="_blank" rel="noopener noreferrer">no access to sensitive payment information</a>.</li>
+                        <li><strong>Contact another service without permission.</strong> If it needs live data, such as loyalty points, the developer must <a href="https://shopify.dev/docs/apps/build/checkout/capabilities#network-access" target="_blank" rel="noopener noreferrer">turn on network access for the app</a>. Shopify suggests storing the data in a metafield (an extra field on the customer or product) where possible, because it loads faster.</li>
+                        <li><strong>Change an order from the Thank you page.</strong> Extensions there can show content and collect answers, but <a href="https://shopify.dev/docs/apps/build/checkout/thank-you-order-status" target="_blank" rel="noopener noreferrer">cannot edit the order directly</a>.</li>
+                        </ul>
+
+                        <aside class="post-service">
+                            <p><strong>Need this built?</strong> See my <a href="/shopify-theme-developer">Shopify theme development</a> work, from a single section to a full storefront.</p>
+                        </aside>
+
+                        <h2 id="brief">What to prepare before you hire anyone</h2>
+                        <p>A short, clear brief gets you a better quote. Write down:</p>
+                        <ol>
+                        <li>Your Shopify plan.</li>
+                        <li>The exact step where the change should appear, with a marked-up screenshot.</li>
+                        <li>Who should see it: everyone, one country, or only certain products or customers.</li>
+                        <li>Where any information you collect should go, such as the order page or an email tool.</li>
+                        <li>Every app that already touches checkout, discounts, shipping or tracking.</li>
+                        <li>Who will update the app later. Shopify supports each version for <a href="https://shopify.dev/docs/api/usage/versioning" target="_blank" rel="noopener noreferrer">at least 12 months</a>, so a custom extension needs a check every year.</li>
+                        </ol>
+                        <p>Ask first whether an existing app already does the job. A custom build is worth paying for when no app fits, or when you would need several apps to cover one requirement.</p>
+
+                        <h2 id="faq">Common questions</h2>
+                        <h3>Do I need Shopify Plus to customise checkout?</h3>
+                        <p>Not for branding, field settings, tracking, or the Thank you and Order status pages. You do need it to add apps or custom content to the information, shipping and payment steps.</p>
+                        <h3>Can I still edit checkout.liquid?</h3>
+                        <p>No. It stopped working on the main checkout steps in August 2024, and on the Thank you and Order status pages for Plus stores in August 2025. Anything you still need has to be rebuilt with the tools above.</p>
+                        <h3>Can I add a tracking code with a UI extension?</h3>
+                        <p>Use a web pixel. UI extensions are for things customers see, and pixels are for sending events to other services.</p>
+                        <h3>Will a new theme change my checkout?</h3>
+                        <p>No. <a href="https://shopify.dev/docs/storefronts/themes/architecture/layouts" target="_blank" rel="noopener noreferrer">Checkout pages do not use theme layouts</a>. You change checkout in the checkout editor and through apps.</p>
                     </div>
 
-                    <h2>What is Checkout Extensibility?</h2>
-                    <p>Historically, Shopify Plus merchants customized their checkout by directly editing the
-                        <code>checkout.liquid</code> code. While flexible, this approach had major downsides:
-                    </p>
-                    <ul>
-                        <li><strong>Upgrade Issues:</strong> Custom code meant you didn't get automatic updates from
-                            Shopify.</li>
-                        <li><strong>Security Risks:</strong> Direct code access could introduce vulnerabilities.</li>
-                        <li><strong>Performance:</strong> Poorly written scripts could slow down the checkout process.
-                        </li>
-                    </ul>
-                    <p><strong>Checkout Extensibility</strong> replaces this with a suite of app-based tools:</p>
-                    <ol>
-                        <li><strong>Checkout UI Extensions:</strong> For adding custom UI elements (banners, upsells,
-                            trust badges).</li>
-                        <li><strong>Shopify Functions:</strong> For backend logic like complex discounts, shipping
-                            rules, and payment customization.</li>
-                        <li><strong>Web Pixel API:</strong> For secure, non-blocking tracking and analytics.</li>
-                    </ol>
-
-                    <h2>Why You Should Migrate Now (Not Later)</h2>
-                    <h3>1. Lightning Fast Performance</h3>
-                    <p>Checkout Extensibility runs on Shopify's infrastructure, not in the browser's main thread. This
-                        means your checkout loads instantly, leading to higher conversion rates.</p>
-
-                    <h3>2. One-Click Upgrades</h3>
-                    <p>Since you aren't hacking the core code, you automatically get every new feature Shopify releases
-                        (like the new one-page checkout) without breaking your customizations.</p>
-
-                    <h3>3. Better Conversion with Shop Pay</h3>
-                    <p>The new system is fully integrated with Shop Pay, ensuring a seamless experience for the millions
-                        of users who use it.</p>
-
-                    <h2>How to Migrate: A Developer's Roadmap</h2>
-                    <p>Migrating isn't just a "copy-paste" job. It requires rebuilding your current customizations using
-                        the new tools.</p>
-
-                    <h3>Step 1: Audit Your Current Checkout</h3>
-                    <p>I start by listing every customization you currently have. Do you have a "Terms and Conditions"
-                        checkbox? A post-purchase upsell? A custom shipping logic?</p>
-
-                    <h3>Step 2: Map to New Tools</h3>
-                    <ul>
-                        <li><strong>Visual Changes:</strong> Use the Checkout Editor (drag and drop).</li>
-                        <li><strong>Custom UI:</strong> Build React-based Checkout UI Extensions.</li>
-                        <li><strong>Logic:</strong> Write Rust or JavaScript-based Shopify Functions.</li>
-                        <li><strong>Tracking:</strong> Move GTM and Facebook Pixel scripts to the Web Pixel API.</li>
-                    </ul>
-
-                    <h3>Step 3: Build and Test</h3>
-                    <p>I develop these extensions in a development environment, testing them rigorously to ensure they
-                        work under all conditions (mobile, different currencies, etc.).</p>
-
-                    <h3>Step 4: Go Live</h3>
-                    <p>Once tested, we publish the app to your store and switch over to the new checkout profile. The
-                        transition is seamless for your customers.</p>
-
-                    <h2>Common Migration Challenges</h2>
-                    <p><strong>"I have a complex script that hides shipping methods based on tags."</strong><br>
-                        <em>Solution:</em> We use Shopify Functions (Delivery Customization API) to handle this logic
-                        securely on the server side.
-                    </p>
-
-                    <p><strong>"I use a third-party app for upsells."</strong><br>
-                        <em>Solution:</em> Check if the app has upgraded to Checkout Extensibility. If not, we might
-                        need to find a modern alternative or build a custom extension.
-                    </p>
-
-                    <h2>Map the Old Stack to the New One</h2>
-                    <p>The fastest migrations happen when merchants stop asking how to "port" old code and instead map each customization to the modern Shopify surface that actually owns it.</p>
-                    <ul>
-                        <li><strong><code>checkout.liquid</code> UI tweaks:</strong> move into the checkout editor or Checkout UI extensions.</li>
-                        <li><strong>Shopify Scripts logic:</strong> rebuild with Shopify Functions for discounts, delivery, validation, or payment customizations.</li>
-                        <li><strong>Additional scripts / thank-you customizations:</strong> replace with Web Pixels, Checkout UI extensions, or post-purchase patterns where appropriate.</li>
-                        <li><strong>Tracking tags:</strong> review them carefully and avoid blindly injecting legacy scripts into a modern checkout.</li>
-                    </ul>
-
-                    <h2>Migration Traps I Watch For</h2>
-                    <ul>
-                        <li><strong>Unsupported expectations:</strong> not every old checkout hack has a like-for-like replacement.</li>
-                        <li><strong>App dependency drift:</strong> merchants assume every installed app is already checkout-extensibility ready when that is often not true.</li>
-                        <li><strong>Analytics regressions:</strong> events, attribution, and post-purchase flows need QA after the swap.</li>
-                        <li><strong>Thank you and order status confusion:</strong> teams forget that post-purchase customization has its own extension targets and UX rules.</li>
-                    </ul>
-
-                    <h2>What a Good Migration Plan Includes</h2>
-                    <ol>
-                        <li><strong>Inventory every legacy customization</strong> across checkout, thank you, and order status pages.</li>
-                        <li><strong>Classify each requirement</strong> as UI, logic, analytics, or post-purchase behavior.</li>
-                        <li><strong>Rebuild only what still matters</strong> instead of carrying dead logic forward.</li>
-                        <li><strong>Test on accelerated, mobile, and multi-market flows</strong> before production release.</li>
-                        <li><strong>Review scripts support deadlines</strong> so the store is not still carrying hidden legacy debt into the second half of 2026.</li>
-                    </ol>
-
-                    <h2>Official References</h2>
-                    <ul>
-                        <li><a href="https://shopify.dev/docs/storefronts/themes/architecture/layouts/checkout-liquid/index" target="_blank" rel="noopener noreferrer">Shopify docs: checkout.liquid deprecation and remaining support notes</a></li>
-                        <li><a href="https://shopify.dev/docs/apps/build/checkout/technologies" target="_blank" rel="noopener noreferrer">Shopify docs: technologies for customizing checkout</a></li>
-                        <li><a href="https://shopify.dev/docs/apps/build/checkout" target="_blank" rel="noopener noreferrer">Shopify docs: apps in checkout</a></li>
-                        <li><a href="https://shopify.dev/docs/apps/build/checkout/thank-you-order-status/index" target="_blank" rel="noopener noreferrer">Shopify docs: thank you and order status page customization</a></li>
-                    </ul>
-
-                    <h2>Need Help Migrating?</h2>
-                    <p>The clock is ticking on <code>checkout.liquid</code>. Migrating requires a deep understanding of
-                        Shopify's new development stack (React, Remix, GraphQL).</p>
-                    <p>As a Shopify Developer, I specialize in these complex migrations. I can ensure your store moves
-                        to the new system smoothly, without losing data or sales.</p>
-
-                    <div class="article-end-cta"
-                       >
-                        <p><strong>Ready to future-proof your checkout?</strong></p>
-                        <a href="/#contact" class="btn-primary">Discuss Your Migration</a>
+                    <div class="post-cta">
+                        <h2>Not sure what your plan allows?</h2>
+                        <p>Book a free 30-minute call and bring your list of checkout changes. We will work out which ones are a setting, which need an app, and which need custom work.</p>
+                        <a href="/#schedule" class="btn-primary">Book a Call</a>
                     </div>
-                                                                                                    <section class="related-reading" aria-labelledby="related-reading-title">
+                                                                                                                                            <section class="related-reading" aria-labelledby="related-reading-title">
                         <div class="related-reading-header">
                             <p class="related-reading-kicker">Continue reading</p>
                             <h2 id="related-reading-title">Related Shopify Guides</h2>
                             <p>Explore a few closely related articles so the research journey doesn't stop at one page.</p>
                         </div>
                         <div class="related-reading-grid">
-                            <a href="/blog/shopify-checkout-extensibility-ui-components-2026" class="related-reading-link">
-                                <span class="related-reading-label">Read next</span>
-                                <strong>Shopify Checkout Extensibility UI Components 2026: The Ultimate Guide</strong>
-                            </a>
                             <a href="/blog/shopify-combined-listings-guide-2026" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
                                 <strong>Shopify Combined Listings: The Complete 2026 Guide to Multi-Variant Product Architecture</strong>
@@ -408,9 +444,13 @@
                                 <span class="related-reading-label">Read next</span>
                                 <strong>How to Set Up Custom Shipping Rates on Shopify (By Pincode, Weight & Zone)</strong>
                             </a>
-                            <a href="/blog/shopify-functions-metaobjects-update-2026" class="related-reading-link">
+                            <a href="/blog/shopify-functions-vs-scripts-migration-guide" class="related-reading-link">
                                 <span class="related-reading-label">Read next</span>
-                                <strong>Metaobject Access in Shopify Functions: Why the 2026 Update Matters</strong>
+                                <strong>Shopify Scripts Stopped Working? Move to Functions</strong>
+                            </a>
+                            <a href="/blog/shopify-headless-hydrogen-guide-2026" class="related-reading-link">
+                                <span class="related-reading-label">Read next</span>
+                                <strong>Is Headless Right for You? The 2026 Guide to Shopify Hydrogen & Oxygen</strong>
                             </a>
                         </div>
                     </section>
@@ -449,6 +489,8 @@
             </div>
             <nav class="footer-links" aria-label="Services and guides">
               <a href="/figma-to-shopify">Figma to Shopify</a>
+            <a href="/figma-to-shopify-estimator">Cost estimator</a>
+            <a href="/white-label-shopify-developer">For agencies</a>
               <a href="/shopify-theme-developer">Shopify theme development</a>
               <a href="/bigcommerce-to-shopify-migration">BigCommerce to Shopify migration</a>
               <a href="/blog">Shopify guides</a>
@@ -457,7 +499,7 @@
             <p class="footer-tagline">
               Building high-performance ecommerce solutions that drive revenue
             </p>
-            <p class="footer-copyright">© 2026 All rights reserved</p>
+            <p class="footer-copyright">© 2027 All rights reserved</p>
           </footer>
         </main>
     </div>

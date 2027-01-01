@@ -978,6 +978,54 @@ function initPage() {
   }
 
 
+    // Figma to Shopify estimator: new sections x the published price of one
+    // custom section. Everything stays in the page; nothing is sent or stored.
+    const estimator = document.querySelector('[data-estimator]');
+    if (estimator) {
+        const form = estimator.querySelector('form');
+        const at = (id) => estimator.querySelector(`#${id}`);
+        const count = (id) => Math.min(Number(at(id).max), Math.max(0, Math.floor(Number(at(id).value) || 0)));
+        const money = (n) => `$${n.toLocaleString('en-US')}`;
+        const mailBase = at('est-mail').getAttribute('href').split('?')[0];
+        const phoneText = {
+            all: 'Phone layouts: included for every page',
+            some: 'Phone layouts: included for some pages',
+            none: 'Phone layouts: not designed yet'
+        };
+        const update = () => {
+            const pages = count('est-pages'), fresh = count('est-new'), repeat = count('est-repeat');
+            const phone = form.elements.phone.value;
+            const extras = [...form.querySelectorAll('[name="extra"]:checked')].map((box) => box.value);
+            const range = fresh ? `${money(fresh * 500)} to ${money(fresh * 2000)}` : 'Add at least one new section';
+            const notes = [];
+            if (phone !== 'all') notes.push('Missing phone layouts: someone has to design them during the build.');
+            if (fresh + repeat > 25 * Math.max(1, pages)) notes.push('Shopify allows 25 sections on a page template, so some bands may need combining.');
+            extras.forEach((item) => notes.push(`${item}: ask for this as a separate line in the quote.`));
+            if (!notes.length) notes.push('Nothing unusual so far.');
+            at('est-range').textContent = range;
+            at('est-notes').replaceChildren(...notes.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
+            const scope = ['Figma to Shopify project', `Page designs: ${pages}`, `New sections: ${fresh}`,
+                `Repeated sections: ${repeat}`, phoneText[phone], `Also needed: ${extras.join('; ') || 'nothing else'}`,
+                `Market range: ${range}`].join('\n');
+            at('est-scope').textContent = scope;
+            const body = `${scope}\n\nFigma link (view access):\nStore address, if any:\nDeadline:\n`;
+            at('est-mail').href = `${mailBase}?subject=${encodeURIComponent('Figma to Shopify project')}&body=${encodeURIComponent(body)}`;
+        };
+        form.addEventListener('input', update, { signal });
+        form.addEventListener('submit', (event) => event.preventDefault(), { signal });
+        at('est-copy').addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            try {
+                await navigator.clipboard.writeText(at('est-scope').textContent);
+                button.textContent = 'Copied';
+            } catch {
+                button.textContent = 'Select the text to copy';
+            }
+            setTimeout(() => { button.textContent = 'Copy Scope'; }, 2000);
+        }, { signal });
+        update();
+    }
+
     // Hero: drag from wireframe to finished store. The range input serves
     // keyboards and screen readers; pointer events cover the whole picture,
     // because iOS only lets you drag a range by its thumb.
@@ -1039,6 +1087,20 @@ function initPage() {
             voiceTabs[next].focus({ preventScroll: true });
         }, { signal });
     });
+
+    // Tell Tag Manager when someone tries to get in touch. Only the kind of
+    // link and the page are sent, never what a visitor typed.
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        const method = href.startsWith('mailto:') ? 'email'
+            : href.includes('cal.com/') ? 'booking_page'
+            : href.endsWith('#schedule') ? 'booking_section' : '';
+        if (!method) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'enquiry_click', enquiry_method: method, enquiry_page: location.pathname });
+    }, { signal });
 
     // Initialize GLightbox for premium modal galleries
     const setupGalleries = () => {
